@@ -341,6 +341,7 @@ function parse(p){
  const cap=(p.cap||"").replace(/\r/g,"");
  const lines=cap.split("\n").map(s=>s.trim());
  const tags=[...new Set((cap.match(/#[\p{L}\p{N}_]+/gu)||[]))];
+ const fi=lines.findIndex(l=>l.replace(/#[\p{L}\p{N}_]+/gu,"").replace(/[\p{Extended_Pictographic}\s\uFE0F]/gu,"").length>1);
  let src=[],q="";const body=[];
  lines.forEach((l,i)=>{
   if(i<=fi)return;
@@ -349,7 +350,7 @@ function parse(p){
   if(/👇\s*$/.test(l)&&!q){q=l.replace(/👇/g,"").trim();return}
   body.push(l.replace(/#[\p{L}\p{N}_]+/gu,"").trim());
  });
- const fi=lines.findIndex(l=>l.replace(/#[\p{L}\p{N}_]+/gu,"").replace(/[\p{Extended_Pictographic}\s\uFE0F]/gu,"").length>1);const title=(lines[fi]||"سالفة").replace(/#[\p{L}\p{N}_]+/gu,"").trim();
+ const title=(lines[fi]||(p.a==="sidk"?"سالفة جديدة من صدك لو جذب":"ريل جديد من السالفة بدقيقة")).replace(/#[\p{L}\p{N}_]+/gu,"").trim();
  const text=body.join("\n").replace(/\n{3,}/g,"\n\n").trim();
  return{title,text,tags,src,q,ex:text.replace(/\n+/g," ")};
 }
