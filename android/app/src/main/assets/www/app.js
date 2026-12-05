@@ -7,6 +7,8 @@ const U = {
  zubda: `${RAW}/main/site/zubda.json`,
  news: `${RAW}/live-data/breaking.json`,
  thumb: sc => `${RAW}/main/site/thumbs/${sc}.jpg`,
+ vids: `${RAW}/main/site/videos.json`,
+ vid: sc => `https://github.com/${REPO}/releases/download/media/${sc}.mp4`,
  ai: "https://salfa-bdaqiqa.vercel.app/api/ai",
  dl: "https://salfa-bdaqiqa.vercel.app/app",
  live: "https://salfa-bdaqiqa.vercel.app/live?v=story"
@@ -71,7 +73,10 @@ const IC = {
  star: svg('<path d="M12 3l2.4 5.6L20 9.2l-4.3 3.8 1.3 5.8L12 15.8 7 18.8l1.3-5.8L4 9.2l5.6-.6z"/>'),
  wifi: svg('<path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/>'),
  q: svg('<path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01"/>'),
- arrow: svg('<path d="M15 6l-6 6 6 6"/>', 'class="chev"')
+ arrow: svg('<path d="M15 6l-6 6 6 6"/>', 'class="chev"'),
+ info: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+ vol: svg('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'),
+ mute: svg('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>')
 };
 $$('[data-a="back"]').forEach(b => b.innerHTML = IC.x);
 
@@ -130,7 +135,7 @@ function http(url, body) {
 async function getJSON(u) { const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" }); if (!r.ok) throw r.status; return r.json(); }
 
 /* ================= state ================= */
-let POSTS = LS.get("posts", []), NEWS = LS.get("news", null), ZUB = LS.get("zubda", null);
+let POSTS = LS.get("posts", []), NEWS = LS.get("news", null), ZUB = LS.get("zubda", null), VIDS = new Set(LS.get("vids", []));
 let filter = "all", bcat = "all", cur = "home";
 let saved = new Set(LS.get("saved", []));
 const followed = () => ["salfa", "sidk"].filter(k => S["f_" + k]);
@@ -143,6 +148,7 @@ async function loadPosts() {
  if (POSTS[0]) nat("markSeen", POSTS[0].ts);
 }
 async function loadNews() { try { NEWS = await getJSON(U.news); LS.set("news", NEWS); } catch (e) {} }
+async function loadVids() { try { const v = await getJSON(U.vids); VIDS = new Set(v); LS.set("vids", v); } catch (e) {} }
 async function loadZubda() { try { ZUB = await getJSON(U.zubda); LS.set("zubda", ZUB); } catch (e) {} }
 
 /* ================= home ================= */
@@ -156,8 +162,10 @@ const meta = p => `<div class="meta"><span>${IC.clock}${ago(p.ts)}</span>${p.l ?
 const card = p => `<button class="card press" data-sc="${esc(p.sc)}"><div class="th">${cover(p, 12)}${isVid(p) ? `<span class="vi">${IC.play}</span>` : ""}</div><div class="tx">${badge(p)}<h3>${esc(P(p).title)}</h3><div class="ex">${esc(P(p).ex)}</div>${meta(p)}</div></button>`;
 const empty = (icon, b, s) => `<div class="empty"><div class="ei">${icon}</div><b>${b}</b>${s}</div>`;
 let shown = 0; const PAGE = 20;
+let heroTimer, heroIdx = 0;
 function renderHome() {
  const L = list(), feed = $("#feed");
+ clearInterval(heroTimer);
  if (!L.length) {
   $("#hero").innerHTML = ""; $("#reelsWrap").classList.add("hide"); $("#cnt").textContent = "";
   feed.innerHTML = filter === "saved" ? empty(IC.save, t("emptySaved"), t("emptySavedS"))
@@ -165,17 +173,38 @@ function renderHome() {
    : POSTS.length ? "" : empty(IC.wifi, t("offline"), t("offlineS"));
   return;
  }
- const h = L[0];
- $("#hero").innerHTML = `<button class="hero press" data-reel="${esc(h.sc)}">${cover(h, 26)}${isVid(h) ? `<span class="play">${IC.play}</span>` : ""}<div class="in">${badge(h)}${isNew(h) ? `<span class="new"><i></i>${t("isNew")}</span>` : ""}<h1>${esc(P(h).title)}</h1>${meta(h)}</div></button>`;
- const R = L.slice(1, 12);
+ const H = L.slice(0, Math.min(5, L.length));
+ $("#hero").innerHTML = `<div class="car" id="car">${H.map((h, i) => `<button class="hero" data-reel="${esc(h.sc)}" style="--i:${i}">${cover(h, 26)}${isVid(h) ? `<span class="play">${IC.play}</span>` : ""}<div class="in">${badge(h)}${isNew(h) ? `<span class="new"><i></i>${t("isNew")}</span>` : ""}<h1>${esc(P(h).title)}</h1>${meta(h)}</div></button>`).join("")}</div>${H.length > 1 ? `<div class="dots" id="dots">${H.map((_, i) => `<i class="${i ? "" : "on"}"><b></b></i>`).join("")}</div>` : ""}`;
+ heroIdx = 0; setupCarousel(H.length);
+ const R = L.filter(isVid).slice(0, 12);
  $("#reelsWrap").classList.toggle("hide", R.length < 3);
- $("#reels").innerHTML = R.map(p => `<button class="reel press" data-reel="${esc(p.sc)}">${cover(p, 12)}<span class="tag" style="background:var(--${acc(p) === "sidk" ? "p" : "o"})"></span><p>${esc(P(p).title)}</p></button>`).join("");
- $("#cnt").textContent = t("stories", L.length);
- shown = Math.min(L.length - 1, PAGE);
- feed.innerHTML = L.slice(1, 1 + shown).map(card).join("");
+ $("#reels").innerHTML = R.map(p => `<button class="reel press" data-reel="${esc(p.sc)}">${cover(p, 12)}<span class="tag" style="background:var(--${acc(p) === "sidk" ? "p" : "o"})"></span>${VIDS.has(p.sc) ? `<span class="rp">${IC.play}</span>` : ""}<p>${esc(P(p).title)}</p></button>`).join("");
+ $("#cnt").textContent = "";
+ FEED0 = H.length;
+ shown = Math.min(L.length - FEED0, PAGE);
+ feed.innerHTML = L.slice(FEED0, FEED0 + shown).map(card).join("");
+ reveal(feed);
  const u = LS.get("updAt", 0); $("#upd").textContent = u ? t("updated", ago(u)) : "";
 }
-function more() { const L = list(); if (shown + 1 >= L.length) return; const n = L.slice(1 + shown, 1 + shown + PAGE); shown += n.length; $("#feed").insertAdjacentHTML("beforeend", n.map(card).join("")); }
+let FEED0 = 1;
+function setupCarousel(n) {
+ const car = $("#car"); if (!car || n < 2) return;
+ const dots = $$("#dots i");
+ const setDot = i => { heroIdx = i; dots.forEach((d, k) => { d.classList.toggle("on", k === i); d.classList.remove("run"); }); void dots[i].offsetWidth; dots[i].classList.add("run"); };
+ setDot(0);
+ let t0;
+ const step = () => car.children[0].offsetWidth + 12;
+ car.addEventListener("scroll", () => { clearTimeout(t0); t0 = setTimeout(() => { const i = Math.round(Math.abs(car.scrollLeft) / step()); if (i !== heroIdx) setDot(Math.min(n - 1, i)); }, 70); }, { passive: true });
+ const next = () => { if (cur !== "home" || stack.length || document.hidden || scrollY > 300) return; const i = (heroIdx + 1) % n; car.scrollTo({ left: (T.dir === "rtl" ? -1 : 1) * i * step(), behavior: "smooth" }); setDot(i); };
+ heroTimer = setInterval(next, 5500);
+ car.addEventListener("touchstart", () => { clearInterval(heroTimer); heroTimer = setInterval(next, 8000); }, { passive: true });
+}
+let revIO;
+function reveal(root) {
+ revIO = revIO || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revIO.unobserve(e.target); } }), { rootMargin: "0px 0px -40px 0px" });
+ root.querySelectorAll(".card:not(.in),.zc:not(.in),.bi:not(.in)").forEach((c, i) => { c.classList.add("rvl"); c.style.setProperty("--d", (i % 6) * 45 + "ms"); revIO.observe(c); });
+}
+function more() { const L = list(); if (FEED0 + shown >= L.length) return; const n = L.slice(FEED0 + shown, FEED0 + shown + PAGE); shown += n.length; $("#feed").insertAdjacentHTML("beforeend", n.map(card).join("")); reveal($("#feed")); }
 function skeleton() {
  $("#hero").innerHTML = `<div class="hero sk"></div>`;
  $("#feed").innerHTML = Array(4).fill(`<div class="card"><div class="th sk"></div><div class="tx" style="width:100%"><div class="sk" style="height:20px;border-radius:7px;width:38%"></div><div class="sk" style="height:17px;border-radius:7px;margin-top:12px;width:100%"></div><div class="sk" style="height:17px;border-radius:7px;margin-top:8px;width:72%"></div></div></div>`).join("");
@@ -201,7 +230,7 @@ function renderZubda() {
   html = `<div class="zhero"><span class="zi">${IC.star}</span><div><b>${t("zubdaWait")}</b><small>${t("zubdaFallback")}</small></div></div><div class="zi-list">` +
    L.map((p, i) => `<button class="zc press" data-sc="${esc(p.sc)}" style="direction:rtl;text-align:right"><span class="n">${i + 1}</span><div><h3>${esc(P(p).title)}</h3><p>${esc(P(p).ex.slice(0, 160))}</p><div class="s">${t(acc(p))}</div></div></button>`).join("") + `</div>`;
  }
- $("#zlist").innerHTML = html;
+ $("#zlist").innerHTML = html; reveal($("#zlist"));
  $("#zDot").classList.toggle("hide", !(fresh && LS.get("zSeen", "") !== z.date) || cur === "zubda");
 }
 
@@ -223,6 +252,7 @@ function renderNews() {
  $("#blist").innerHTML = L.length ? L.map(x => `<button class="bi press${x.urgent ? " u" : ""}" data-link="${esc(x.link)}"><div class="tm">${hm(x.ts)}<small>${ago(x.ts)}</small></div><div><h4>${esc(x.t)}</h4><div class="s"><b>${esc(x.src)}</b>${x.also && x.also.length ? " + " + esc(x.also.slice(0, 2).join("، ")) : ""} · ${C[x.cat] || C.world}${x.tr === true ? `<span class="tr">${t("translated")}</span>` : ""}</div></div></button>`).join("")
   : empty(IC.wifi, navigator.onLine ? t("collecting") : t("offline"), "");
  $("#bupd").textContent = NEWS && NEWS.updated ? t("newsUpd", ago(NEWS.updated)) : "";
+ reveal($("#blist"));
 }
 
 /* ================= post sheet ================= */
@@ -265,7 +295,7 @@ async function translatePost(btn) {
  $("#dT").style.fontFamily = $("#dB").style.fontFamily = S.lang === "ku" ? "Kufi,Cairo,sans-serif" : "";
  btn.dataset.on = "1"; btn.lastChild.textContent = t("original");
 }
-function toggleSave(btn) {
+function toggleSave() {
  const p = curPost; if (!p) return; vib();
  if (saved.has(p.sc)) { saved.delete(p.sc); toast(t("unsavedT")); } else { saved.add(p.sc); toast(t("savedT")); }
  LS.set("saved", [...saved]);
@@ -313,32 +343,85 @@ async function shareImage(p) {
 }
 
 /* ================= reels viewer ================= */
-let rvList = [], io;
+let rvList = [], io, rvCur = -1, muted = false;
+const hasVid = p => VIDS.has(p.sc);
+function slide(p, k) {
+ const v = hasVid(p);
+ return `<section class="rs${v ? " v" : ""}" data-k="${k}">
+  <div class="fr">${cover(p, 26)}</div>
+  ${v ? `<video playsinline loop preload="none" poster="${esc(U.thumb(p.sc))}" data-src="${esc(U.vid(p.sc))}"></video><div class="tapz"></div><span class="pz">${IC.play}</span><div class="prog"><i></i></div><span class="ld"></span>`
+      : `<button class="igb" data-open="${igUrl(p)}">${IC.ig}<span>${t("watchOnIg")}</span></button>`}
+  <div class="shade"></div>
+  <div class="info"><div class="who"><span class="av ${acc(p)}"></span><b>${t(acc(p))}</b><small>${ago(p.ts)}</small></div><h2>${esc(P(p).title)}</h2>${P(p).ex ? `<p class="cap">${esc(P(p).ex)}</p>` : ""}</div>
+  <div class="acts">
+   <button data-a="save" data-sc="${esc(p.sc)}" data-nopen="1"><span>${saved.has(p.sc) ? IC.saved : IC.save}</span>${t("save")}</button>
+   <button data-a="shareImg" data-nopen="1" data-sc="${esc(p.sc)}"><span>${IC.share}</span>${t("share")}</button>
+   <button data-a="details" data-k="${k}"><span>${IC.info}</span>${t("details")}</button>
+   <button data-open="${igUrl(p)}"><span>${IC.ig}</span>IG</button>
+  </div></section>`;
+}
 function openReels(sc, push = true) {
  const base = list().length ? list() : POSTS;
- rvList = base.filter(isVid).length ? base : POSTS;
+ rvList = base.filter(isVid); if (!rvList.length) rvList = base;
  let i = Math.max(0, rvList.findIndex(p => p.sc === sc));
- $("#rvl").innerHTML = rvList.map((p, k) => `<section class="rs" data-k="${k}"><div class="bgb" data-bg="${esc(U.thumb(p.sc))}"></div><div class="fr">${Math.abs(k - i) < 3 ? cover(p, 26) : ""}</div><div class="shade"></div>
-  <button class="bp" data-play="${k}">${IC.play}</button><div class="hint">${t("tapPlay")}</div>
-  <div class="info">${badge(p)}<h2>${esc(P(p).title)}</h2><p>${esc(P(p).ex)}</p></div>
-  <div class="acts"><button data-a="save" data-sc="${esc(p.sc)}" data-nopen="1"><span>${saved.has(p.sc) ? IC.saved : IC.save}</span>${t("save")}</button><button data-a="shareImg" data-nopen="1" data-sc="${esc(p.sc)}"><span>${IC.share}</span>${t("share")}</button><button data-open="${igUrl(p)}"><span>${IC.ig}</span>${t("openIg")}</button></div></section>`).join("");
- showOv("#rv", push);
- const L = $("#rvl"); L.scrollTop = i * L.clientHeight;
+ if (rvList[i] && rvList[i].sc !== sc) { const p = POSTS.find(x => x.sc === sc); if (p) { rvList = [p, ...rvList]; i = 0; } }
+ const L = $("#rvl"); L.innerHTML = rvList.map(slide).join("");
+ $("#rvm").innerHTML = muted ? IC.mute : IC.vol;
+ showOv("#rv", push); rvCur = -1;
+ L.scrollTop = i * L.clientHeight;
  io?.disconnect();
- io = new IntersectionObserver(es => es.forEach(e => {
-  const s = e.target, k = +s.dataset.k;
-  if (e.isIntersecting) {
-   curPost = rvList[k];
-   for (let j = k - 1; j <= k + 2; j++) { const n = L.children[j]; if (n && !n.querySelector(".fr").children.length) { n.querySelector(".fr").innerHTML = cover(rvList[j], 26); } if (n) { const b = n.querySelector(".bgb"); if (!b.style.backgroundImage) b.style.backgroundImage = `url("${b.dataset.bg}")`; } }
-  } else { const em = s.querySelector(".emb"); if (em) em.remove(); }
- }), { root: L, threshold: .6 });
- [...L.children].forEach(s => io.observe(s));
- curPost = rvList[i];
+ io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) activate(+e.target.dataset.k); }), { root: L, threshold: .65 });
+ [...L.children].forEach(x => io.observe(x));
+ requestAnimationFrame(() => activate(i));
 }
-function playReel(k) {
- const p = rvList[k], s = $(`#rvl .rs[data-k="${k}"]`); if (!p || !s) return; vib();
- const fr = s.querySelector(".fr"); if (fr.querySelector(".emb")) return;
- fr.insertAdjacentHTML("beforeend", `<div class="emb"><iframe src="https://www.instagram.com/${isVid(p) ? "reel" : "p"}/${p.sc}/embed/" allow="autoplay; encrypted-media; fullscreen" scrolling="no"></iframe></div>`);
+function activate(k) {
+ if (k === rvCur) return; rvCur = k; curPost = rvList[k];
+ const L = $("#rvl");
+ [...L.querySelectorAll("video")].forEach(v => { const s = +v.closest(".rs").dataset.k; if (s !== k) { v.pause(); if (Math.abs(s - k) > 2 && v.src) { v.removeAttribute("src"); v.load(); } } });
+ [k + 1].forEach(j => { const v = L.children[j]?.querySelector("video"); if (v && !v.src) { v.preload = "auto"; v.src = v.dataset.src; } });
+ const s = L.children[k], v = s?.querySelector("video"); if (!v) return;
+ if (!v.src) v.src = v.dataset.src;
+ v.muted = muted; v.currentTime = 0;
+ s.classList.remove("paused");
+ const pr = s.querySelector(".prog i");
+ v.ontimeupdate = () => { if (v.duration) pr.style.transform = `scaleX(${v.currentTime / v.duration})`; };
+ v.onwaiting = () => s.classList.add("buf"); v.onplaying = () => s.classList.remove("buf");
+ v.onerror = () => { s.classList.remove("v", "buf"); s.querySelector(".pz")?.remove(); v.remove(); s.insertAdjacentHTML("beforeend", `<button class="igb" data-open="${igUrl(rvList[k])}">${IC.ig}<span>${t("watchOnIg")}</span></button>`); };
+ const pl = v.play(); if (pl) pl.catch(() => { v.muted = muted = true; $("#rvm").innerHTML = IC.mute; v.play().catch(() => s.classList.add("paused")); });
+}
+let lastTap = 0;
+function tapVideo(s, e) {
+ const now = Date.now(), v = s.querySelector("video");
+ if (now - lastTap < 280) { // double tap = save with heart burst
+  clearTimeout(window._tp); lastTap = 0;
+  const h = document.createElement("span"); h.className = "burst"; h.innerHTML = IC.saved;
+  const r = s.getBoundingClientRect(); h.style.left = (e.clientX - r.left) + "px"; h.style.top = (e.clientY - r.top) + "px"; s.appendChild(h); setTimeout(() => h.remove(), 900);
+  curPost = rvList[+s.dataset.k]; if (!saved.has(curPost.sc)) toggleSave(); else vib();
+  return;
+ }
+ lastTap = now;
+ window._tp = setTimeout(() => { if (!v) return; if (v.paused) { v.play(); s.classList.remove("paused"); } else { v.pause(); s.classList.add("paused"); } vib(); }, 280);
+}
+function closeReels() { $$("#rvl video").forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); }); }
+
+/* ================= about ================= */
+function openAbout() {
+ const A = t("aboutX");
+ $("#pn").innerHTML = `<button class="xb" data-a="back">${IC.down}</button>
+ <div class="ab-hero"><div class="ab-glow"></div><div class="logo ab-logo"><span class="w">سالفة</span><span class="b2"><em class="p">صدك لو جذب؟</em><em class="o">بدقيقة</em></span></div><p>${A.tag}</p></div>
+ <div class="ab">
+  <h2>${A.whoT}</h2><p>${A.who}</p>
+  <div class="ab-pages">
+   <div class="pg salfa"><b>${t("salfa")}</b><small>${A.salfa}</small></div>
+   <div class="pg sidk"><b>${t("sidk")}</b><small>${A.sidk}</small></div>
+  </div>
+  <h2>${A.valT}</h2>
+  <div class="vals">${A.vals.map(([i, h, d]) => `<div class="val"><span>${i}</span><div><b>${h}</b><small>${d}</small></div></div>`).join("")}</div>
+  <h2>${A.contactT}</h2><p>${A.contact}</p>
+  <div class="dact"><button class="btn pr" data-open="https://ig.me/m/salfa.bdaqiqa">${IC.ig}${A.dm}</button><button class="btn" data-open="https://salfa-bdaqiqa.vercel.app">${A.site}</button></div>
+  <p class="ab-foot">${t("version", nat("version") || "web")} · © 2026 ${t("salfa")}</p>
+ </div>`;
+ $("#pn").scrollTop = 0; showOv("#sheet", true);
 }
 
 /* ================= overlays + nav ================= */
@@ -346,7 +429,7 @@ const stack = [];
 function showOv(sel, push) { const e = $(sel); e.classList.add("on"); if (!stack.includes(sel)) stack.push(sel); if (push) history.pushState({ ov: sel }, ""); }
 function closeTop() {
  const sel = stack.pop(); if (!sel) return false; const e = $(sel); e.classList.remove("on");
- if (sel === "#rv") setTimeout(() => { if (!e.classList.contains("on")) { $("#rvl").innerHTML = ""; io?.disconnect(); } }, 350);
+ if (sel === "#rv") { closeReels(); setTimeout(() => { if (!e.classList.contains("on")) { $("#rvl").innerHTML = ""; io?.disconnect(); } }, 350); }
  if (sel === "#srch") $("#q").blur();
  return true;
 }
@@ -360,8 +443,11 @@ function movePill(anim = true) {
 }
 function go(v) {
  if (v === cur) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
- vib(); cur = v;
+ vib();
+ const order = ["home", "zubda", "news", "live", "more"], dir = order.indexOf(v) > order.indexOf(cur) ? 1 : -1;
+ cur = v; document.documentElement.style.setProperty("--vdir", dir * (T.dir === "rtl" ? -1 : 1));
  $$(".view").forEach(e => e.classList.toggle("on", e.id === "v-" + v));
+ document.body.classList.remove("hid");
  $$("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
  movePill(); window.scrollTo(0, 0);
  if (v === "live" && !$("#lvf").src) $("#lvf").src = U.live;
@@ -394,12 +480,15 @@ document.addEventListener("click", e => {
   if (act === "save") { if (a.dataset.sc) curPost = POSTS.find(p => p.sc === a.dataset.sc); toggleSave(a); return; }
   if (act === "shareImg") { vib(); const p = a.dataset.sc ? POSTS.find(x => x.sc === a.dataset.sc) : curPost; if (p) shareImage(p); return; }
   if (act === "shareApp") { shareText(t("shareText"), U.dl); return; }
+  if (act === "details") { const p = rvList[+a.dataset.k]; if (p) { $("#rvl video")?.pause; $$("#rvl video").forEach(v => v.pause()); openPost(p.sc); } return; }
+  if (act === "mute") { muted = !muted; a.innerHTML = muted ? IC.mute : IC.vol; $$("#rvl video").forEach(v => v.muted = muted); vib(); return; }
+  if (act === "about") { openAbout(); return; }
  }
- const pl = tgt.closest("[data-play]"); if (pl) { playReel(+pl.dataset.play); return; }
  const o = tgt.closest("[data-open]"); if (o) { vib(); open(o.dataset.open); return; }
  const l = tgt.closest("[data-link]"); if (l) { vib(); open(l.dataset.link); return; }
  const rl = tgt.closest("[data-reel]"); if (rl) { vib(); openReels(rl.dataset.reel); return; }
- const info = tgt.closest(".rs .info"); if (info) { const k = +info.closest(".rs").dataset.k; openPost(rvList[k].sc); return; }
+ const tz = tgt.closest(".rs .tapz"); if (tz) { tapVideo(tz.closest(".rs"), e); return; }
+ const cp = tgt.closest(".rs .info"); if (cp) { cp.classList.toggle("open"); return; }
  const c = tgt.closest("[data-sc]"); if (c && !c.dataset.nopen) { vib(); if ($("#srch").classList.contains("on")) { stack.splice(stack.indexOf("#srch"), 1); $("#srch").classList.remove("on"); history.replaceState({ ov: "#sheet" }, ""); openPost(c.dataset.sc, false); } else openPost(c.dataset.sc); return; }
  const nb = tgt.closest("nav button"); if (nb) { go(nb.dataset.v); return; }
  const ch = tgt.closest("#chips .chip"); if (ch) { vib(); filter = ch.dataset.f; $$("#chips .chip").forEach(x => x.classList.toggle("on", x === ch)); renderHome(); return; }
@@ -415,7 +504,13 @@ document.addEventListener("click", e => {
 });
 $("#hlogo").onclick = () => { go("home"); window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("#q").addEventListener("input", () => { clearTimeout(window._sq); window._sq = setTimeout(doSearch, 160); });
-window.addEventListener("scroll", () => { if (cur === "home" && innerHeight + scrollY > document.body.offsetHeight - 900) more(); }, { passive: true });
+let lastY = 0;
+window.addEventListener("scroll", () => {
+ const y = scrollY;
+ if (cur === "home" && innerHeight + y > document.body.offsetHeight - 900) more();
+ if (Math.abs(y - lastY) > 8) { document.body.classList.toggle("hid", y > lastY && y > 140); lastY = y; }
+ document.body.classList.toggle("scr", y > 6);
+}, { passive: true });
 
 /* pull to refresh */
 let y0 = null, pull = 0; const ptr = $("#ptr");
@@ -424,7 +519,7 @@ addEventListener("touchmove", e => { if (y0 == null) return; pull = Math.max(0, 
 addEventListener("touchend", async () => { if (y0 == null) return; y0 = null; if (pull > 130) { vib(); ptr.classList.add("spin"); ptr.style.transform = "translateY(10px)"; await refresh(); toast(t("refreshed")); } ptr.classList.remove("spin"); ptr.style.opacity = 0; ptr.style.transform = ""; pull = 0; });
 
 async function refresh() {
- await Promise.all([loadPosts().catch(() => {}), loadNews(), loadZubda()]);
+ await Promise.all([loadPosts().catch(() => {}), loadNews(), loadZubda(), loadVids()]);
  renderHome(); renderTicker(); renderZubda(); if (cur === "news") renderNews();
 }
 

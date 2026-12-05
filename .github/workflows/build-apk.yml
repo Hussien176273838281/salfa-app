@@ -38,7 +38,7 @@ jobs:
         working-directory: android
         env:
           VERSION_CODE: ${{ github.run_number }}
-          VERSION_NAME: 3.0.${{ github.run_number }}
+          VERSION_NAME: 4.0.${{ github.run_number }}
         run: gradle assembleRelease --no-daemon
 
       - name: Rename
@@ -50,7 +50,7 @@ jobs:
       - name: Publish download link (GitHub Release)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v3.0.${{ github.run_number }}
-          name: سالفة v3.0.${{ github.run_number }}
+          tag_name: v4.0.${{ github.run_number }}
+          name: سالفة v4.0.${{ github.run_number }}
           files: salfa.apk
           make_latest: true
