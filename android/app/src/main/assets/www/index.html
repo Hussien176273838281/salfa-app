@@ -1,538 +1,147 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#0A0A0C">
+<meta name="color-scheme" content="dark light">
 <title>سالفة</title>
-<style>
-@font-face{font-family:Cairo;src:url(Cairo.ttf) format("truetype");font-weight:200 1000;font-display:block}
-:root{
- --bg:#0A0A0C;--bg2:#111115;--card:#16161B;--card2:#1C1C22;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
- --ink:#F6F6F8;--mut:#9A9AA6;--mut2:#6D6D78;
- --o:#FF6A00;--o2:#FF8A3D;--od:#8F3B00;--p:#7A35D6;--p2:#B58BFF;--pd:#2A0F3D;--r:#E11D2A;--g:#22C55E;
- --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
- --ease:cubic-bezier(.2,.8,.2,1);
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;overscroll-behavior:none}
-body{min-height:100vh;-webkit-font-smoothing:antialiased;user-select:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-img{display:block}
-.hide{display:none!important}
-
-/* ===== intro ===== */
-#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .5s .1s,visibility .6s}
-#intro.out{opacity:0;visibility:hidden}
-.logo{display:inline-flex;flex-direction:column;align-items:center;transform:rotate(-4deg)}
-.logo .w{font-weight:900;line-height:1;letter-spacing:-.5px}
-.logo .b{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(110deg,var(--p) 0 50%,var(--o) 50% 100%);box-shadow:.12em .15em 0 var(--pd)}
-.logo .b i{width:0;height:0;border-top:.2em solid transparent;border-bottom:.2em solid transparent;border-left:.31em solid #fff;margin-left:.05em}
-#intro .logo{font-size:84px}
-#intro .w{animation:wIn .7s var(--ease) both}
-#intro .b{width:2.7em;height:.84em;border-radius:.22em;margin-top:.16em;animation:bIn .7s .18s var(--ease) both}
-#intro .b i{animation:pop .4s .6s var(--ease) both}
-@keyframes wIn{from{opacity:0;transform:translateY(24px);filter:blur(10px)}}
-@keyframes bIn{from{opacity:0;transform:scaleX(0)}}
-@keyframes pop{from{transform:scale(0)}}
-
-/* ===== header ===== */
-header{position:sticky;top:0;z-index:20;padding:calc(var(--st) + 10px) 18px 10px;background:linear-gradient(var(--bg) 70%,rgba(10,10,12,0));display:flex;align-items:center;justify-content:space-between}
-header .logo{font-size:30px}
-header .b{width:2.6em;height:.66em;border-radius:.2em;margin-top:.12em}
-header .b i{border-top-width:.15em;border-bottom-width:.15em;border-left-width:.24em}
-.hbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);position:relative}
-.hbtn svg{width:22px;height:22px}
-.hbtn .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--o);box-shadow:0 0 0 3px var(--card)}
-.hl{display:flex;gap:10px}
-
-/* ===== views ===== */
-main{padding-bottom:calc(var(--sb) + 104px)}
-.view{display:none;animation:vIn .45s var(--ease)}
-.view.on{display:block}
-@keyframes vIn{from{opacity:0;transform:translateY(14px)}}
-
-/* ticker */
-.tick{margin:2px 18px 14px;height:46px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;overflow:hidden}
-.tick .k{flex:none;height:100%;display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--r);font-weight:900;font-size:15px}
-.tick .k i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
-.tick .vp{flex:1;overflow:hidden;direction:ltr;position:relative;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.tick .mv{position:absolute;top:0;bottom:0;display:flex;align-items:center;white-space:nowrap;will-change:transform}
-.tick .it{direction:rtl;font-size:14.5px;font-weight:700;padding:0 18px;display:inline-flex;align-items:center;gap:10px}
-.tick .it::after{content:"";width:6px;height:6px;background:var(--o);transform:rotate(45deg)}
-@keyframes blink{50%{opacity:.25}}
-
-/* chips */
-.chips{display:flex;gap:8px;padding:0 18px 16px;overflow-x:auto;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:14.5px;color:var(--mut);transition:.25s var(--ease)}
-.chip .d{width:9px;height:9px;border-radius:50%}
-.chip.on{background:var(--ink);color:#0A0A0C;border-color:var(--ink)}
-
-/* hero */
-.hero{position:relative;margin:0 18px 22px;border-radius:30px;overflow:hidden;aspect-ratio:4/5;background:var(--card);box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
-.hero .cv,.card .cv,.reel .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(5,5,8,.55) 58%,rgba(5,5,8,.97));pointer-events:none}
-.hero .in{position:absolute;inset:auto 0 0;padding:22px;z-index:2}
-.hero h1{font-size:27px;line-height:1.35;font-weight:900;text-wrap:balance;margin:12px 0 10px}
-.hero .meta{color:#cfcfd6}
-.badge{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:900;transform:rotate(-2deg);box-shadow:3px 4px 0 rgba(0,0,0,.35)}
-.badge.salfa{background:var(--o);color:#0A0A0C}
-.badge.sidk{background:var(--p);color:#fff}
-.new{display:inline-flex;align-items:center;gap:6px;margin-inline-start:8px;font-size:12.5px;font-weight:900;color:#fff;background:rgba(225,29,42,.9);padding:5px 10px;border-radius:9px;vertical-align:middle}
-.new i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1s infinite}
-.play{position:absolute;z-index:3;top:18px;left:18px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25)}
-.play svg{width:22px;height:22px;margin-left:3px}
-.meta{display:flex;align-items:center;gap:14px;font-size:13px;font-weight:700;color:var(--mut)}
-.meta span{display:inline-flex;align-items:center;gap:5px}
-.meta svg{width:15px;height:15px}
-
-/* section title */
-.sec{display:flex;align-items:center;justify-content:space-between;padding:4px 18px 12px}
-.sec h2{font-size:20px;font-weight:900;display:flex;align-items:center;gap:10px}
-.sec h2::before{content:"";width:6px;height:22px;border-radius:4px;background:linear-gradient(var(--o),var(--p))}
-.sec small{font-size:13px;color:var(--mut);font-weight:700}
-
-/* reels row */
-.reels{display:flex;gap:12px;overflow-x:auto;padding:0 18px 24px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.reels::-webkit-scrollbar{display:none}
-.reel{position:relative;flex:none;width:138px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--card);scroll-snap-align:start;border:1px solid var(--line)}
-.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.92))}
-.reel p{position:absolute;inset:auto 10px 10px;z-index:2;font-size:13px;font-weight:800;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.reel .tag{position:absolute;z-index:2;top:9px;right:9px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.4)}
-
-/* feed card */
-.feed{padding:0 18px;display:flex;flex-direction:column;gap:14px}
-.card{display:flex;gap:14px;padding:12px;border-radius:24px;background:var(--card);border:1px solid var(--line);transition:transform .2s var(--ease)}
-.card:active,.reel:active,.hero:active{transform:scale(.975)}
-.card .th{position:relative;flex:none;width:104px;aspect-ratio:9/14;border-radius:16px;overflow:hidden;background:var(--card2)}
-.card .tx{flex:1;min-width:0;display:flex;flex-direction:column;padding:4px 0}
-.card h3{font-size:16.5px;line-height:1.5;font-weight:900;margin:8px 0 6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card .ex{font-size:13.5px;line-height:1.6;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .meta{margin-top:auto;padding-top:8px}
-.card .badge{height:24px;font-size:11.5px;padding:0 9px;border-radius:8px;align-self:flex-start}
-.vi{position:absolute;bottom:7px;left:7px;z-index:2;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
-.vi svg{width:11px;height:11px;margin-left:2px}
-
-/* typographic fallback cover */
-.tc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:12%;overflow:hidden}
-.tc.salfa{background:radial-gradient(120% 80% at 100% 0,rgba(255,106,0,.55),transparent 60%),linear-gradient(160deg,#1d1209,#0b0b0d)}
-.tc.sidk{background:radial-gradient(120% 80% at 100% 0,rgba(122,53,214,.6),transparent 60%),linear-gradient(160deg,#160c22,#0b0b0d)}
-.tc b{font-weight:900;line-height:1.35;text-wrap:balance}
-.tc em{position:absolute;bottom:8%;left:8%;font-style:normal;font-size:.62em;opacity:.55;font-weight:900}
-
-/* skeleton */
-.sk{background:linear-gradient(90deg,var(--card) 0%,var(--card2) 50%,var(--card) 100%);background-size:200% 100%;animation:sh 1.2s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-
-/* ===== breaking view ===== */
-.bhead{padding:4px 18px 16px}
-.bhead h1{font-size:30px;font-weight:900;display:flex;align-items:center;gap:12px}
-.live{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:9px;background:var(--r);font-size:14px;font-weight:900}
-.live i{width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1s infinite}
-.bhead p{color:var(--mut);font-size:14px;font-weight:700;margin-top:6px}
-.blist{padding:0 18px;display:flex;flex-direction:column;gap:10px}
-.bi{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
-.bi.u{border-color:rgba(225,29,42,.55);background:linear-gradient(90deg,#16161B,#220c10)}
-.bi .tm{font-weight:900;font-size:17px;color:var(--o2);text-align:center;direction:ltr;line-height:1.2}
-.bi.u .tm{color:#ff5a64}
-.bi .tm small{display:block;font-size:11.5px;color:var(--mut2);font-weight:700;direction:rtl}
-.bi h4{font-size:15.5px;line-height:1.6;font-weight:800}
-.bi .s{font-size:12.5px;color:var(--mut);margin-top:4px;font-weight:700}
-.bi .s b{color:var(--o2)}
-
-/* ===== live view ===== */
-.lvwrap{margin:0 18px;border-radius:28px;overflow:hidden;background:#000;border:1px solid var(--line2);aspect-ratio:9/16;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
-.lvwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.lvact{display:flex;gap:10px;margin:14px 18px 0}
-.btn{flex:1;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:900;font-size:15px;background:var(--card);border:1px solid var(--line)}
-.btn.pr{background:var(--o);color:#0A0A0C;border-color:var(--o)}
-.btn.pu{background:var(--p);border-color:var(--p)}
-.btn svg{width:20px;height:20px}
-
-/* ===== more view ===== */
-.grp{margin:0 18px 18px;border-radius:24px;background:var(--card);border:1px solid var(--line);overflow:hidden}
-.grp h5{font-size:13px;color:var(--mut);font-weight:800;padding:14px 18px 4px}
-.row{display:flex;align-items:center;gap:14px;padding:14px 18px;min-height:62px}
-.row+.row{border-top:1px solid var(--line)}
-.row .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
-.row .ic svg{width:20px;height:20px}
-.row .t{flex:1}.row .t b{display:block;font-size:15.5px;font-weight:800}.row .t small{font-size:12.5px;color:var(--mut);font-weight:700}
-.sw{position:relative;width:52px;height:30px;border-radius:99px;background:#2b2b33;transition:.25s;flex:none}
-.sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s var(--ease)}
-.sw.on{background:var(--o)}.sw.on::after{right:25px}
-.pages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 18px 18px}
-.pg{position:relative;border-radius:24px;padding:18px 16px;overflow:hidden;border:1px solid var(--line);min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
-.pg.salfa{background:radial-gradient(100% 90% at 100% 0,rgba(255,106,0,.35),transparent 65%),var(--card)}
-.pg.sidk{background:radial-gradient(100% 90% at 100% 0,rgba(122,53,214,.45),transparent 65%),var(--card)}
-.pg b{font-size:19px;font-weight:900;line-height:1.3}.pg small{font-size:12.5px;color:var(--mut);font-weight:700;direction:ltr;text-align:right}
-.pg .lk{display:flex;gap:8px;margin-top:12px}
-.pg .lk button{flex:1;height:38px;border-radius:12px;background:rgba(255,255,255,.08);font-size:13px;font-weight:800}
-.foot{text-align:center;color:var(--mut2);font-size:12.5px;font-weight:700;padding:8px 0 20px}
-
-/* ===== bottom nav ===== */
-nav{position:fixed;z-index:30;left:14px;right:14px;bottom:calc(var(--sb) + 12px);height:72px;border-radius:26px;background:rgba(22,22,27,.78);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--line2);display:flex;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:20px;color:var(--mut2);font-size:12px;font-weight:800;position:relative;transition:color .25s}
-nav button svg{width:25px;height:25px;transition:transform .3s var(--ease)}
-nav button.on{color:var(--ink)}
-nav button.on svg{transform:translateY(-1px) scale(1.06)}
-nav .pill{position:absolute;top:6px;bottom:6px;width:calc((100% - 12px)/4);right:6px;border-radius:20px;background:rgba(255,255,255,.08);transition:transform .45s var(--ease)}
-nav button .rd{position:absolute;top:10px;left:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:var(--r)}
-
-/* ===== sheet (post detail) ===== */
-#sheet{position:fixed;inset:0;z-index:50;visibility:hidden}
-#sheet.on{visibility:visible}
-#sheet .sc{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .35s}
-#sheet.on .sc{opacity:1}
-#sheet .pn{position:absolute;inset:0;background:var(--bg);transform:translateY(100%);transition:transform .5s var(--ease);overflow-y:auto;overscroll-behavior:contain}
-#sheet.on .pn{transform:none}
-.dv{position:relative;aspect-ratio:4/5;background:var(--card)}
-.dv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 25%,transparent 55%,var(--bg))}
-.dv .cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dv .play{top:50%;left:50%;transform:translate(-50%,-50%);width:78px;height:78px}
-.dv .play svg{width:30px;height:30px}
-.close{position:absolute;z-index:4;top:calc(var(--st) + 12px);right:16px;width:44px;height:44px;border-radius:14px;background:rgba(0,0,0,.45);backdrop-filter:blur(12px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.15)}
-.close svg{width:22px;height:22px}
-.db{padding:0 20px calc(var(--sb) + 30px);margin-top:-60px;position:relative;z-index:3}
-.db h1{font-size:26px;line-height:1.45;font-weight:900;margin:14px 0 12px;text-wrap:balance}
-.db .body{font-size:16.5px;line-height:1.95;color:#dcdce2;white-space:pre-line;font-weight:600}
-.q{margin:20px 0 0;padding:16px;border-radius:20px;background:linear-gradient(110deg,rgba(122,53,214,.22),rgba(255,106,0,.18));border:1px solid var(--line2);display:flex;gap:12px;align-items:center;font-weight:800;font-size:15px;line-height:1.6}
-.q svg{width:26px;height:26px;flex:none;color:var(--o2)}
-.srcs{margin-top:18px}.srcs h6{font-size:13px;color:var(--mut);font-weight:800;margin-bottom:8px}
-.srcs div{display:flex;flex-wrap:wrap;gap:8px}
-.srcs span{padding:7px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:800}
-.tags{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:16px}
-.tags span{color:var(--p2);font-size:13.5px;font-weight:800}
-.dact{display:flex;gap:10px;margin-top:22px}
-.dact .btn{height:56px}
-.ic-btn{flex:none!important;width:56px}
-
-/* toast */
-#toast{position:fixed;z-index:80;left:50%;bottom:calc(var(--sb) + 100px);transform:translate(-50%,20px);opacity:0;background:#fff;color:#0A0A0C;font-weight:900;font-size:14px;padding:12px 20px;border-radius:14px;transition:.35s var(--ease);pointer-events:none;white-space:nowrap}
-#toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* search */
-#srch{position:fixed;inset:0;z-index:45;background:var(--bg);padding:calc(var(--st) + 12px) 18px 20px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease);overflow-y:auto}
-#srch.on{opacity:1;visibility:visible;transform:none}
-.sbar{display:flex;gap:10px;margin-bottom:16px}
-.sbar input{flex:1;height:50px;border-radius:16px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:700;padding:0 16px;outline:none}
-.sbar input:focus{border-color:var(--o)}
-.empty{text-align:center;color:var(--mut);padding:50px 20px;font-weight:700}
-.empty svg{width:56px;height:56px;opacity:.4;margin-bottom:10px}
-
-/* pull to refresh */
-#ptr{position:fixed;z-index:25;top:calc(var(--st) + 70px);left:50%;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--card2);border:1px solid var(--line2);display:grid;place-items:center;transform:translateY(-80px) scale(.6);opacity:0;transition:transform .2s,opacity .2s}
-#ptr svg{width:22px;height:22px;color:var(--o)}
-#ptr.spin svg{animation:rot .8s linear infinite}
-@keyframes rot{to{transform:rotate(360deg)}}
-</style>
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 
-<div id="intro"><div class="logo"><div class="w">سالفة</div><div class="b"><i></i></div></div></div>
+<!-- ============ INTRO ============ -->
+<div id="intro">
+ <div class="in-stage">
+  <div class="in-logo">
+   <div class="in-word"><span>سالفة</span></div>
+   <div class="in-bar">
+    <i class="in-p"></i><i class="in-o"></i><b class="in-shine"></b>
+    <span class="in-tri"></span>
+   </div>
+  </div>
+  <p class="in-tag" data-i="tagline"></p>
+ </div>
+</div>
 
-<header>
- <div class="logo" id="hlogo"><div class="w">سالفة</div><div class="b"><i></i></div></div>
+<!-- ============ ONBOARDING ============ -->
+<div id="ob" class="hide">
+ <div class="ob-top"><div class="ob-prog"><i></i><i></i><i></i></div><button class="ob-skip" data-i="skip"></button></div>
+ <div class="ob-track">
+  <section class="ob-s">
+   <div class="ob-art art-lang"><span>ع</span><span>A</span><span>ک</span></div>
+   <h1 data-i="ob1t"></h1><p data-i="ob1s"></p>
+   <div class="langs">
+    <button data-lang="ar"><b>العربية</b><small>أهلاً بيك</small></button>
+    <button data-lang="en"><b>English</b><small>Welcome</small></button>
+    <button data-lang="ku"><b>کوردی</b><small>بەخێربێیت</small></button>
+   </div>
+  </section>
+  <section class="ob-s">
+   <div class="ob-art art-pages"><i class="o"></i><i class="p"></i></div>
+   <h1 data-i="ob2t"></h1><p data-i="ob2s"></p>
+   <div class="follow">
+    <button class="fl salfa" data-follow="salfa"><span class="fl-ck"></span><b data-i="salfa"></b><small data-i="salfaDesc"></small></button>
+    <button class="fl sidk" data-follow="sidk"><span class="fl-ck"></span><b data-i="sidk"></b><small data-i="sidkDesc"></small></button>
+   </div>
+  </section>
+  <section class="ob-s">
+   <div class="ob-art art-bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><em></em></div>
+   <h1 data-i="ob3t"></h1><p data-i="ob3s"></p>
+   <ul class="ob-list"><li data-i="ob3a"></li><li data-i="ob3b"></li><li data-i="ob3c"></li></ul>
+  </section>
+ </div>
+ <div class="ob-foot"><button class="btn pr ob-next" data-i="next"></button><button class="ob-later hide" data-i="later"></button></div>
+</div>
+
+<!-- ============ APP ============ -->
+<header id="hdr">
+ <button class="logo sm" id="hlogo" aria-label="سالفة"><span class="w">سالفة</span><span class="b"><i></i></span></button>
  <div class="hl">
-  <button class="hbtn" id="bSearch" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-  <button class="hbtn" id="bBell" aria-label="الإشعارات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="dot hide" id="bellDot"></span></button>
+  <button class="hbtn" id="bSearch" data-a="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
  </div>
 </header>
 <div id="ptr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
 
 <main>
- <!-- HOME -->
  <section class="view on" id="v-home">
-  <div class="tick" id="tick"><div class="k"><i></i>عاجل</div><div class="vp"><div class="mv" id="mv"></div></div></div>
   <div class="chips" id="chips">
-   <button class="chip on" data-f="all">الكل</button>
-   <button class="chip" data-f="salfa"><span class="d" style="background:var(--o)"></span>السالفة بدقيقة</button>
-   <button class="chip" data-f="sidk"><span class="d" style="background:var(--p)"></span>صدك لو جذب</button>
-   <button class="chip" data-f="saved"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>المحفوظة</button>
+   <button class="chip on" data-f="all" data-i="all"></button>
+   <button class="chip" data-f="salfa"><span class="d o"></span><span data-i="salfa"></span></button>
+   <button class="chip" data-f="sidk"><span class="d p"></span><span data-i="sidk"></span></button>
+   <button class="chip" data-f="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-i="saved"></span></button>
   </div>
   <div id="hero"></div>
-  <div id="reelsWrap"><div class="sec"><h2>آخر الريلز</h2><small id="cnt"></small></div><div class="reels" id="reels"></div></div>
-  <div class="sec"><h2>كل السوالف</h2></div>
+  <div id="reelsWrap"><div class="sec"><h2 data-i="latestReels"></h2><button class="sec-a" data-a="allReels"><span data-i="watchAll"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div><div class="reels" id="reels"></div></div>
+  <div class="sec"><h2 data-i="allStories"></h2><small id="cnt"></small></div>
   <div class="feed" id="feed"></div>
   <div class="foot" id="upd"></div>
  </section>
 
- <!-- BREAKING -->
+ <section class="view" id="v-zubda">
+  <div class="vhead"><h1 data-i="zubdaT"></h1><p id="zdate"></p></div>
+  <div id="zlist"></div>
+ </section>
+
  <section class="view" id="v-news">
-  <div class="bhead"><h1>عاجل <span class="live"><i></i>مباشر</span></h1><p id="bupd">أخبار العراق والعالم من +20 مصدر، تتحدث كل دقيقة</p></div>
+  <div class="vhead"><h1><span data-i="newsT"></span> <span class="live"><i></i><span data-i="liveNow"></span></span></h1><p id="bupd"></p></div>
+  <div class="tick" id="tick"><div class="k"><i></i><span data-i="urgent"></span></div><div class="vp"><div class="mv" id="mv"></div></div></div>
   <div class="chips" id="bchips"></div>
   <div class="blist" id="blist"></div>
  </section>
 
- <!-- LIVE -->
  <section class="view" id="v-live">
-  <div class="bhead"><h1>البث <span class="live"><i></i>24/7</span></h1><p>غرفة أخبار السالفة.. بث متواصل بدون انقطاع</p></div>
-  <div class="lvwrap"><iframe id="lvf" allow="autoplay" loading="lazy"></iframe></div>
+  <div class="vhead"><h1><span data-i="liveT"></span> <span class="live"><i></i>24/7</span></h1><p data-i="liveS"></p></div>
+  <div class="lvwrap"><div class="lv-ph"><span class="spin"></span></div><iframe id="lvf" allow="autoplay"></iframe></div>
   <div class="lvact">
-   <button class="btn pr" data-open="https://www.instagram.com/salfa.bdaqiqa/live/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>البث بانستغرام</button>
-   <button class="btn" data-open="https://salfa-bdaqiqa.vercel.app/live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>شاشة كاملة</button>
+   <button class="btn pr" data-open="https://www.instagram.com/salfa.bdaqiqa/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span data-i="liveIg"></span></button>
+   <button class="btn" data-open="https://salfa-bdaqiqa.vercel.app/live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span data-i="fullscreen"></span></button>
   </div>
  </section>
 
- <!-- MORE -->
  <section class="view" id="v-more">
-  <div class="bhead"><h1>المزيد</h1></div>
+  <div class="vhead"><h1 data-i="moreT"></h1></div>
   <div class="pages">
-   <div class="pg salfa"><div><b>السالفة<br>بدقيقة</b></div><div><small>@salfa.bdaqiqa</small><div class="lk"><button data-open="https://www.instagram.com/salfa.bdaqiqa">انستغرام</button><button data-open="https://www.tiktok.com/@salfa.bdaqiqa">تيك توك</button></div></div></div>
-   <div class="pg sidk"><div><b>صدك<br>لو جذب؟</b></div><div><small>@salfa.sidk</small><div class="lk"><button data-open="https://www.instagram.com/salfa.sidk">انستغرام</button><button data-open="https://www.tiktok.com/@salfa.sidk">تيك توك</button></div></div></div>
+   <div class="pg salfa"><b data-i="salfa"></b><small>@salfa.bdaqiqa</small><div class="lk"><button data-open="https://www.instagram.com/salfa.bdaqiqa">Instagram</button><button data-open="https://www.tiktok.com/@salfa.bdaqiqa">TikTok</button></div></div>
+   <div class="pg sidk"><b data-i="sidk"></b><small>@salfa.sidk</small><div class="lk"><button data-open="https://www.instagram.com/salfa.sidk">Instagram</button></div></div>
   </div>
-  <div class="grp"><h5>الإشعارات</h5>
-   <div class="row"><span class="ic" style="background:rgba(255,106,0,.15);color:var(--o)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="t"><b>منشورات السالفة بدقيقة</b><small>إشعار لكل ريل جديد</small></div><button class="sw" data-k="n_salfa"></button></div>
-   <div class="row"><span class="ic" style="background:rgba(122,53,214,.18);color:var(--p2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01"/></svg></span><div class="t"><b>منشورات صدك لو جذب</b><small>كشف الإشاعات أول بأول</small></div><button class="sw" data-k="n_sidk"></button></div>
-   <div class="row"><span class="ic" style="background:rgba(225,29,42,.16);color:#ff5a64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span><div class="t"><b>العواجل المهمة</b><small>الأخبار العاجلة الكبيرة بس</small></div><button class="sw" data-k="n_urgent"></button></div>
+  <div class="grp"><h5 data-i="appearance"></h5>
+   <div class="row col"><div class="t"><b data-i="language"></b></div><div class="seg" id="sLang"><button data-v="ar">العربية</button><button data-v="en">English</button><button data-v="ku">کوردی</button></div></div>
+   <div class="row col"><div class="t"><b data-i="theme"></b></div><div class="seg" id="sTheme"><button data-v="dark" data-i="dark"></button><button data-v="light" data-i="light"></button><button data-v="system" data-i="system"></button></div></div>
+   <div class="row col"><div class="t"><b data-i="fontSize"></b></div><div class="seg" id="sFs"><button data-v="s" style="font-size:13px">Aa</button><button data-v="m" style="font-size:16px">Aa</button><button data-v="l" style="font-size:20px">Aa</button></div></div>
+  </div>
+  <div class="grp"><h5 data-i="notifs"></h5>
+   <div class="row"><span class="ic o"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><div class="t"><b data-i="nSalfa"></b><small data-i="nSalfaS"></small></div><button class="sw" data-k="n_salfa"></button></div>
+   <div class="row"><span class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14M12 18h.01"/></svg></span><div class="t"><b data-i="nSidk"></b><small data-i="nSidkS"></small></div><button class="sw" data-k="n_sidk"></button></div>
+   <div class="row"><span class="ic y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div class="t"><b data-i="nZubda"></b><small data-i="nZubdaS"></small></div><button class="sw" data-k="n_zubda"></button></div>
+   <div class="row"><span class="ic r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div class="t"><b data-i="nUrgent"></b><small data-i="nUrgentS"></small></div><button class="sw" data-k="n_urgent"></button></div>
   </div>
   <div class="grp">
-   <div class="row" data-open="https://salfa-bdaqiqa.vercel.app"><span class="ic" style="background:rgba(255,255,255,.07)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div class="t"><b>الموقع</b><small>salfa-bdaqiqa.vercel.app</small></div></div>
-   <div class="row" id="rShare"><span class="ic" style="background:rgba(255,255,255,.07)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><div class="t"><b>شارك التطبيق</b><small>دز رابط التحميل لأصدقائك</small></div></div>
+   <button class="row" data-a="shareApp"><span class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><div class="t"><b data-i="shareApp"></b><small data-i="shareAppS"></small></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+   <button class="row" data-open="https://salfa-bdaqiqa.vercel.app"><span class="ic g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span><div class="t"><b data-i="website"></b><small>salfa-bdaqiqa.vercel.app</small></div><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
   </div>
-  <div class="foot" id="ver">سالفة</div>
+  <div class="about"><div class="logo xs"><span class="w">سالفة</span><span class="b"><i></i></span></div><p id="ver"></p></div>
  </section>
 </main>
 
 <nav id="nav">
  <span class="pill" id="pill"></span>
- <button class="on" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
- <button data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>عاجل<span class="rd hide" id="newsDot"></span></button>
- <button data-v="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg>مباشر</button>
- <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>المزيد</button>
+ <button class="on" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i="home"></span></button>
+ <button data-v="zubda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5.6L20 9.2l-4.3 3.8 1.3 5.8L12 15.8 7 18.8l1.3-5.8L4 9.2l5.6-.6z"/></svg><span data-i="zubda"></span><i class="rd hide" id="zDot"></i></button>
+ <button data-v="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-i="news"></span><i class="rd hide" id="nDot"></i></button>
+ <button data-v="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg><span data-i="live"></span></button>
+ <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i="more"></span></button>
 </nav>
 
-<div id="sheet"><div class="sc"></div><div class="pn" id="pn"></div></div>
-<div id="srch">
- <div class="sbar"><input id="q" placeholder="دوّر على سالفة..." autocomplete="off"><button class="hbtn" id="sClose" aria-label="سد"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
- <div class="feed" id="sres" style="padding:0"></div>
+<div id="sheet" class="ov"><div class="pn" id="pn"></div></div>
+<div id="rv" class="ov"><div class="rv-list" id="rvl"></div><button class="rv-x" data-a="back"></button></div>
+<div id="srch" class="ov">
+ <div class="sbar"><input id="q" autocomplete="off"><button class="hbtn sx" data-a="back"></button></div>
+ <div class="feed" id="sres"></div>
 </div>
 <div id="toast"></div>
+<canvas id="cv" width="1080" height="1350" class="hide"></canvas>
 
-<script>
-(()=>{
-const REPO="Hussien176273838281/salfa-app";
-const RAW=`https://raw.githubusercontent.com/${REPO}`;
-const URLS={posts:`${RAW}/main/site/posts.json`,thumb:sc=>`${RAW}/main/site/thumbs/${sc}.jpg`,breaking:`${RAW}/live-data/breaking.json`};
-const N=window.SalfaNative||null;
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const PAGE={salfa:{n:"السالفة بدقيقة",h:"salfa.bdaqiqa"},sidk:{n:"صدك لو جذب",h:"salfa.sidk"}};
-const IC={
- heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.5 6.6 4.5c2.1 0 3.6 1.2 4.4 2.6.8-1.4 2.3-2.6 4.4-2.6 3.6 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z"/></svg>',
- cmt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/></svg>',
- clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
- play:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg>',
- x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
- share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
- save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
- saved:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
- ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
- ask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 16h.01"/></svg>',
- search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
-};
-
-/* ---------- helpers ---------- */
-const fmtN=n=>n>=1e6?(n/1e6).toFixed(1).replace(".0","")+"M":n>=1e3?(n/1e3).toFixed(1).replace(".0","")+"K":String(n||0);
-function ago(ts){const m=Math.max(0,Math.round((Date.now()-new Date(ts))/6e4));if(m<1)return"هسه";if(m<60)return`قبل ${m} ${m<11?"دقايق":"دقيقة"}`;const h=Math.round(m/60);if(h<24)return`قبل ${h} ${h<11?"ساعات":"ساعة"}`;const d=Math.round(h/24);if(d===1)return"البارحة";if(d<30)return`قبل ${d} ${d<11?"أيام":"يوم"}`;return new Date(ts).toLocaleDateString("ar-IQ-u-nu-latn",{day:"numeric",month:"long"})}
-const hm=ts=>new Date(ts).toLocaleTimeString("en-GB",{timeZone:"Asia/Baghdad",hour:"2-digit",minute:"2-digit"});
-function parse(p){
- const cap=(p.cap||"").replace(/\r/g,"");
- const lines=cap.split("\n").map(s=>s.trim());
- const tags=[...new Set((cap.match(/#[\p{L}\p{N}_]+/gu)||[]))];
- const fi=lines.findIndex(l=>l.replace(/#[\p{L}\p{N}_]+/gu,"").replace(/[\p{Extended_Pictographic}\s\uFE0F]/gu,"").length>1);
- let src=[],q="";const body=[];
- lines.forEach((l,i)=>{
-  if(i<=fi)return;
-  if(/^المصادر?\s*[:：]/.test(l)){src=l.replace(/^المصادر?\s*[:：]\s*/,"").split(/[|،,]/).map(s=>s.trim()).filter(Boolean);return}
-  if(/^#/.test(l))return;
-  if(/👇\s*$/.test(l)&&!q){q=l.replace(/👇/g,"").trim();return}
-  body.push(l.replace(/#[\p{L}\p{N}_]+/gu,"").trim());
- });
- const title=(lines[fi]||(p.a==="sidk"?"سالفة جديدة من صدك لو جذب":"ريل جديد من السالفة بدقيقة")).replace(/#[\p{L}\p{N}_]+/gu,"").trim();
- const text=body.join("\n").replace(/\n{3,}/g,"\n\n").trim();
- return{title,text,tags,src,q,ex:text.replace(/\n+/g," ")};
-}
-function cover(p,size){
- const P=p._p;const a=p.a==="sidk"?"sidk":"salfa";
- const fb=`<div class="tc ${a}" style="font-size:${size}px"><b>${esc(P.title)}</b><em>${a==="sidk"?"صدك لو جذب؟":"السالفة بدقيقة"}</em></div>`;
- const srcs=[URLS.thumb(p.sc)];if(p.th)srcs.push(p.th);
- return fb+`<img class="cv" loading="lazy" alt="" src="${esc(srcs[0])}" data-alt="${esc(srcs[1]||"")}" onload="this.previousElementSibling&&(this.previousElementSibling.style.opacity=0)" onerror="if(this.dataset.alt){this.src=this.dataset.alt;this.dataset.alt=''}else this.remove()">`;
-}
-const isVid=p=>p.t==="VIDEO"||p.t==="REELS";
-const isNew=p=>Date.now()-new Date(p.ts)<864e5;
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1900)}
-function open(url){if(N&&N.open)N.open(url);else window.open(url,"_blank")}
-function share(title,url){if(N&&N.share)N.share(title+"\n\n"+url);else if(navigator.share)navigator.share({title,url}).catch(()=>{});else{navigator.clipboard?.writeText(url);toast("انتسخ الرابط")}}
-const vib=()=>{try{N&&N.haptic?N.haptic():navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
-
-/* ---------- state ---------- */
-let POSTS=LS.get("posts",[]),NEWS=LS.get("news",null),filter="all",bcat="all";
-let saved=new Set(LS.get("saved",[]));
-const prefs=Object.assign({n_salfa:true,n_sidk:true,n_urgent:false},LS.get("prefs",{}));
-
-/* ---------- data ---------- */
-async function getJSON(u){const r=await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw r.status;return r.json()}
-async function loadPosts(){
- try{
-  const d=await getJSON(URLS.posts);
-  const seen=new Set();POSTS=d.filter(p=>p&&p.sc&&!seen.has(p.sc)&&seen.add(p.sc)).sort((a,b)=>new Date(b.ts)-new Date(a.ts));
-  LS.set("posts",POSTS);LS.set("updAt",Date.now());
-  if(N&&N.markSeen&&POSTS[0])N.markSeen(POSTS[0].ts);
- }catch(e){if(!POSTS.length)throw e}
-}
-async function loadNews(){try{NEWS=await getJSON(URLS.breaking);LS.set("news",NEWS)}catch(e){}}
-
-/* ---------- render home ---------- */
-function list(){
- POSTS.forEach(p=>p._p||(p._p=parse(p)));
- if(filter==="saved")return POSTS.filter(p=>saved.has(p.sc));
- if(filter==="all")return POSTS;
- return POSTS.filter(p=>(p.a||"salfa")===filter);
-}
-function badge(p){const a=p.a==="sidk"?"sidk":"salfa";return`<span class="badge ${a}">${a==="sidk"?"صدك لو جذب؟":"السالفة بدقيقة"}</span>`}
-function meta(p){return`<div class="meta"><span>${IC.clock}${ago(p.ts)}</span>${p.l?`<span>${IC.heart}${fmtN(p.l)}</span>`:""}${p.c?`<span>${IC.cmt}${fmtN(p.c)}</span>`:""}</div>`}
-function cardHTML(p){return`<article class="card" data-sc="${esc(p.sc)}"><div class="th">${cover(p,13)}${isVid(p)?`<span class="vi">${IC.play}</span>`:""}</div><div class="tx">${badge(p)}<h3>${esc(p._p.title)}</h3><div class="ex">${esc(p._p.ex)}</div>${meta(p)}</div></article>`}
-let shown=0;const PAGE_N=20;
-function renderHome(){
- const L=list();
- const hero=$("#hero"),reels=$("#reels"),feed=$("#feed");
- if(!L.length){
-  hero.innerHTML="";$("#reelsWrap").classList.add("hide");
-  feed.innerHTML=`<div class="empty">${filter==="saved"?IC.save+"<div>بعدك ما حفظت ولا سالفة.<br>اضغط ﹢حفظ﹢ بأي منشور حتى يطلع هنا</div>":filter==="sidk"?IC.ask+"<div>منشورات صدك لو جذب راح تنزل هنا قريباً</div>":"ماكو منشورات"}</div>`;
-  return;
- }
- const h=L[0];
- hero.innerHTML=`<article class="hero" data-sc="${esc(h.sc)}">${cover(h,26)}${isVid(h)?`<span class="play">${IC.play}</span>`:""}<div class="in">${badge(h)}${isNew(h)?`<span class="new"><i></i>جديد</span>`:""}<h1>${esc(h._p.title)}</h1>${meta(h)}</div></article>`;
- const R=L.slice(1,11);
- $("#reelsWrap").classList.toggle("hide",R.length<3);
- reels.innerHTML=R.map(p=>`<article class="reel" data-sc="${esc(p.sc)}">${cover(p,12)}<span class="tag" style="background:${p.a==="sidk"?"var(--p)":"var(--o)"}"></span><p>${esc(p._p.title)}</p></article>`).join("");
- $("#cnt").textContent=`${L.length} سالفة`;
- shown=Math.min(L.length-1,PAGE_N);
- feed.innerHTML=L.slice(1,1+shown).map(cardHTML).join("");
- const u=LS.get("updAt",0);$("#upd").textContent=u?`آخر تحديث ${ago(u)}`:"";
-}
-function more(){const L=list();if(shown+1>=L.length)return;const n=L.slice(1+shown,1+shown+PAGE_N);shown+=n.length;$("#feed").insertAdjacentHTML("beforeend",n.map(cardHTML).join(""))}
-
-/* ticker */
-let tickAnim;
-function renderTicker(){
- const it=(NEWS&&NEWS.items||[]).slice(0,15);
- $("#tick").classList.toggle("hide",!it.length);
- if(!it.length)return;
- const h=it.map(x=>`<span class="it">${esc(x.t)}</span>`).join("");
- const mv=$("#mv");mv.innerHTML=h+h;
- requestAnimationFrame(()=>{const w=mv.scrollWidth/2;if(tickAnim)tickAnim.cancel();tickAnim=mv.animate([{transform:"translateX(0)"},{transform:`translateX(${w}px)`}],{duration:w*28,iterations:Infinity})});
- const last=LS.get("newsSeen","");$("#newsDot").classList.toggle("hide",!it[0]||it[0].id===last||cur==="news");
-}
-
-/* ---------- breaking ---------- */
-const CATS={all:"الكل",iq:"العراق",sec:"أمن",eco:"اقتصاد",world:"العالم",sport:"رياضة",tech:"تكنولوجيا"};
-function renderNews(){
- const items=(NEWS&&NEWS.items)||[];
- if(!$("#bchips").children.length)$("#bchips").innerHTML=Object.entries(CATS).map(([k,v])=>`<button class="chip${k===bcat?" on":""}" data-c="${k}">${v}</button>`).join("");
- const L=items.filter(x=>bcat==="all"||x.cat===bcat).slice(0,80);
- $("#blist").innerHTML=L.length?L.map(x=>`<a class="bi${x.urgent?" u":""}" data-link="${esc(x.link)}"><div class="tm">${hm(x.ts)}<small>${ago(x.ts).replace("قبل ","")}</small></div><div><h4>${esc(x.tr||x.t)}</h4><div class="s"><b>${esc(x.src)}</b>${x.also&&x.also.length?" + "+esc(x.also.slice(0,2).join("، ")):""} · ${CATS[x.cat]||"العالم"}</div></div></a>`).join(""):`<div class="empty">${navigator.onLine?"جاري جمع الأخبار…":"ماكو إنترنت"}</div>`;
- if(NEWS&&NEWS.updated)$("#bupd").textContent=`+20 مصدر عربي وأجنبي · آخر تحديث ${ago(NEWS.updated)}`;
-}
-
-/* ---------- detail ---------- */
-function openPost(sc){
- const p=POSTS.find(x=>x.sc===sc);if(!p)return;p._p||(p._p=parse(p));
- const P=p._p,url=`https://www.instagram.com/${isVid(p)?"reel":"p"}/${p.sc}/`;
- const sv=saved.has(p.sc);
- $("#pn").innerHTML=`<div class="dv">${cover(p,28)}<button class="play" data-open="${url}">${IC.play}</button></div>
- <button class="close" id="dClose">${IC.x}</button>
- <div class="db">${badge(p)}<h1>${esc(P.title)}</h1>${meta(p)}
- <div class="body" style="margin-top:14px">${esc(P.text)}</div>
- ${P.q?`<button class="q" data-open="${url}">${IC.ask}<span>${esc(P.q)}<br><small style="color:var(--mut);font-weight:700">جاوب بالتعليقات</small></span></button>`:""}
- ${P.src.length?`<div class="srcs"><h6>المصادر</h6><div>${P.src.map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>`:""}
- ${P.tags.length?`<div class="tags">${P.tags.slice(0,8).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
- <div class="dact"><button class="btn pr" data-open="${url}">${IC.ig}${isVid(p)?"شاهد الريل":"شوف المنشور"}</button><button class="btn ic-btn" id="dSave" aria-label="حفظ">${sv?IC.saved:IC.save}</button><button class="btn ic-btn" id="dShare" aria-label="مشاركة">${IC.share}</button></div>
- </div>`;
- $("#pn").scrollTop=0;$("#sheet").classList.add("on");history.pushState({s:1},"");
- $("#dClose").onclick=()=>history.back();
- $("#dShare").onclick=()=>share(P.title,url);
- $("#dSave").onclick=e=>{vib();if(saved.has(p.sc)){saved.delete(p.sc);toast("انشال من المحفوظة")}else{saved.add(p.sc);toast("انحفظت ✓")}LS.set("saved",[...saved]);e.currentTarget.innerHTML=saved.has(p.sc)?IC.saved:IC.save;if(filter==="saved")renderHome()};
-}
-function closeSheet(){$("#sheet").classList.remove("on")}
-
-/* ---------- nav ---------- */
-let cur="home";
-function go(v,push=true){
- if(v===cur)return window.scrollTo({top:0,behavior:"smooth"});
- vib();cur=v;
- $$(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));
- $$("nav button").forEach((b,i)=>{b.classList.toggle("on",b.dataset.v===v);if(b.dataset.v===v)$("#pill").style.transform=`translateX(${-i*100}%)`});
- window.scrollTo(0,0);
- if(v==="live"&&!$("#lvf").src)$("#lvf").src="https://salfa-bdaqiqa.vercel.app/live?v=story";
- if(v==="news"){renderNews();const it=NEWS&&NEWS.items&&NEWS.items[0];if(it)LS.set("newsSeen",it.id);$("#newsDot").classList.add("hide")}
-}
-
-/* ---------- search ---------- */
-function doSearch(){
- const q=$("#q").value.trim();const r=$("#sres");
- if(q.length<2){r.innerHTML=`<div class="empty">${IC.search}<div>اكتب كلمة: نفط، انتخابات، رياضة…</div></div>`;return}
- POSTS.forEach(p=>p._p||(p._p=parse(p)));
- const k=q.toLowerCase();const L=POSTS.filter(p=>(p.cap||"").toLowerCase().includes(k)).slice(0,40);
- r.innerHTML=L.length?L.map(cardHTML).join(""):`<div class="empty">ماكو نتائج لـ «${esc(q)}»</div>`;
-}
-
-/* ---------- prefs ---------- */
-function renderPrefs(){$$(".sw").forEach(s=>s.classList.toggle("on",!!prefs[s.dataset.k]))}
-function syncPrefs(){LS.set("prefs",prefs);if(N&&N.setPrefs)N.setPrefs(JSON.stringify(prefs))}
-
-/* ---------- events ---------- */
-document.addEventListener("click",e=>{
- const o=e.target.closest("[data-open]");if(o){vib();open(o.dataset.open);return}
- const l=e.target.closest("[data-link]");if(l){open(l.dataset.link);return}
- const c=e.target.closest("[data-sc]");if(c){vib();if($("#srch").classList.contains("on"))closeSearch(true);openPost(c.dataset.sc);return}
- const nb=e.target.closest("nav button");if(nb){go(nb.dataset.v);return}
- const ch=e.target.closest("#chips .chip");if(ch){vib();filter=ch.dataset.f;$$("#chips .chip").forEach(x=>x.classList.toggle("on",x===ch));renderHome();return}
- const bc=e.target.closest("#bchips .chip");if(bc){vib();bcat=bc.dataset.c;$$("#bchips .chip").forEach(x=>x.classList.toggle("on",x===bc));renderNews();return}
- const sw=e.target.closest(".sw");if(sw){vib();const k=sw.dataset.k;prefs[k]=!prefs[k];renderPrefs();syncPrefs();if(prefs[k]&&N&&N.requestNotif)N.requestNotif();toast(prefs[k]?"الإشعارات شغالة ✓":"انطفت الإشعارات");return}
-});
-$("#sheet .sc").onclick=()=>history.back();
-$("#bSearch").onclick=()=>{vib();$("#srch").classList.add("on");history.pushState({q:1},"");doSearch();setTimeout(()=>$("#q").focus(),250)};
-function closeSearch(silent){$("#srch").classList.remove("on");$("#q").blur();if(!silent)history.back()}
-$("#sClose").onclick=()=>closeSearch();
-$("#q").addEventListener("input",()=>{clearTimeout(window._sq);window._sq=setTimeout(doSearch,180)});
-$("#bBell").onclick=()=>go("more");
-$("#hlogo").onclick=()=>{go("home");window.scrollTo({top:0,behavior:"smooth"})};
-$("#rShare").onclick=()=>share("نزّل تطبيق «سالفة».. أخبار العراق والعالم بدقيقة","https://github.com/"+REPO+"/releases/latest");
-window.addEventListener("popstate",()=>{if($("#sheet").classList.contains("on"))closeSheet();else if($("#srch").classList.contains("on"))closeSearch(true)});
-window.addEventListener("scroll",()=>{if(cur==="home"&&innerHeight+scrollY>document.body.offsetHeight-900)more()},{passive:true});
-
-/* pull to refresh */
-let y0=null,pull=0;const ptr=$("#ptr");
-addEventListener("touchstart",e=>{if(scrollY<=0&&!$("#sheet").classList.contains("on")&&cur!=="live")y0=e.touches[0].clientY},{passive:true});
-addEventListener("touchmove",e=>{if(y0==null)return;pull=Math.max(0,e.touches[0].clientY-y0);if(pull>0){const d=Math.min(pull*.5,90);ptr.style.opacity=Math.min(1,pull/110);ptr.style.transform=`translateY(${d-80}px) rotate(${pull*2}deg)`}},{passive:true});
-addEventListener("touchend",async()=>{if(y0==null)return;y0=null;if(pull>130){vib();ptr.classList.add("spin");ptr.style.transform="translateY(10px)";await refresh();toast("تحدّثت ✓")}ptr.classList.remove("spin");ptr.style.opacity=0;ptr.style.transform="";pull=0});
-
-async function refresh(){await Promise.all([loadPosts().catch(()=>{}),loadNews()]);renderHome();renderTicker();if(cur==="news")renderNews()}
-
-/* native hooks */
-window.SalfaApp={openPost:sc=>{const t=()=>POSTS.length?openPost(sc):setTimeout(t,300);t()},go,refresh,back:()=>{if($("#sheet").classList.contains("on")||$("#srch").classList.contains("on")){history.back();return true}if(cur!=="home"){go("home");return true}return false}};
-
-/* boot */
-async function boot(){
- if(N&&N.version)$("#ver").textContent=`سالفة · الإصدار ${N.version()}`;
- if(N&&N.getPrefs){try{Object.assign(prefs,JSON.parse(N.getPrefs()||"{}"))}catch(e){}}
- renderPrefs();syncPrefs();
- if(POSTS.length){renderHome();renderTicker()}
- else{$("#hero").innerHTML=`<div class="hero sk"></div>`;$("#feed").innerHTML=Array(4).fill(`<div class="card"><div class="th sk"></div><div class="tx"><div class="sk" style="height:20px;border-radius:8px;width:40%"></div><div class="sk" style="height:18px;border-radius:8px;margin-top:12px"></div><div class="sk" style="height:18px;border-radius:8px;margin-top:8px;width:70%"></div></div></div>`).join("")}
- const t0=Date.now();
- try{await refresh()}catch(e){}
- if(!POSTS.length)$("#feed").innerHTML=`<div class="empty">ماكو إنترنت.. اسحب لتحت حتى تحدّث</div>`;
- setTimeout(()=>$("#intro").classList.add("out"),Math.max(0,1100-(Date.now()-t0)));
- const pending=new URLSearchParams(location.search).get("post")||(N&&N.pendingPost&&N.pendingPost());
- if(pending)setTimeout(()=>openPost(pending),700);
- setInterval(()=>{loadNews().then(()=>{renderTicker();if(cur==="news")renderNews()})},90000);
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
-}
-boot();
-})();
-</script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

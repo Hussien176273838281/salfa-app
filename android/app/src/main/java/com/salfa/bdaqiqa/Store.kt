@@ -13,6 +13,8 @@ object Store {
         if (!j.has("n_salfa")) j.put("n_salfa", true)
         if (!j.has("n_sidk")) j.put("n_sidk", true)
         if (!j.has("n_urgent")) j.put("n_urgent", false)
+        if (!j.has("n_zubda")) j.put("n_zubda", true)
+        if (!j.has("lang")) j.put("lang", "ar")
         return j
     }
     fun setPrefs(c: Context, json: String) { sp(c).edit().putString("prefs", json).apply() }
@@ -28,6 +30,9 @@ object Store {
     fun setLastPost(c: Context, v: Long) { if (v > lastPost(c)) sp(c).edit().putLong("lastPost", v).apply() }
     /** Called by the app: posts up to this time were already seen inside the app. */
     fun markSeen(c: Context, ts: String) = setLastPost(c, epoch(ts))
+
+    fun zubdaNotified(c: Context) = sp(c).getString("zubdaNotified", "") ?: ""
+    fun setZubdaNotified(c: Context, d: String) { sp(c).edit().putString("zubdaNotified", d).apply() }
 
     fun seenNews(c: Context): MutableSet<String> = HashSet(sp(c).getStringSet("seenNews", emptySet()) ?: emptySet())
     fun setSeenNews(c: Context, s: Set<String>) { sp(c).edit().putStringSet("seenNews", s.toList().takeLast(300).toSet()).apply() }

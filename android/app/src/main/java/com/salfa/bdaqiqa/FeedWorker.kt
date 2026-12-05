@@ -38,12 +38,14 @@ class FeedWorker(ctx: Context, p: WorkerParameters) : CoroutineWorker(ctx, p) {
         val c = applicationContext
         val prefs = Store.prefs(c)
         Notify.createChannels(c)
-        checkPosts(c, prefs)
-        if (prefs.optBoolean("n_urgent")) checkUrgent(c)
+        val lang = prefs.optString("lang", "ar")
+        checkPosts(c, prefs, lang)
+        if (prefs.optBoolean("n_zubda", true)) checkZubda(c, lang)
+        if (prefs.optBoolean("n_urgent")) checkUrgent(c, lang)
         return Result.success()
     }
 
-    private fun checkPosts(c: Context, prefs: JSONObject) {
+    private fun checkPosts(c: Context, prefs: JSONObject, lang: String) {
         val body = get("$RAW/main/site/posts.json?t=${System.currentTimeMillis()}") ?: return
         val arr = try { JSONArray(String(body)) } catch (_: Exception) { return }
         val last = Store.lastPost(c)
@@ -66,12 +68,12 @@ class FeedWorker(ctx: Context, p: WorkerParameters) : CoroutineWorker(ctx, p) {
             val sidk = acc == "sidk"
             val pic = bmp("$RAW/main/site/thumbs/$sc.jpg") ?: bmp(p.optString("th").ifBlank { null })
             Notify.post(c, sc.hashCode(), Notify.CH_POSTS,
-                if (sidk) "صدك لو جذب؟ · جديد" else "السالفة بدقيقة · جديد",
+                (if (sidk) "صدك لو جذب؟" else "السالفة بدقيقة") + " · " + L.newPost(lang),
                 cap, sc, null, pic, Color.parseColor(if (sidk) "#7A35D6" else "#FF6A00"))
         }
     }
 
-    private fun checkUrgent(c: Context) {
+    private fun checkUrgent(c: Context, lang: String) {
         val body = get("$RAW/live-data/breaking.json?t=${System.currentTimeMillis()}") ?: return
         val items = try { JSONObject(String(body)).optJSONArray("items") } catch (_: Exception) { null } ?: return
         val seen = Store.seenNews(c)
@@ -85,9 +87,31 @@ class FeedWorker(ctx: Context, p: WorkerParameters) : CoroutineWorker(ctx, p) {
             if (first || !x.optBoolean("urgent")) continue
             if (now - Store.epoch(x.optString("ts")) > 45 * 60_000) continue
             if (shown++ >= 2) continue
-            Notify.post(c, id.hashCode(), Notify.CH_URGENT, "عاجل · ${x.optString("src")}",
+            Notify.post(c, id.hashCode(), Notify.CH_URGENT, "${L.urgent(lang)} · ${x.optString("src")}",
                 x.optString("tr").ifBlank { x.optString("t") }, null, x.optString("link"), null, Color.parseColor("#E11D2A"))
         }
         Store.setSeenNews(c, seen)
     }
+
+    private fun checkZubda(c: Context, lang: String) {
+        val now = java.time.ZonedDateTime.now(java.time.ZoneId.of("Asia/Baghdad"))
+        if (now.hour < 8 || now.hour >= 13) return
+        val today = now.toLocalDate().toString()
+        if (Store.zubdaNotified(c) == today) return
+        val body = get("$RAW/main/site/zubda.json?t=${System.currentTimeMillis()}") ?: return
+        val z = try { JSONObject(String(body)) } catch (_: Exception) { return }
+        if (z.optString("date") != today) return
+        val items = z.optJSONArray("items") ?: return
+        val first = items.optJSONObject(0) ?: return
+        val loc = first.optJSONObject(lang)?.takeIf { it.optString("t").isNotBlank() } ?: first.optJSONObject("ar") ?: return
+        Store.setZubdaNotified(c, today)
+        Notify.post(c, 8008, Notify.CH_POSTS, L.zubda(lang), "1. " + loc.optString("t") + " … +" + (items.length() - 1),
+            "@zubda", null, null, Color.parseColor("#F5B700"))
+    }
+}
+
+object L {
+    fun newPost(l: String) = when (l) { "en" -> "New"; "ku" -> "نوێ"; else -> "جديد" }
+    fun urgent(l: String) = when (l) { "en" -> "Breaking"; "ku" -> "بەپەلە"; else -> "عاجل" }
+    fun zubda(l: String) = when (l) { "en" -> "☀️ Today's Zubda is here"; "ku" -> "☀️ پوختەی ئەمڕۆ ئامادەیە"; else -> "☀️ زبدة اليوم وصلت" }
 }

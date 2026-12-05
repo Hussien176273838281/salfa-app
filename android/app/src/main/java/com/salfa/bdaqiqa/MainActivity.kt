@@ -8,7 +8,16 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.media.AudioManager
+import android.util.Base64
 import android.view.HapticFeedbackConstants
+import androidx.core.content.FileProvider
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.app.NotificationManagerCompat
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import kotlin.concurrent.thread
 import android.webkit.*
 import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
@@ -39,11 +48,11 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.parseColor("#0A0A0C")
-        window.navigationBarColor = Color.parseColor("#0A0A0C")
+        window.statusBarColor = Color.parseColor("#09090B")
+        window.navigationBarColor = Color.parseColor("#09090B")
 
-        val root = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#0A0A0C")) }
-        web = WebView(this).apply { setBackgroundColor(Color.parseColor("#0A0A0C")) }
+        val root = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#09090B")) }
+        web = WebView(this).apply { setBackgroundColor(Color.parseColor("#09090B")) }
         root.addView(web, FrameLayout.LayoutParams(-1, -1))
         setContentView(root)
         ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
@@ -115,19 +124,64 @@ class MainActivity : AppCompatActivity() {
         } catch (_: Exception) { }
     }
 
+    private fun js(code: String) = runOnUiThread { web.evaluateJavascript(code, null) }
+
     inner class Bridge {
         @JavascriptInterface fun open(url: String) = runOnUiThread { openExternal(url) }
         @JavascriptInterface fun share(text: String) = runOnUiThread {
             startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text)
-            }, "شارك"))
+            }, null))
+        }
+        @JavascriptInterface fun shareImage(b64: String, text: String) {
+            thread {
+                try {
+                    val dir = File(cacheDir, "share").apply { mkdirs() }
+                    val f = File(dir, "salfa.jpg"); f.writeBytes(Base64.decode(b64, Base64.DEFAULT))
+                    val uri = FileProvider.getUriForFile(this@MainActivity, "$packageName.files", f)
+                    runOnUiThread {
+                        startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+                            type = "image/jpeg"; putExtra(Intent.EXTRA_STREAM, uri); putExtra(Intent.EXTRA_TEXT, text)
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }, null))
+                    }
+                } catch (_: Exception) { share(text) }
+            }
         }
         @JavascriptInterface fun haptic() = runOnUiThread { web.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
         @JavascriptInterface fun version(): String = BuildConfig.VERSION_NAME
         @JavascriptInterface fun getPrefs(): String = Store.prefs(this@MainActivity).toString()
         @JavascriptInterface fun setPrefs(json: String) { Store.setPrefs(this@MainActivity, json) }
         @JavascriptInterface fun requestNotif() = runOnUiThread { askNotificationPermission() }
+        @JavascriptInterface fun notifEnabled(): Boolean = NotificationManagerCompat.from(this@MainActivity).areNotificationsEnabled()
         @JavascriptInterface fun markSeen(ts: String) { Store.markSeen(this@MainActivity, ts) }
         @JavascriptInterface fun pendingPost(): String? { val s = pendingSc; pendingSc = null; return s }
+        @JavascriptInterface fun isSilent(): Boolean =
+            (getSystemService(AUDIO_SERVICE) as AudioManager).ringerMode != AudioManager.RINGER_MODE_NORMAL
+        @JavascriptInterface fun setTheme(light: Boolean) = runOnUiThread {
+            val c = Color.parseColor(if (light) "#F4F4F6" else "#09090B")
+            window.statusBarColor = c; window.navigationBarColor = c
+            (web.parent as? android.view.View)?.setBackgroundColor(c)
+            WindowInsetsControllerCompat(window, window.decorView).apply {
+                isAppearanceLightStatusBars = light; isAppearanceLightNavigationBars = light
+            }
+        }
+        @JavascriptInterface fun http(id: String, url: String, body: String) {
+            thread {
+                var ok = false; var out = ""
+                try {
+                    val c = URL(url).openConnection() as HttpURLConnection
+                    c.connectTimeout = 15000; c.readTimeout = 60000
+                    if (body.isNotEmpty()) {
+                        c.requestMethod = "POST"; c.doOutput = true
+                        c.setRequestProperty("Content-Type", "application/json")
+                        c.outputStream.use { it.write(body.toByteArray()) }
+                    }
+                    ok = c.responseCode in 200..299
+                    out = (if (ok) c.inputStream else c.errorStream)?.use { String(it.readBytes()) } ?: ""
+                } catch (e: Exception) { out = e.toString() }
+                js("window.SalfaApp&&SalfaApp._http(${JSONObject.quote(id)},$ok,${JSONObject.quote(out)})")
+            }
+        }
     }
 }
