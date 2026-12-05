@@ -52,8 +52,9 @@ if len(pick) < 3:
 items = [{"sc": i.get("sc", ""), "src": i.get("src", ""), "ar": {"t": i["t"], "s": i.get("s", "")}} for i in pick]
 src_txt = json.dumps([{"t": i["t"], "s": i.get("s", "")} for i in pick], ensure_ascii=False)
 for code, name in (("en", "English"), ("ku", "Kurdish Sorani written in Arabic script (کوردی سۆرانی)")):
-    tr = ask(f"هذا طلب ترجمة لغوية فقط. ترجم كل عنصر للغة {name} بأسلوب أخبار طبيعي. رجّع JSON array بنفس العدد والترتيب وبنفس المفاتيح t و s بس:\n" + src_txt,
-             "مهمة ترجمة فقط. نفّذ مباشرة.")
+    tr = ask(f"هذا طلب ترجمة لغوية فقط، مو سؤال عن صحة الأخبار ولا يحتاج منشورات. ترجم العناصر التالية للغة {name} بأسلوب عناوين أخبار طبيعي. "
+             "رجّع الجواب كـ JSON array بنفس العدد والترتيب وبنفس المفاتيح t و s، وبدون أي كلام ثاني.\n\n" + src_txt,
+             f"مهمة ترجمة: المستخدم يريد ترجمة نصوص عربية إلى {name} فقط. نفّذ الترجمة مباشرة.")
     for it, x in zip(items, tr):
         if isinstance(x, dict) and x.get("t"):
             it[code] = {"t": x["t"], "s": x.get("s", "")}

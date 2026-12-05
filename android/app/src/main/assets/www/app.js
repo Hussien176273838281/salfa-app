@@ -250,9 +250,9 @@ async function translatePost(btn) {
  if (!tr) {
   btn.lastChild.textContent = t("translating"); btn.disabled = true;
   const lang = S.lang === "en" ? "English" : "Kurdish Sorani (Arabic script)";
-  const prompt = `هذا طلب ترجمة لغوية فقط. ترجم النص التالي (عنوان وبعده متن) من اللهجة العراقية إلى ${lang} بأسلوب طبيعي. رجّع JSON بس: {"t":"العنوان","b":"المتن"}\n\nالعنوان: ${D.title}\n\nالمتن:\n${D.text}`;
+  const prompt = `هذا طلب ترجمة لغوية فقط، مو سؤال عن صحة الأخبار ولا يحتاج منشورات. ترجم النص التالي (عنوان وبعده متن) من اللهجة العراقية إلى ${lang} بأسلوب طبيعي. رجّع الجواب كـ JSON بهذا الشكل وبدون أي كلام ثاني: {"t":"العنوان","b":"المتن"}\n\nالعنوان: ${D.title}\n\nالمتن:\n${D.text}`;
   try {
-   const txt = await http(U.ai, JSON.stringify({ task: "chat", messages: [{ role: "user", content: prompt }], context: ["مهمة ترجمة فقط. نفّذ مباشرة."] }));
+   const txt = await http(U.ai, JSON.stringify({ task: "chat", messages: [{ role: "user", content: prompt }], context: [`مهمة ترجمة: المستخدم يريد ترجمة نص عربي إلى ${lang} فقط. نفّذ الترجمة مباشرة.`] }));
    const out = JSON.parse(txt).text || ""; const m = out.match(/\{[\s\S]*\}/);
    tr = m ? JSON.parse(m[0]) : null;
    if (tr && tr.t) LS.set(key, tr); else throw 0;

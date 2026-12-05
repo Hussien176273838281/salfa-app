@@ -24,5 +24,6 @@ jobs:
         run: |
           git add site/thumbs
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git -c user.name="salfa-bot" -c user.email="bot@salfa.app" commit -m "Update post thumbnails"
+          git config user.name "salfa-bot"; git config user.email "bot@salfa.app"
+          git commit -m "Update post thumbnails"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 5; done

@@ -18,5 +18,6 @@ jobs:
         run: |
           git add site/zubda.json
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name="salfa-bot" -c user.email="bot@salfa.app" commit -m "زبدة اليوم"
+          git config user.name "salfa-bot"; git config user.email "bot@salfa.app"
+          git commit -m "زبدة اليوم"
           for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 5; done
