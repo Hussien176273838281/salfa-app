@@ -1,6 +1,6 @@
 window.I18N = {
  ar: {
-  reels: "ريلز", watchOnIg: "شاهد على انستغرام", details: "التفاصيل", about: "منو إحنا", aboutS: "قصة عائلة السالفة",
+  brkNow: "عاجل الآن", followIg: "تابع الصفحة بانستغرام", reels: "ريلز", watchOnIg: "شاهد على انستغرام", details: "التفاصيل", about: "منو إحنا", aboutS: "قصة عائلة السالفة",
   aboutX: { tag: "أخبار العراق والعالم.. بدقيقة، وبلهجتنا", whoT: "منو إحنا؟",
    who: "إحنا «عائلة السالفة»: فريق عراقي شاب يحچي الأخبار مثل ما تحچيها ويا صديقك. نختصر السالفة الطويلة بدقيقة، ونفحص الإشاعات قبل لا تنتشر، حتى يوصلك الخبر صافي وواضح وبدون تهويل.",
    salfa: "ريلز بدقيقة تشرح أهم أخبار العراق والعالم: شنو صار، وليش، وشلون يأثر علينا.",
@@ -48,7 +48,7 @@ window.I18N = {
   yday: "البارحة", day: n => `قبل ${n} ${n < 11 ? "أيام" : "يوم"}`, locale: "ar-IQ-u-nu-latn"
  },
  en: {
-  reels: "Reels", watchOnIg: "Watch on Instagram", details: "Details", about: "About us", aboutS: "The story of the Salfa family",
+  brkNow: "Breaking now", followIg: "Follow on Instagram", reels: "Reels", watchOnIg: "Watch on Instagram", details: "Details", about: "About us", aboutS: "The story of the Salfa family",
   aboutX: { tag: "Iraq and the world.. in a minute, in our own dialect", whoT: "Who are we?",
    who: "We're the “Salfa family”: a young Iraqi team that tells the news the way you'd tell it to a friend. We boil long stories down to a minute and check rumors before they spread, so the news reaches you clear and calm, without hype.",
    salfa: "One-minute reels explaining the biggest Iraq & world news: what happened, why, and how it affects us.",
@@ -95,7 +95,7 @@ window.I18N = {
   now: "now", min: n => `${n}m ago`, hr: n => `${n}h ago`, yday: "yesterday", day: n => `${n}d ago`, locale: "en-GB"
  },
  ku: {
-  reels: "ڕیڵەکان", watchOnIg: "لە ئینستاگرام سەیری بکە", details: "وردەکاری", about: "ئێمە کێین", aboutS: "چیرۆکی خێزانی سالفە",
+  brkNow: "ئێستا بەپەلە", followIg: "لە ئینستاگرام فۆڵۆی بکە", reels: "ڕیڵەکان", watchOnIg: "لە ئینستاگرام سەیری بکە", details: "وردەکاری", about: "ئێمە کێین", aboutS: "چیرۆکی خێزانی سالفە",
   aboutX: { tag: "هەواڵی عێراق و جیهان.. بە خولەکێک، بە زمانی خۆمان", whoT: "ئێمە کێین؟",
    who: "ئێمە «خێزانی سالفە»ین: تیمێکی گەنجی عێراقی کە هەواڵەکان وەک قسەکردن لەگەڵ هاوڕێیەک دەگێڕینەوە. چیرۆکە درێژەکان لە خولەکێکدا کورت دەکەینەوە و دەنگۆکان پێش بڵاوبوونەوە دەپشکنین، بۆ ئەوەی هەواڵەکە ڕوون و بێ زیادەڕۆیی پێت بگات.",
    salfa: "ڕیڵی یەک خولەکی کە گرنگترین هەواڵەکانی عێراق و جیهان ڕوون دەکاتەوە: چی ڕوویدا، بۆچی، و چۆن کارمان تێدەکات.",

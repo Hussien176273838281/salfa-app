@@ -160,16 +160,32 @@ function list() {
 const badge = p => `<span class="badge ${acc(p)}">${t(acc(p))}</span>`;
 const meta = p => `<div class="meta"><span>${IC.clock}${ago(p.ts)}</span>${p.l ? `<span>${IC.heart}${fmtN(p.l)}</span>` : ""}${p.c ? `<span>${IC.cmt}${fmtN(p.c)}</span>` : ""}</div>`;
 const card = p => `<button class="card press" data-sc="${esc(p.sc)}"><div class="th">${cover(p, 12)}${isVid(p) ? `<span class="vi">${IC.play}</span>` : ""}</div><div class="tx">${badge(p)}<h3>${esc(P(p).title)}</h3><div class="ex">${esc(P(p).ex)}</div>${meta(p)}</div></button>`;
+const bigCard = p => `<button class="card big press" data-reel="${esc(p.sc)}"><div class="th">${cover(p, 22)}${isVid(p) ? `<span class="play">${IC.play}</span>` : ""}</div><div class="tx">${badge(p)}<h3>${esc(P(p).title)}</h3>${meta(p)}</div></button>`;
 const empty = (icon, b, s) => `<div class="empty"><div class="ei">${icon}</div><b>${b}</b>${s}</div>`;
 let shown = 0; const PAGE = 20;
+function renderRail() {
+ const L = (f) => f === "saved" ? POSTS.filter(p => saved.has(p.sc)) : f === "all" ? POSTS : POSTS.filter(p => acc(p) === f);
+ const items = [
+  { f: "all", lbl: t("all"), in: `<span class="mini"><b>سالفة</b><i></i></span>` },
+  { f: "salfa", lbl: t("salfa"), in: `<span class="ava o">بدقيقة</span>` },
+  { f: "sidk", lbl: t("sidk"), in: `<span class="ava p">صدك<br>لو جذب</span>` },
+  { f: "saved", lbl: t("saved"), in: `<span class="ava s">${IC.saved}</span>` }
+ ];
+ $("#rail").innerHTML = items.map(x => { const n = L(x.f); const nw = n.some(isNew); return `<button class="rl${x.f === filter ? " on" : ""}${nw ? " nw" : ""}" data-f="${x.f}"><span class="ring"><span class="in">${x.in}</span></span><small>${x.lbl}</small></button>`; }).join("");
+}
+function renderBrk() {
+ const it = ((NEWS && NEWS.items) || []).slice().sort((a, b) => (b.urgent - a.urgent) || ((b.cat === "iq") - (a.cat === "iq"))).slice(0, 8);
+ $("#brkWrap").classList.toggle("hide", !it.length || filter === "saved");
+ $("#brk").innerHTML = it.map(x => `<button class="bc press${x.urgent ? " u" : ""}" data-link="${esc(x.link)}"><div class="bt"><b>${esc(x.src)}</b><span>${hm(x.ts)}</span></div><h4>${esc(x.t)}</h4><small>${ago(x.ts)}</small></button>`).join("");
+}
 let heroTimer, heroIdx = 0;
 function renderHome() {
  const L = list(), feed = $("#feed");
- clearInterval(heroTimer);
+ clearInterval(heroTimer); renderRail(); renderBrk();
  if (!L.length) {
   $("#hero").innerHTML = ""; $("#reelsWrap").classList.add("hide"); $("#cnt").textContent = "";
   feed.innerHTML = filter === "saved" ? empty(IC.save, t("emptySaved"), t("emptySavedS"))
-   : filter === "sidk" || (filter === "all" && followed().join() === "sidk") ? empty(IC.q, t("emptySidk"), t("emptySidkS"))
+   : filter === "sidk" || (filter === "all" && followed().join() === "sidk") ? empty(IC.q, t("emptySidk"), t("emptySidkS")) + `<div style="display:flex;justify-content:center;margin-top:-30px"><button class="btn pu" style="flex:none;padding:0 26px" data-open="https://www.instagram.com/salfa.sidk">${IC.ig}${t("followIg")}</button></div>`
    : POSTS.length ? "" : empty(IC.wifi, t("offline"), t("offlineS"));
   return;
  }
@@ -182,7 +198,7 @@ function renderHome() {
  $("#cnt").textContent = "";
  FEED0 = H.length;
  shown = Math.min(L.length - FEED0, PAGE);
- feed.innerHTML = L.slice(FEED0, FEED0 + shown).map(card).join("");
+ feed.innerHTML = L.slice(FEED0, FEED0 + shown).map((p, i) => i % 5 === 2 ? bigCard(p) : card(p)).join("");
  reveal(feed);
  const u = LS.get("updAt", 0); $("#upd").textContent = u ? t("updated", ago(u)) : "";
 }
@@ -204,7 +220,7 @@ function reveal(root) {
  revIO = revIO || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revIO.unobserve(e.target); } }), { rootMargin: "0px 0px -40px 0px" });
  root.querySelectorAll(".card:not(.in),.zc:not(.in),.bi:not(.in)").forEach((c, i) => { c.classList.add("rvl"); c.style.setProperty("--d", (i % 6) * 45 + "ms"); revIO.observe(c); });
 }
-function more() { const L = list(); if (FEED0 + shown >= L.length) return; const n = L.slice(FEED0 + shown, FEED0 + shown + PAGE); shown += n.length; $("#feed").insertAdjacentHTML("beforeend", n.map(card).join("")); reveal($("#feed")); }
+function more() { const L = list(); if (FEED0 + shown >= L.length) return; const st = shown, n = L.slice(FEED0 + shown, FEED0 + shown + PAGE); shown += n.length; $("#feed").insertAdjacentHTML("beforeend", n.map((p, i) => (st + i) % 5 === 2 ? bigCard(p) : card(p)).join("")); reveal($("#feed")); }
 function skeleton() {
  $("#hero").innerHTML = `<div class="hero sk"></div>`;
  $("#feed").innerHTML = Array(4).fill(`<div class="card"><div class="th sk"></div><div class="tx" style="width:100%"><div class="sk" style="height:20px;border-radius:7px;width:38%"></div><div class="sk" style="height:17px;border-radius:7px;margin-top:12px;width:100%"></div><div class="sk" style="height:17px;border-radius:7px;margin-top:8px;width:72%"></div></div></div>`).join("");
@@ -237,6 +253,7 @@ function renderZubda() {
 /* ================= news ================= */
 let tickAnim;
 function renderTicker() {
+ if (cur === "home") renderBrk();
  const it = (NEWS && NEWS.items || []).slice(0, 15);
  $("#tick").classList.toggle("hide", !it.length);
  if (!it.length) return;
@@ -344,7 +361,7 @@ async function shareImage(p) {
 
 /* ================= reels viewer ================= */
 let rvList = [], io, rvCur = -1, muted = false;
-const hasVid = p => VIDS.has(p.sc);
+const hasVid = p => isVid(p);
 function slide(p, k) {
  const v = hasVid(p);
  return `<section class="rs${v ? " v" : ""}" data-k="${k}">
@@ -491,7 +508,8 @@ document.addEventListener("click", e => {
  const cp = tgt.closest(".rs .info"); if (cp) { cp.classList.toggle("open"); return; }
  const c = tgt.closest("[data-sc]"); if (c && !c.dataset.nopen) { vib(); if ($("#srch").classList.contains("on")) { stack.splice(stack.indexOf("#srch"), 1); $("#srch").classList.remove("on"); history.replaceState({ ov: "#sheet" }, ""); openPost(c.dataset.sc, false); } else openPost(c.dataset.sc); return; }
  const nb = tgt.closest("nav button"); if (nb) { go(nb.dataset.v); return; }
- const ch = tgt.closest("#chips .chip"); if (ch) { vib(); filter = ch.dataset.f; $$("#chips .chip").forEach(x => x.classList.toggle("on", x === ch)); renderHome(); return; }
+ const rr = tgt.closest("#rail .rl"); if (rr) { vib(); filter = rr.dataset.f; renderHome(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+ const gg = tgt.closest("[data-go]"); if (gg) { go(gg.dataset.go); return; }
  const bc = tgt.closest("#bchips .chip"); if (bc) { vib(); bcat = bc.dataset.c; renderNews(); return; }
  const sw = tgt.closest(".sw"); if (sw) { vib(); const k = sw.dataset.k; S[k] = !S[k]; renderPrefs(); saveS(); if (S[k]) nat("requestNotif"); toast(S[k] ? t("notifOn") : t("notifOff")); return; }
  const sg = tgt.closest(".seg button"); if (sg) {
