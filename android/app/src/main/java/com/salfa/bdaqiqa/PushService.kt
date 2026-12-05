@@ -12,7 +12,7 @@ import com.google.firebase.messaging.RemoteMessage
 class PushService : FirebaseMessagingService() {
 
     companion object {
-        const val CHANNEL_ID = "new_posts"
+        const val CHANNEL_ID = Notify.CH_POSTS
         const val TOPIC = "new_posts"
     }
 
@@ -20,10 +20,12 @@ class PushService : FirebaseMessagingService() {
         val title = msg.notification?.title ?: msg.data["title"] ?: getString(R.string.app_name)
         val body = msg.notification?.body ?: msg.data["body"] ?: ""
         val url = msg.data["url"]
+        val sc = msg.data["sc"]
 
         val open = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             if (url != null) putExtra("url", url)
+            if (sc != null) putExtra("sc", sc)
         }
         val pi = PendingIntent.getActivity(
             this, System.currentTimeMillis().toInt(), open,
@@ -31,7 +33,7 @@ class PushService : FirebaseMessagingService() {
         )
         val n = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setColor(ContextCompat.getColor(this, R.color.brand_orange))
+            .setColor(android.graphics.Color.parseColor("#FF6A00"))
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))

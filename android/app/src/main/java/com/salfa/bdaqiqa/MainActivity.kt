@@ -2,148 +2,132 @@ package com.salfa.bdaqiqa
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.view.View
+import android.view.HapticFeedbackConstants
 import android.webkit.*
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.ProgressBar
+import android.widget.FrameLayout
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.webkit.WebViewAssetLoader
 import com.google.firebase.FirebaseApp
 import com.google.firebase.messaging.FirebaseMessaging
+import org.json.JSONObject
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var web: WebView
-    private lateinit var swipe: SwipeRefreshLayout
-    private lateinit var progress: ProgressBar
-    private lateinit var offline: LinearLayout
-
-    private val siteHost: String by lazy { Uri.parse(BuildConfig.SITE_URL).host ?: "" }
-
+    private var pendingSc: String? = null
     private val askNotif = registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+
+    private val loader by lazy {
+        WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        window.statusBarColor = Color.parseColor("#0A0A0C")
+        window.navigationBarColor = Color.parseColor("#0A0A0C")
 
-        web = findViewById(R.id.web)
-        swipe = findViewById(R.id.swipe)
-        progress = findViewById(R.id.progress)
-        offline = findViewById(R.id.offline)
-
-        swipe.setColorSchemeColors(ContextCompat.getColor(this, R.color.brand_orange))
-        swipe.setProgressBackgroundColorSchemeColor(ContextCompat.getColor(this, R.color.brand_black))
-        swipe.setOnRefreshListener { web.reload() }
-        // Only allow pull-to-refresh when the page is scrolled to the top
-        swipe.setOnChildScrollUpCallback { _, _ -> web.scrollY > 0 }
-
-        findViewById<Button>(R.id.retry).setOnClickListener {
-            offline.visibility = View.GONE
-            web.reload()
+        val root = FrameLayout(this).apply { setBackgroundColor(Color.parseColor("#0A0A0C")) }
+        web = WebView(this).apply { setBackgroundColor(Color.parseColor("#0A0A0C")) }
+        root.addView(web, FrameLayout.LayoutParams(-1, -1))
+        setContentView(root)
+        ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(b.left, b.top, b.right, b.bottom); insets
         }
 
         with(web.settings) {
             javaScriptEnabled = true
             domStorageEnabled = true
             mediaPlaybackRequiresUserGesture = false
-            loadWithOverviewMode = true
-            useWideViewPort = true
+            allowFileAccess = false
+            textZoom = 100
             userAgentString = "$userAgentString SalfaApp/${BuildConfig.VERSION_NAME}"
         }
-
+        web.addJavascriptInterface(Bridge(), "SalfaNative")
         web.webViewClient = object : WebViewClient() {
-            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                val uri = request.url
-                val inside = (uri.scheme == "https" || uri.scheme == "http") &&
-                        (uri.host == siteHost || uri.host?.endsWith(".$siteHost") == true)
-                if (inside) return false
-                // Instagram, TikTok, WhatsApp... open in their own apps
-                return try {
-                    startActivity(Intent(Intent.ACTION_VIEW, uri)); true
-                } catch (e: Exception) { true }
-            }
+            override fun shouldInterceptRequest(view: WebView, req: WebResourceRequest) =
+                loader.shouldInterceptRequest(req.url)
 
-            override fun onPageFinished(view: WebView, url: String) {
-                swipe.isRefreshing = false
-            }
-
-            override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
-                if (request.isForMainFrame) {
-                    swipe.isRefreshing = false
-                    offline.visibility = View.VISIBLE
-                }
+            override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {
+                if (req.url.host == "appassets.androidplatform.net") return false
+                openExternal(req.url.toString()); return true
             }
         }
-
-        web.webChromeClient = object : WebChromeClient() {
-            override fun onProgressChanged(view: WebView, newProgress: Int) {
-                progress.progress = newProgress
-                progress.visibility = if (newProgress < 100) View.VISIBLE else View.GONE
-            }
-        }
+        web.webChromeClient = WebChromeClient()
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (web.canGoBack()) web.goBack() else finish()
+                web.evaluateJavascript("window.SalfaApp&&SalfaApp.back()") { r ->
+                    if (r != "true") finish()
+                }
             }
         })
 
-        if (savedInstanceState != null) web.restoreState(savedInstanceState)
-        else web.loadUrl(urlFromIntent(intent) ?: BuildConfig.SITE_URL)
+        pendingSc = intent?.getStringExtra("sc")
+        web.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
 
-        setupNotifications()
+        Notify.createChannels(this)
+        FeedWorker.schedule(this)
+        if (FirebaseApp.getApps(this).isNotEmpty()) {
+            try { FirebaseMessaging.getInstance().subscribeToTopic(PushService.TOPIC) } catch (_: Exception) {}
+        }
+        askNotificationPermission()
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        urlFromIntent(intent)?.let { web.loadUrl(it) }
-    }
-
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        web.saveState(outState)
-    }
-
-    /** A notification can carry a "url" (e.g. the new post) to open inside the app. */
-    private fun urlFromIntent(intent: Intent?): String? {
-        val url = intent?.getStringExtra("url") ?: return null
-        val host = Uri.parse(url).host ?: return null
-        return if (host == siteHost) url else null
-    }
-
-    private fun setupNotifications() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val ch = NotificationChannel(
-                PushService.CHANNEL_ID, getString(R.string.channel_name),
-                NotificationManager.IMPORTANCE_HIGH
-            ).apply { description = getString(R.string.channel_desc) }
-            getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
+        intent.getStringExtra("sc")?.let { sc ->
+            web.evaluateJavascript("window.SalfaApp&&SalfaApp.openPost(${JSONObject.quote(sc)})", null)
         }
+    }
+
+    private fun askNotificationPermission() {
         if (Build.VERSION.SDK_INT >= 33 &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
+    private fun openExternal(url: String) {
+        try {
+            val uri = Uri.parse(url)
+            val i = Intent(Intent.ACTION_VIEW, uri)
+            if (uri.host?.contains("instagram.com") == true) {
+                i.setPackage("com.instagram.android")
+                try { startActivity(i); return } catch (_: Exception) { i.setPackage(null) }
+            }
+            startActivity(i)
+        } catch (_: Exception) { }
+    }
+
+    inner class Bridge {
+        @JavascriptInterface fun open(url: String) = runOnUiThread { openExternal(url) }
+        @JavascriptInterface fun share(text: String) = runOnUiThread {
+            startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"; putExtra(Intent.EXTRA_TEXT, text)
+            }, "شارك"))
         }
-        // Firebase is only present when google-services.json was added at build time
-        if (FirebaseApp.getApps(this).isNotEmpty()) {
-            try {
-                FirebaseMessaging.getInstance().subscribeToTopic(PushService.TOPIC)
-            } catch (_: Exception) { }
-        }
+        @JavascriptInterface fun haptic() = runOnUiThread { web.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP) }
+        @JavascriptInterface fun version(): String = BuildConfig.VERSION_NAME
+        @JavascriptInterface fun getPrefs(): String = Store.prefs(this@MainActivity).toString()
+        @JavascriptInterface fun setPrefs(json: String) { Store.setPrefs(this@MainActivity, json) }
+        @JavascriptInterface fun requestNotif() = runOnUiThread { askNotificationPermission() }
+        @JavascriptInterface fun markSeen(ts: String) { Store.markSeen(this@MainActivity, ts) }
+        @JavascriptInterface fun pendingPost(): String? { val s = pendingSc; pendingSc = null; return s }
     }
 }

@@ -1,0 +1,28 @@
+name: Post thumbnails
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/posts.json"]
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: { group: thumbs, cancel-in-progress: false }
+
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: python scripts/thumbs.py
+      - name: Commit
+        run: |
+          git add site/thumbs
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="salfa-bot" -c user.email="bot@salfa.app" commit -m "Update post thumbnails"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 5; done
