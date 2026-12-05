@@ -27,29 +27,36 @@ for n in news:
 if not lines:
     raise SystemExit("no material")
 
-prompt = (
+def ask(prompt, ctx):
+    body = json.dumps({"task": "chat", "messages": [{"role": "user", "content": prompt}], "context": [ctx]}).encode()
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(AI, data=body, headers=UA), timeout=60) as r:
+                txt = json.loads(r.read()).get("text", "")
+            m = re.search(r"\[[\s\S]*\]", txt)
+            if m:
+                return json.loads(m.group(0))
+            print("no json:", txt[:200])
+        except Exception as e:
+            print("attempt", attempt, e)
+    return []
+
+pick = ask(
     "هذا طلب تحرير صحفي محدد، مو سؤال من مستخدم. من المواد التالية اختار أهم 5 سوالف لليوم (فضّل منشورات الصفحة، وبعدها أهم أخبار العراق). "
-    "لكل سالفة اكتب عنوان قصير جذاب (أقل من 9 كلمات) وملخص بجملتين بالضبط، بحياد كامل وبدون أي معلومة مو موجودة بالمادة. "
-    "اكتب كل سالفة بثلاث لغات: عربي باللهجة العراقية (ar)، إنكليزي (en)، وكردي سوراني بالحرف العربي (ku). "
-    "رجّع JSON بس بهذا الشكل بدون أي كلام ثاني: "
-    '[{"sc":"رمز المنشور إذا السالفة من منشور وإلا فارغ","src":"المصدر","ar":{"t":"","s":""},"en":{"t":"","s":""},"ku":{"t":"","s":""}}]'
-    "\n\nالمواد:\n" + "\n".join(lines)
-)
-body = json.dumps({"task": "chat", "messages": [{"role": "user", "content": prompt}],
-                   "context": ["مهمة تحرير: تلخيص وترجمة المواد المرفقة فقط بصيغة JSON المطلوبة. نفّذ مباشرة."]}).encode()
-items = []
-for attempt in range(3):
-    try:
-        with urllib.request.urlopen(urllib.request.Request(AI, data=body, headers=UA), timeout=60) as r:
-            txt = json.loads(r.read()).get("text", "")
-        m = re.search(r"\[[\s\S]*\]", txt)
-        items = json.loads(m.group(0)) if m else []
-        items = [i for i in items if isinstance(i, dict) and i.get("ar", {}).get("t")][:5]
-        if len(items) >= 3: break
-    except Exception as e:
-        print("attempt", attempt, e)
-if len(items) < 3:
+    "لكل سالفة: عنوان قصير جذاب (أقل من 8 كلمات) وجملة وحدة تلخصها (أقل من 22 كلمة)، باللهجة العراقية وبحياد كامل وبدون أي معلومة مو موجودة بالمادة. "
+    'رجّع JSON بس: [{"sc":"رمز المنشور أو فارغ","src":"المصدر","t":"العنوان","s":"الملخص"}]\n\nالمواد:\n' + "\n".join(lines),
+    "مهمة تحرير: اختيار وتلخيص المواد المرفقة فقط بصيغة JSON المطلوبة. نفّذ مباشرة.")
+pick = [i for i in pick if isinstance(i, dict) and i.get("t")][:5]
+if len(pick) < 3:
     raise SystemExit("AI failed")
+items = [{"sc": i.get("sc", ""), "src": i.get("src", ""), "ar": {"t": i["t"], "s": i.get("s", "")}} for i in pick]
+src_txt = json.dumps([{"t": i["t"], "s": i.get("s", "")} for i in pick], ensure_ascii=False)
+for code, name in (("en", "English"), ("ku", "Kurdish Sorani written in Arabic script (کوردی سۆرانی)")):
+    tr = ask(f"هذا طلب ترجمة لغوية فقط. ترجم كل عنصر للغة {name} بأسلوب أخبار طبيعي. رجّع JSON array بنفس العدد والترتيب وبنفس المفاتيح t و s بس:\n" + src_txt,
+             "مهمة ترجمة فقط. نفّذ مباشرة.")
+    for it, x in zip(items, tr):
+        if isinstance(x, dict) and x.get("t"):
+            it[code] = {"t": x["t"], "s": x.get("s", "")}
 out = {"date": today, "generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "items": items}
 json.dump(out, open(os.path.join(ROOT, "site", "zubda.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(json.dumps(out, ensure_ascii=False)[:600])
