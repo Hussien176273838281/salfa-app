@@ -1,0 +1,22 @@
+name: Zubda (daily digest)
+
+on:
+  schedule:
+    - cron: "41 4 * * *"   # 07:41 Baghdad
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  zubda:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/zubda.py
+      - name: Commit
+        run: |
+          git add site/zubda.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name="salfa-bot" -c user.email="bot@salfa.app" commit -m "زبدة اليوم"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 5; done
