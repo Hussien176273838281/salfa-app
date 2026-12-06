@@ -1,69 +1,53 @@
 {
- "date": "2026-12-05",
- "generated": "2026-12-05T13:58:20Z",
+ "date": "2026-12-06",
+ "generated": "2026-12-06T13:54:01Z",
  "items": [
+  {
+   "sc": "Dgmv3o9I9lN",
+   "src": "شبكة 964",
+   "ar": {
+    "t": "انطلاق التقديم على مليون قطعة أرض",
+    "s": "بدأ التقديم على أكثر من مليون قطعة أرض ضمن مبادرة وطن للعائلات التي لا تمتلك سكناً."
+   },
+   "en": {
+    "t": "Launch of Applications for One Million Plots of Land",
+    "s": "Applications have begun for more than one million plots of land under the Watan initiative for families who do not own housing."
+   },
+   "ku": {
+    "t": "دەستپێکردنی پێشکەشکردن بۆ یەک ملیۆن پارچە زەوی",
+    "s": "پێشکەشکردن بۆ زیاتر لە یەک ملیۆن پارچە زەوی لە چوارچێوەی دەستپێشخەریی نیشتمان بۆ ئەو خێزانانەی خانوویان نییە، دەستی پێکرد."
+   }
+  },
   {
    "sc": "Dgj-Uqkh5FY",
    "src": "شبكة 964",
    "ar": {
-    "t": "أسعار الدولار اليوم في الأسواق",
-    "s": "سعر الدولار الرسمي 152 ألف دينار، بينما وصل بالسوق في بغداد والبصرة إلى 167 ألف، وأربيل أرخص بشوية."
+    "t": "أسعار صرف الدولار اليوم",
+    "s": "سجل سعر صرف الدولار بالسوق 167 ألف دينار في بغداد والبصرة، بينما بلغ السعر الرسمي 152 ألفاً."
    },
    "en": {
-    "t": "Today's Dollar Exchange Rates in the Markets",
-    "s": "The official dollar rate is 152,000 dinars, while in the markets of Baghdad and Basra it reached 167,000, and Erbil is slightly cheaper."
+    "t": "Today's US Dollar Exchange Rates",
+    "s": "The market exchange rate for the US dollar registered 167,000 dinars in Baghdad and Basra, while the official rate reached 152,000."
    },
    "ku": {
-    "t": "نرخەکانی دۆلار ئەمڕۆ لە بازاڕەکاندا",
-    "s": "نرخی فەرمی دۆلار 152 هەزار دینارە، لە کاتێکدا لە بازاڕی بەغدا و بەسرە گەیشتە 167 هەزار، و هەولێر کەمێک هەرزانترە."
+    "t": "نرخەکانی ئاڵوگۆڕی دۆلار ئەمڕۆ",
+    "s": "نرخی ئاڵوگۆڕی دۆلار لە بازاڕدا تۆمار کرا 167 هەزار دینار لە بەغدا و بەسرە، لە کاتێکدا نرخی فەرمی گەیشتە 152 هەزار."
    }
   },
   {
-   "sc": "Dgj-NYcBjgh",
+   "sc": "Dg",
    "src": "مرصد إيكو عراق / شبكة 964",
    "ar": {
     "t": "منع 30 مصرفاً من التعامل بالدولار",
-    "s": "من أصل 73 مصرفاً بالعراق، تم منع 30 مصرفاً من التعامل بالدولار، وسط وجود 16 مليون حساب مصرفي."
+    "s": "العراق يضم 16 مليون حساب مصرفي أكثر من ثلثيها للرواتب، مع منع 30 مصرفاً من أصل 73 من التعامل بالدولار."
    },
    "en": {
-    "t": "30 Banks Banned from Dealing in US Dollars",
-    "s": "Out of 73 banks in Iraq, 30 have been banned from dealing in dollars, amidst the existence of 16 million bank accounts."
+    "t": "Thirty Banks Banned from Dealing in US Dollars",
+    "s": "Iraq has 16 million bank accounts, with more than two-thirds for salaries, while 30 out of 73 banks have been banned from dealing in US dollars."
    },
    "ku": {
     "t": "قەدەغەکردنی 30 بانك لە مامەڵەکردن بە دۆلار",
-    "s": "لە کۆی 73 بانك لە عێراق، 30 بانك لە مامەڵەکردن بە دۆلار قەدەغە کران، لە کاتێکدا 16 ملیۆن هەژماری بانکی بونیان هەیە."
-   }
-  },
-  {
-   "sc": "Dgj-GVDSsdL",
-   "src": "شبكة 964",
-   "ar": {
-    "t": "رد بارزاني ونفي حكومي رسمي",
-    "s": "مسرور بارزاني أشار إلى أن وفد بغداد حمل رسائل مختلفة، والحكومة نفت وجود أي توجّه لاستهداف الإقليم وحذرت من الشائعات."
-   },
-   "en": {
-    "t": "Barzani's Notable Response and Official Government Denial",
-    "s": "Masrour Barzani indicated that the Baghdad delegation carried different messages, and the government denied any orientation to target the region and warned against rumors."
-   },
-   "ku": {
-    "t": "وەڵامی بارزانی و ڕەتکردنەوەی فەرمی حکوومەت",
-    "s": "مەسرور بارزانی ئاماژەی بەوە کرد کە شاندی بەغدا پەیامی جیاوازی هەڵگرتبوو، و حکوومەت بوونی هەر ئاراستەیەک بۆ ئامانجگرتنی هەرێمی ڕەتکردەوە و ئاگاداری کردەوە لە شایعەکان."
-   }
-  },
-  {
-   "sc": "Dgj-Ci5Mv4x",
-   "src": "غير محدد",
-   "ar": {
-    "t": "الحكيم يؤكد على حصر السلاح",
-    "s": "السيد الحكيم يعتبر حصر السلاح أولوية، ويشير إلى وجود حوارات حكومية مدروسة مع الفصائل."
-   },
-   "en": {
-    "t": "Al-Hakim Emphasizes Monopoly of Weapons",
-    "s": "Sayyid Al-Hakim considers the monopoly of weapons a priority and points to deliberate government dialogues with the factions."
-   },
-   "ku": {
-    "t": "حەکیم جەخت لەسەر کۆنترۆڵکردنی چەک دەکاتەوە",
-    "s": "سەید حەکیم کۆنترۆڵکردنی چەک بە لەپێشینە دەزانێت، و ئاماژە بە بونی گفتوگۆی حکوومی ورد لەگەڵ گرووپەکان دەکات."
+    "s": "عێراق 16 ملیۆن هەژماری بانکی لەخۆدەگرێت کە زیاتر لە دوو لەسەر سێیان بۆ مووچەن, لەگەڵ قەدەغەکردنی 30 بانك لە کۆی 73 بانك لە مامەڵەکردن بە دۆلار."
    }
   }
  ]
