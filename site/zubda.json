@@ -1,53 +1,53 @@
 {
- "date": "2026-12-06",
- "generated": "2026-12-06T13:54:01Z",
+ "date": "2026-12-08",
+ "generated": "2026-12-08T15:52:05Z",
  "items": [
   {
-   "sc": "Dgmv3o9I9lN",
-   "src": "شبكة 964",
+   "sc": "Dgo7x2no5OS",
+   "src": "قناة الحدث",
    "ar": {
-    "t": "انطلاق التقديم على مليون قطعة أرض",
-    "s": "بدأ التقديم على أكثر من مليون قطعة أرض ضمن مبادرة وطن للعائلات التي لا تمتلك سكناً."
+    "t": "وصول الرئيس السوري للأردن للمشاركة بمؤتمر الإنسانية",
+    "s": "وصل الرئيس السوري أحمد الشرع إلى الأردن للمشاركة في مؤتمر «صون الإنسانية في الحرب» حسب ما أفادت قناة الحدث."
    },
    "en": {
-    "t": "Launch of Applications for One Million Plots of Land",
-    "s": "Applications have begun for more than one million plots of land under the Watan initiative for families who do not own housing."
+    "t": "Syrian President Arrives in Jordan to Attend Humanitarian Conference",
+    "s": "Syrian President Ahmed Al-Sharaa arrived in Jordan to participate in the 'Preserving Humanity in War' conference, according to Al-Hadath channel."
    },
    "ku": {
-    "t": "دەستپێکردنی پێشکەشکردن بۆ یەک ملیۆن پارچە زەوی",
-    "s": "پێشکەشکردن بۆ زیاتر لە یەک ملیۆن پارچە زەوی لە چوارچێوەی دەستپێشخەریی نیشتمان بۆ ئەو خێزانانەی خانوویان نییە، دەستی پێکرد."
+    "t": "سەرۆکی سووریا گەیشتە ئوردن بۆ بەشداریکردن لە کۆنگرەی مرۆڤایەتی",
+    "s": "سەرۆکی سووریا ئەحمەد شرع گەیشتە ئوردن بۆ بەشداریکردن لە کۆنگرەی «پاراستنی مرۆڤایەتی لە جەنگدا» بەپێی ئەوەی کە کەناڵی الحدث بڵاوికردەوە."
    }
   },
   {
-   "sc": "Dgj-Uqkh5FY",
-   "src": "شبكة 964",
+   "sc": "Dgoz7JhIthf",
+   "src": "الشرق الأوسط",
    "ar": {
-    "t": "أسعار صرف الدولار اليوم",
-    "s": "سجل سعر صرف الدولار بالسوق 167 ألف دينار في بغداد والبصرة، بينما بلغ السعر الرسمي 152 ألفاً."
+    "t": "شرطة صلاح الدين تتسلم الملف الأمني بالعوجة",
+    "s": "تسلّمت شرطة صلاح الدين الملف الأمني لمنطقة العوجة بعد انسحاب قطعات الحشد الشعبي لتكون المنطقة بيد الدولة."
    },
    "en": {
-    "t": "Today's US Dollar Exchange Rates",
-    "s": "The market exchange rate for the US dollar registered 167,000 dinars in Baghdad and Basra, while the official rate reached 152,000."
+    "t": "Salah Al-Din Police Take Over Security File in Al-Awja",
+    "s": "Salah Al-Din police took over the security file of the Al-Awja area following the withdrawal of Popular Mobilization Forces units, placing the area under state control."
    },
    "ku": {
-    "t": "نرخەکانی ئاڵوگۆڕی دۆلار ئەمڕۆ",
-    "s": "نرخی ئاڵوگۆڕی دۆلار لە بازاڕدا تۆمار کرا 167 هەزار دینار لە بەغدا و بەسرە، لە کاتێکدا نرخی فەرمی گەیشتە 152 هەزار."
+    "t": "پۆلیسی سەلاحەدین دۆسیەی ئەمنیی ناوچەی عەوجەی وەرگرت",
+    "s": "پۆلیسی سەلاحەدین دۆسیەی ئەمنیی ناوچەی عەوجەی وەرگرت دوای پاشەکشەی هێزەکانی حەشدی شەعبی بۆ ئەوەی ناوچەکە لەژێر دەسەڵاتی دەوڵەتدا بێت."
    }
   },
   {
-   "sc": "Dg",
-   "src": "مرصد إيكو عراق / شبكة 964",
+   "sc": "DgoxwjRo14w",
+   "src": "الحكومة",
    "ar": {
-    "t": "منع 30 مصرفاً من التعامل بالدولار",
-    "s": "العراق يضم 16 مليون حساب مصرفي أكثر من ثلثيها للرواتب، مع منع 30 مصرفاً من أصل 73 من التعامل بالدولار."
+    "t": "توقيف المتورطين بتهديد رئيس الوزراء",
+    "s": "أعلنت الحكومة توقيف مشتبه بهم بتهديد رئيس الوزراء وتحويل القضية للأجهزة الأمنية، مبينةً أن الزيدي فتح ملفات معقدة."
    },
    "en": {
-    "t": "Thirty Banks Banned from Dealing in US Dollars",
-    "s": "Iraq has 16 million bank accounts, with more than two-thirds for salaries, while 30 out of 73 banks have been banned from dealing in US dollars."
+    "t": "Arrest of Those Involved in Threatening the Prime Minister",
+    "s": "The government announced the detention of suspects involved in threatening the Prime Minister and referred the case to security agencies, noting that Al-Zaidi has opened complex files."
    },
    "ku": {
-    "t": "قەدەغەکردنی 30 بانك لە مامەڵەکردن بە دۆلار",
-    "s": "عێراق 16 ملیۆن هەژماری بانکی لەخۆدەگرێت کە زیاتر لە دوو لەسەر سێیان بۆ مووچەن, لەگەڵ قەدەغەکردنی 30 بانك لە کۆی 73 بانك لە مامەڵەکردن بە دۆلار."
+    "t": "دەستگیرکردنی تێوەگلاوان بە هەڕەشەکردن لە سەرۆک وەزیران",
+    "s": "حکومەت ڕایگەیاند کە گومانلێکراوانی هەڕەشەکردن لە سەرۆک وەزیران دەستگیرکراون و دۆسیەکەیان ڕادەستی دەزگا ئەمنییەکان کراوە، و ئاماژەی بەوەدا کە زەیدی دۆسیەی ئاڵۆزی کردووەتەوە."
    }
   }
  ]
