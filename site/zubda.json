@@ -1,53 +1,85 @@
 {
- "date": "2026-12-08",
- "generated": "2026-12-08T15:52:05Z",
+ "date": "2026-12-09",
+ "generated": "2026-12-09T18:20:55Z",
  "items": [
   {
-   "sc": "Dgo7x2no5OS",
-   "src": "قناة الحدث",
+   "sc": "",
+   "src": "السفارة الأميركية",
    "ar": {
-    "t": "وصول الرئيس السوري للأردن للمشاركة بمؤتمر الإنسانية",
-    "s": "وصل الرئيس السوري أحمد الشرع إلى الأردن للمشاركة في مؤتمر «صون الإنسانية في الحرب» حسب ما أفادت قناة الحدث."
+    "t": "دعوة أمريكية لبغداد وأربيل لحل الخلافات",
+    "s": "السفارة الأميركية بالعراق تدعو بغداد وأربيل لحل خلافاتهما وفق الدستور وتجنب التصعيد."
    },
    "en": {
-    "t": "Syrian President Arrives in Jordan to Attend Humanitarian Conference",
-    "s": "Syrian President Ahmed Al-Sharaa arrived in Jordan to participate in the 'Preserving Humanity in War' conference, according to Al-Hadath channel."
+    "t": "US Call for Baghdad and Erbil to Resolve Disputes",
+    "s": "The US Embassy in Iraq calls on Baghdad and Erbil to resolve their differences according to the constitution and avoid escalation."
    },
    "ku": {
-    "t": "سەرۆکی سووریا گەیشتە ئوردن بۆ بەشداریکردن لە کۆنگرەی مرۆڤایەتی",
-    "s": "سەرۆکی سووریا ئەحمەد شرع گەیشتە ئوردن بۆ بەشداریکردن لە کۆنگرەی «پاراستنی مرۆڤایەتی لە جەنگدا» بەپێی ئەوەی کە کەناڵی الحدث بڵاوికردەوە."
+    "t": "بانگهوازی ئەمریکی بۆ بەغدا و هەولێر بۆ چارەسەرکردنی جیاوازییەکان",
+    "s": "باڵیۆزخانەی ئەمریکا لە عێراق داوا لە بەغدا و هەولێر دەکات جیاوازییەکانیان بەپێی دەستوور چارەسەر بکەن و خۆیان لە گرژی بەدوور بگرن."
    }
   },
   {
-   "sc": "Dgoz7JhIthf",
-   "src": "الشرق الأوسط",
+   "sc": "",
+   "src": "عراقجي",
    "ar": {
-    "t": "شرطة صلاح الدين تتسلم الملف الأمني بالعوجة",
-    "s": "تسلّمت شرطة صلاح الدين الملف الأمني لمنطقة العوجة بعد انسحاب قطعات الحشد الشعبي لتكون المنطقة بيد الدولة."
+    "t": "العراق يرفض عقوبات وحصار أمريكا على إيران",
+    "s": "عباس عراقجي يؤكد أن العراق لن يسمح للولايات المتحدة بفرض عقوبات أو حصار على إيران."
    },
    "en": {
-    "t": "Salah Al-Din Police Take Over Security File in Al-Awja",
-    "s": "Salah Al-Din police took over the security file of the Al-Awja area following the withdrawal of Popular Mobilization Forces units, placing the area under state control."
+    "t": "Iraq Rejects US Sanctions and Blockade on Iran",
+    "s": "Abbas Araghchi affirms that Iraq will not allow the United States to impose sanctions or a blockade on Iran."
    },
    "ku": {
-    "t": "پۆلیسی سەلاحەدین دۆسیەی ئەمنیی ناوچەی عەوجەی وەرگرت",
-    "s": "پۆلیسی سەلاحەدین دۆسیەی ئەمنیی ناوچەی عەوجەی وەرگرت دوای پاشەکشەی هێزەکانی حەشدی شەعبی بۆ ئەوەی ناوچەکە لەژێر دەسەڵاتی دەوڵەتدا بێت."
+    "t": "عێراق سزاکان و گەمارۆی ئەمریکا بۆ سەر ئێران ڕەتدەکاتەوە",
+    "s": "عەباس عراقچی جەخت دەکاتەوە کە عێراق ڕێگە بە ئەمریکا نادات سزە یان گەمارۆ بەسەر ئێراندا بسەپێنێت."
    }
   },
   {
-   "sc": "DgoxwjRo14w",
-   "src": "الحكومة",
+   "sc": "",
+   "src": "شبكة الساعة",
    "ar": {
-    "t": "توقيف المتورطين بتهديد رئيس الوزراء",
-    "s": "أعلنت الحكومة توقيف مشتبه بهم بتهديد رئيس الوزراء وتحويل القضية للأجهزة الأمنية، مبينةً أن الزيدي فتح ملفات معقدة."
+    "t": "تعاون قضائي وقانوني بين العراق ومصر",
+    "s": "العراق ومصر يوقعان مذكرة تفاهم لتعزيز التعاون القضائي والقانوني بين البلدين."
    },
    "en": {
-    "t": "Arrest of Those Involved in Threatening the Prime Minister",
-    "s": "The government announced the detention of suspects involved in threatening the Prime Minister and referred the case to security agencies, noting that Al-Zaidi has opened complex files."
+    "t": "Judicial and Legal Cooperation Between Iraq and Egypt",
+    "s": "Iraq and Egypt sign a memorandum of understanding to enhance judicial and legal cooperation between the two countries."
    },
    "ku": {
-    "t": "دەستگیرکردنی تێوەگلاوان بە هەڕەشەکردن لە سەرۆک وەزیران",
-    "s": "حکومەت ڕایگەیاند کە گومانلێکراوانی هەڕەشەکردن لە سەرۆک وەزیران دەستگیرکراون و دۆسیەکەیان ڕادەستی دەزگا ئەمنییەکان کراوە، و ئاماژەی بەوەدا کە زەیدی دۆسیەی ئاڵۆزی کردووەتەوە."
+    "t": "هاوکاری دادوەری و یاسایی لە نێوان عێراق و میسردا",
+    "s": "عێراق و میسر یاداشتێکی لێکتێگەیشتن بۆ بەهێزکردنی هاوکاری دادوەری و یاسایی لە نێوان هەردوو وڵاتدا واژۆ دەکەن."
+   }
+  },
+  {
+   "sc": "",
+   "src": "قناة الغد",
+   "ar": {
+    "t": "الرئيس العراقي يرفض استخدام الأراضي ضد الجوار",
+    "s": "رئيس العراق يؤكد لعراقجي خلال لقائهما رفض استخدام الأراضي العراقية للاعتداء على دول الجوار."
+   },
+   "en": {
+    "t": "Iraqi President Rejects the Use of Territory Against Neighbors",
+    "s": "The President of Iraq affirms to Araghchi during their meeting the rejection of using Iraqi territory to attack neighboring countries."
+   },
+   "ku": {
+    "t": "سەرۆک کۆماری عێراق بەکارهێنانی خاکی وڵات دژی دراوسێکانی ڕەتدەکاتەوە",
+    "s": "سەرۆکی عێراق لە کاتی کۆبوونەوەیدا لەگەڵ عراقچی جەخت دەکاتەوە لەسەر ڕەتکردنەوەی بەکارهێنانی خاکی عێراق بۆ هێرشکردنە سەر وڵاتانی دراوسێ."
+   }
+  },
+  {
+   "sc": "",
+   "src": "شبكة الساعة",
+   "ar": {
+    "t": "موعد انطلاق الدور الثاني لكأس العراق",
+    "s": "تحديد يوم 29 من الشهر المقبل موعداً رسمياً لانطلاق منافسات الدور الثاني من بطولة كأس العراق."
+   },
+   "en": {
+    "t": "Date Set for the Start of the Second Round of the Iraq Cup",
+    "s": "The 29th of next month has been officially set as the date for the start of the second round matches of the Iraq Cup championship."
+   },
+   "ku": {
+    "t": "کاتی دەستپێکردنی قۆناغی دووەمی جامی عێراق",
+    "s": "دیاریکردنی ڕۆژی 29ی مانگی داهاتوو وەک کاتی فەرمی بۆ دەستپێکردنی کێبڕکێکانی قۆناغی دووەمی پاڵەوانێتی جامی عێراق."
    }
   }
  ]
