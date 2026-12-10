@@ -1,85 +1,53 @@
 {
- "date": "2026-12-09",
- "generated": "2026-12-09T18:20:55Z",
+ "date": "2026-12-10",
+ "generated": "2026-12-10T20:06:33Z",
  "items": [
   {
-   "sc": "",
-   "src": "السفارة الأميركية",
+   "sc": "DgxKMroIW2O",
+   "src": "موقع السالفة",
    "ar": {
-    "t": "دعوة أمريكية لبغداد وأربيل لحل الخلافات",
-    "s": "السفارة الأميركية بالعراق تدعو بغداد وأربيل لحل خلافاتهما وفق الدستور وتجنب التصعيد."
+    "t": "الحصيلة النهائية لسنة 2026 في العراق",
+    "s": "سنة مليانة أزمات وملفات سلاح انفتحت بعد سنين، وبانتظار سنة 2027 يكون العراق أولاً والقانون هو السيد."
    },
    "en": {
-    "t": "US Call for Baghdad and Erbil to Resolve Disputes",
-    "s": "The US Embassy in Iraq calls on Baghdad and Erbil to resolve their differences according to the constitution and avoid escalation."
+    "t": "The Final Death Toll of 2026 in Iraq",
+    "s": "A year full of crises and weapon files opened after years, awaiting 2027 to see Iraq first and the law as master."
    },
    "ku": {
-    "t": "بانگهوازی ئەمریکی بۆ بەغدا و هەولێر بۆ چارەسەرکردنی جیاوازییەکان",
-    "s": "باڵیۆزخانەی ئەمریکا لە عێراق داوا لە بەغدا و هەولێر دەکات جیاوازییەکانیان بەپێی دەستوور چارەسەر بکەن و خۆیان لە گرژی بەدوور بگرن."
+    "t": "کۆتاییئەنجامی ساڵی ٢٠٢٦ لە عێراق",
+    "s": "ساڵێکی پڕ لە قەیران و دۆسیەی چەک کە دوا ساڵان کرانەوە، و چاوەڕوانی ساڵی ٢٠٢٧ دەکرێت کە تێیدا عێراق لە پێش هەموو شتێکەوە بێت و یاسا سەروەر بێت."
    }
   },
   {
-   "sc": "",
-   "src": "عراقجي",
+   "sc": "Dgw7nPsoc1t",
+   "src": "شبكة 964 / بغداد اليوم",
    "ar": {
-    "t": "العراق يرفض عقوبات وحصار أمريكا على إيران",
-    "s": "عباس عراقجي يؤكد أن العراق لن يسمح للولايات المتحدة بفرض عقوبات أو حصار على إيران."
+    "t": "تسع سنين على ذكرى النصر بالعراق",
+    "s": "بذكرى النصر، التأكيد على أن تضحيات الشهداء أمانة لبناء عراق قوي يكون السلاح بيه حصراً بيد الدولة."
    },
    "en": {
-    "t": "Iraq Rejects US Sanctions and Blockade on Iran",
-    "s": "Abbas Araghchi affirms that Iraq will not allow the United States to impose sanctions or a blockade on Iran."
+    "t": "Nine Years Since the Victory Anniversary in Iraq",
+    "s": "On the anniversary of victory, emphasizing that the sacrifices of the martyrs are a trust to build a strong Iraq where weapons are exclusively in the hands of the state."
    },
    "ku": {
-    "t": "عێراق سزاکان و گەمارۆی ئەمریکا بۆ سەر ئێران ڕەتدەکاتەوە",
-    "s": "عەباس عراقچی جەخت دەکاتەوە کە عێراق ڕێگە بە ئەمریکا نادات سزە یان گەمارۆ بەسەر ئێراندا بسەپێنێت."
+    "t": "نۆ ساڵ بەسەر یادەی سەرکەوتن لە عێراقدا",
+    "s": "لە یادی سەرکەوتنەکەدا، جەختکردنەوە لەسەر ئەوەی کە قوربانیدانی شەهیدان ئەممانەتێکە بۆ بونیادنانی عێراقێکی بەهێز کە چەک تەنها لە دەستی دەوڵەتدا بێت."
    }
   },
   {
-   "sc": "",
-   "src": "شبكة الساعة",
+   "sc": "Dgw7h9YohZF",
+   "src": "موقع السالفة",
    "ar": {
-    "t": "تعاون قضائي وقانوني بين العراق ومصر",
-    "s": "العراق ومصر يوقعان مذكرة تفاهم لتعزيز التعاون القضائي والقانوني بين البلدين."
+    "t": "شرط أمريكي جديد بشأن المساعدات العسكرية",
+    "s": "الكونغرس الأمريكي يحط شرط لتجميد نص المساعدات العسكرية إذا ما منعت بغداد هجمات معينة."
    },
    "en": {
-    "t": "Judicial and Legal Cooperation Between Iraq and Egypt",
-    "s": "Iraq and Egypt sign a memorandum of understanding to enhance judicial and legal cooperation between the two countries."
+    "t": "New US Condition Regarding Military Aid",
+    "s": "The US Congress sets a condition to freeze half of the military aid unless Baghdad prevents certain attacks."
    },
    "ku": {
-    "t": "هاوکاری دادوەری و یاسایی لە نێوان عێراق و میسردا",
-    "s": "عێراق و میسر یاداشتێکی لێکتێگەیشتن بۆ بەهێزکردنی هاوکاری دادوەری و یاسایی لە نێوان هەردوو وڵاتدا واژۆ دەکەن."
-   }
-  },
-  {
-   "sc": "",
-   "src": "قناة الغد",
-   "ar": {
-    "t": "الرئيس العراقي يرفض استخدام الأراضي ضد الجوار",
-    "s": "رئيس العراق يؤكد لعراقجي خلال لقائهما رفض استخدام الأراضي العراقية للاعتداء على دول الجوار."
-   },
-   "en": {
-    "t": "Iraqi President Rejects the Use of Territory Against Neighbors",
-    "s": "The President of Iraq affirms to Araghchi during their meeting the rejection of using Iraqi territory to attack neighboring countries."
-   },
-   "ku": {
-    "t": "سەرۆک کۆماری عێراق بەکارهێنانی خاکی وڵات دژی دراوسێکانی ڕەتدەکاتەوە",
-    "s": "سەرۆکی عێراق لە کاتی کۆبوونەوەیدا لەگەڵ عراقچی جەخت دەکاتەوە لەسەر ڕەتکردنەوەی بەکارهێنانی خاکی عێراق بۆ هێرشکردنە سەر وڵاتانی دراوسێ."
-   }
-  },
-  {
-   "sc": "",
-   "src": "شبكة الساعة",
-   "ar": {
-    "t": "موعد انطلاق الدور الثاني لكأس العراق",
-    "s": "تحديد يوم 29 من الشهر المقبل موعداً رسمياً لانطلاق منافسات الدور الثاني من بطولة كأس العراق."
-   },
-   "en": {
-    "t": "Date Set for the Start of the Second Round of the Iraq Cup",
-    "s": "The 29th of next month has been officially set as the date for the start of the second round matches of the Iraq Cup championship."
-   },
-   "ku": {
-    "t": "کاتی دەستپێکردنی قۆناغی دووەمی جامی عێراق",
-    "s": "دیاریکردنی ڕۆژی 29ی مانگی داهاتوو وەک کاتی فەرمی بۆ دەستپێکردنی کێبڕکێکانی قۆناغی دووەمی پاڵەوانێتی جامی عێراق."
+    "t": "مەرجێکی نوێی ئەمریکی سەبارەت بە یارمەتییە سەربازییەکان",
+    "s": "کۆنگرێسی ئەمریکی مەرجێک دابنێت بۆ بەستنی نیوەی یارمەتییە سەربازییەکان ئەگەر بەغدا ڕێگری لە هێرشی دیاریکراو نەکات."
    }
   }
  ]
