@@ -1,37 +1,37 @@
 {
- "date": "2026-12-10",
- "generated": "2026-12-10T20:06:33Z",
+ "date": "2026-12-12",
+ "generated": "2026-12-11T21:20:33Z",
  "items": [
   {
    "sc": "DgxKMroIW2O",
    "src": "موقع السالفة",
    "ar": {
-    "t": "الحصيلة النهائية لسنة 2026 في العراق",
-    "s": "سنة مليانة أزمات وملفات سلاح انفتحت بعد سنين، وبانتظار سنة 2027 يكون العراق أولاً والقانون هو السيد."
+    "t": "الحصيلة النهائية 2026: سنة أزمات وسلاح",
+    "s": "سنة 2026 شهدت أزماًت وسوالف سلاح وملفات انفتحت بعد سنين، بانتظار الجزء الثاني في 2027."
    },
    "en": {
-    "t": "The Final Death Toll of 2026 in Iraq",
-    "s": "A year full of crises and weapon files opened after years, awaiting 2027 to see Iraq first and the law as master."
+    "t": "Final Tally 2026: A Year of Crises and Weapons",
+    "s": "The year 2026 witnessed crises, weapon issues, and files opened after years, awaiting part two in 2027."
    },
    "ku": {
-    "t": "کۆتاییئەنجامی ساڵی ٢٠٢٦ لە عێراق",
-    "s": "ساڵێکی پڕ لە قەیران و دۆسیەی چەک کە دوا ساڵان کرانەوە، و چاوەڕوانی ساڵی ٢٠٢٧ دەکرێت کە تێیدا عێراق لە پێش هەموو شتێکەوە بێت و یاسا سەروەر بێت."
+    "t": "أنجامنامەی کۆتایی 2026: ساڵی قەیران و چەک",
+    "s": "ساڵی 2026 شایەتی قەیران و باسی چەک بوو و دۆسیەکان دوای چەند ساڵێک کرانەوە، بە چاوەڕوانی بەشی دووەم لە 2027."
    }
   },
   {
    "sc": "Dgw7nPsoc1t",
    "src": "شبكة 964 / بغداد اليوم",
    "ar": {
-    "t": "تسع سنين على ذكرى النصر بالعراق",
-    "s": "بذكرى النصر، التأكيد على أن تضحيات الشهداء أمانة لبناء عراق قوي يكون السلاح بيه حصراً بيد الدولة."
+    "t": "تسع سنين على النصر في العراق",
+    "s": "بذكرى عيد النصر، تعهّد الزيدي ببناء عراق قوي يكون فيه القانون هو السيد والسلاح بيد الدولة."
    },
    "en": {
-    "t": "Nine Years Since the Victory Anniversary in Iraq",
-    "s": "On the anniversary of victory, emphasizing that the sacrifices of the martyrs are a trust to build a strong Iraq where weapons are exclusively in the hands of the state."
+    "t": "Nine Years Since Victory in Iraq",
+    "s": "On Victory Day anniversary, Al-Zaidi pledged to build a strong Iraq where the law prevails and weapons are in the state's hands."
    },
    "ku": {
-    "t": "نۆ ساڵ بەسەر یادەی سەرکەوتن لە عێراقدا",
-    "s": "لە یادی سەرکەوتنەکەدا، جەختکردنەوە لەسەر ئەوەی کە قوربانیدانی شەهیدان ئەممانەتێکە بۆ بونیادنانی عێراقێکی بەهێز کە چەک تەنها لە دەستی دەوڵەتدا بێت."
+    "t": "نۆ ساڵ بەسەر سەرکەوتن لە عێراقدا",
+    "s": "لە یادی جەژنی سەرکەوتندا، زەیدی بەڵێنی دا عێراقێکی بەهێز بنیات بنرێت کە تێیدا یاسا سەروەر بێت و چەکیش لە دەستی دەوڵەتدا بێت."
    }
   },
   {
@@ -39,15 +39,15 @@
    "src": "موقع السالفة",
    "ar": {
     "t": "شرط أمريكي جديد بشأن المساعدات العسكرية",
-    "s": "الكونغرس الأمريكي يحط شرط لتجميد نص المساعدات العسكرية إذا ما منعت بغداد هجمات معينة."
+    "s": "الكونغرس الأمريكي وضع شرطاً جديداً ينص على احتمال تجميد نصف المساعدات العسكرية إذا لم تمنع بغداد الهجمات."
    },
    "en": {
     "t": "New US Condition Regarding Military Aid",
-    "s": "The US Congress sets a condition to freeze half of the military aid unless Baghdad prevents certain attacks."
+    "s": "The US Congress set a new condition stating half of the military aid may be frozen if Baghdad does not prevent attacks."
    },
    "ku": {
     "t": "مەرجێکی نوێی ئەمریکی سەبارەت بە یارمەتییە سەربازییەکان",
-    "s": "کۆنگرێسی ئەمریکی مەرجێک دابنێت بۆ بەستنی نیوەی یارمەتییە سەربازییەکان ئەگەر بەغدا ڕێگری لە هێرشی دیاریکراو نەکات."
+    "s": "کۆنگرێسی ئەمریکی مەرجێکی نوێی دانا کە دەڵێت ئەگەر بەغدا ڕێگری لە هێرشەکان نەکات، ئەوا ئەگەری هەیە نیوەی یارمەتییە سەربازییەکان سڕ بکرێن."
    }
   }
  ]
