@@ -1,85 +1,85 @@
 {
- "date": "2026-12-13",
- "generated": "2026-12-13T19:27:08Z",
+ "date": "2026-12-15",
+ "generated": "2026-12-14T21:29:41Z",
  "items": [
   {
    "sc": "",
-   "src": "صوت الإمارات",
+   "src": "عراق اوبزيرفر",
    "ar": {
-    "t": "الع العراق يتمسك بعضوية أوبك ومفاوضات للإنتاج",
-    "s": "أكد العراق تمسكه بعضوية منظمة أوبك واستمرار المفاوضات لرفع سقف إنتاجه النفطي."
+    "t": "أمين جامعة الدول العربية يزور بغداد",
+    "s": "وصل أمين عام جامعة الدول العربية إلى بغداد اليوم في أول زيارة رسمية له منذ توليه منصبه."
    },
    "en": {
-    "t": "Iraq reaffirms OPEC membership and production talks",
-    "s": "Iraq has confirmed its continued membership in OPEC and ongoing negotiations to raise its oil production ceiling."
+    "t": "Secretary-General of the Arab League Visits Baghdad",
+    "s": "The Secretary-General of the Arab League arrived in Baghdad today on his first official visit since taking office."
    },
    "ku": {
-    "t": "عێراق پابەندبوونی خۆی بە ئەندامێتی ئۆپێک و دانوستانەکان بۆ بەرهەمهێنان دووپات دەکاتەوە",
-    "s": "عێراق پابەندبوونی خۆی بە ئەندامێتی ڕێکخراوی ئۆپێک و بەردەوامی دانوستانەکان بۆ بەرزکردنەوەی سەقفێ بەرهەمهێنانی نەوتی دووپات کردەوە."
+    "t": "سکرتێری گشتی کۆمکاری عەرەبی سەردانی بەغدا دەکات",
+    "s": "سکرتێری گشتی کۆمکاری عەرەبی ئەمڕۆ گەیشتە بەغدا لە یەکەم سەردانی فەرمی خۆیدا لە کاتی دەستبەکاربوونییەوە."
    }
   },
   {
    "sc": "",
-   "src": "كردستان 24",
+   "src": "الإقتصاد نيوز",
    "ar": {
-    "t": "أربيل تخصص محطة وقود خاصة للسائقات",
-    "s": "خصصت مدينة أربيل محطة وقود للسائقات لتسهيل عملية التزود بالبنزين الحكومي."
+    "t": "اتفاق عراقي كويتي للجنة مشتركة",
+    "s": "العراق والكويت يتفقان على تشكيل لجنة مشتركة لمعالجة جميع الملفات العالقة بين البلدين."
    },
    "en": {
-    "t": "Erbil designates a special fuel station for female drivers",
-    "s": "The city of Erbil has designated a fuel station specifically for female drivers to facilitate obtaining subsidized government gasoline."
+    "t": "Iraqi-Kuwaiti Agreement for a Joint Committee",
+    "s": "Iraq and Kuwait agree to form a joint committee to address all pending issues between the two countries."
    },
    "ku": {
-    "t": "هەولێر وێستگەیەکی تایبەتی سووتەمەنی بۆ شۆفێرە ژنەکان تەرخان دەکات",
-    "s": "شاری هەولێر وێستگەیەکی سووتەمەنی بۆ شۆفێرە ژنەکان تەرخان کرد بۆ ئاسانکاریکردن لە پرۆسەی پڕکردنەوەی بەنزینی حکومی."
+    "t": "رێککەوتنی عێراقی و کوەیتی بۆ لیژنەیەکی هاوبەش",
+    "s": "عێراق و کوەیت ڕێککەوتن لەسەر پێکهێنانی لیژنەیەکی هاوبەش بۆ چارەسەرکردنی هەموو دۆسێ هەڵپەسێردراوەکانی نێوان هەردوو وڵات."
    }
   },
   {
    "sc": "",
-   "src": "المعلومة",
+   "src": "مجلة لها",
    "ar": {
-    "t": "السيول تقطع طريق بغداد–كركوك",
-    "s": "تسببت السيول بقطع طريق بغداد–كركوك أمام حركة الشاحنات الثقيلة."
+    "t": "ماجد المهندس يستعيد صحته ببغداد",
+    "s": "الفنان ماجد المهندس يستعيد صحته ويظهر في بروفات خاصة تحضيراً لحفله المرتقب في العاصمة بغداد."
    },
    "en": {
-    "t": "Torrents block the Baghdad-Kirkuk road",
-    "s": "Flash floods have caused the closure of the Baghdad-Kirkuk road to heavy truck traffic."
+    "t": "Majid Al Mohandes Recovers in Baghdad",
+    "s": "Artist Majid Al Mohandes has recovered and appeared in private rehearsals preparing for his upcoming concert in the capital, Baghdad."
    },
    "ku": {
-    "t": "لافاو ڕێگەی بەغدا - کەرکووک دەبڕێت",
-    "s": "لافاو بووە هۆی پچڕانی ڕێگەی بەغدا - کەرکووک لە بەردەم هاتوچۆی لۆرییە قورسەکان."
+    "t": "ماجد ئەلموهەندیس تەندروستی خۆی دەهێنێتەوە دۆخی ئاسایی لە بەغدا",
+    "s": "هونەرمەند ماجد ئەلموهەندیس تەندروستی خۆی بەدەستدێنێتەوە و لە ڕاهێنانی تایبەتدا دەردەکەوێت بۆ ئامادەکاری بۆ ئاهەنگە چاوەڕوانکراوەکەی لە پایتەخت بەغدا."
    }
   },
   {
    "sc": "",
-   "src": "جريدة المدى",
+   "src": "شفق نيوز",
    "ar": {
-    "t": "تمويل رواتب موظفي ومتقاعدي كردستان",
-    "s": "حول أربيل وبغداد مبالغ مالية لتمويل رواتب موظفي ومتقاعدي إقليم كردستان."
+    "t": "فجوة تشريعية تهدد أطفال العراق",
+    "s": "تقرير يسلط الضوء على مخاطر وسائل التواصل الاجتماعي وما تسببه من فجوة تشريعية تهدد أطفال العراق."
    },
    "en": {
-    "t": "Funding secured for Kurdistan employees and retirees' salaries",
-    "s": "Erbil and Baghdad have transferred funds to cover the salaries of employees and retirees in the Kurdistan Region."
+    "t": "Legislative Gap Threatens Iraqi Children",
+    "s": "A report highlights the dangers of social media and the legislative gap it causes that threatens Iraqi children."
    },
    "ku": {
-    "t": "دابینکردنی مووچەی فەرمانبەران و خانەنشینانی کوردستان",
-    "s": "هەولێر و بەغدا بڕە پارەیەکیان گواستەوە بۆ دابینکردنی مووچەی فەرمانبەران و خانەنشینانی هەرێمی کوردستان."
+    "t": "قاچغێکی یاسایی هەڕەشە لە منداڵانی عێراق دەکات",
+    "s": "ڕاپۆرتێک تیشک دەخاتە سەر مەترسییەکانی تۆڕە کۆمەڵایەتییەکان و ئەو قاچغە یاساییەی کە دروستش دەکات و هەڕەشە لە منداڵانی عێراق دەکات."
    }
   },
   {
    "sc": "",
-   "src": "كردستان 24",
+   "src": "شبكة الساعة",
    "ar": {
-    "t": "خسارة العراق من الفوسفات المعطل",
-    "s": "خسر العراق ملايين الدولارات بسبب تعطيل قطاع الفوسفات واللجوء للاستيراد."
+    "t": "فاجعة في الموصل بسبب رضيعة",
+    "s": "وفاة رضيعة نتيجة اختناقها بقطعة بلاستيكية داخل مدينة الموصل."
    },
    "en": {
-    "t": "Iraq's losses from stalled phosphate sector",
-    "s": "Iraq has lost millions of dollars due to the disruption of the phosphate sector and reliance on imports."
+    "t": "Tragedy in Mosul Due to an Infant",
+    "s": "Death of an infant due to choking on a plastic piece inside the city of Mosul."
    },
    "ku": {
-    "t": "زیانی عێراق لە پەککەوتنی فۆسفات",
-    "s": "عێراق ملیۆنان دۆلاری زیان پێگەییشت بەهۆی پەککەوتنی کەرتی فۆسفات و پەنابردن بۆ هاوردەکردن."
+    "t": "کارەساتێک لە مووسڵ بەهۆی کۆۆرپەیەکی ساوایەوە",
+    "s": "گیانلەدەستدانی کۆرپەیەکی ساوا بەهۆی خنکانی بە پارچە پلاستیکێک لەناو شاری مووسڵ."
    }
   }
  ]
