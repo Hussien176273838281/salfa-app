@@ -1,85 +1,85 @@
 {
- "date": "2026-12-15",
- "generated": "2026-12-14T21:29:41Z",
+ "date": "2026-12-16",
+ "generated": "2026-12-16T15:36:06Z",
  "items": [
   {
    "sc": "",
-   "src": "عراق اوبزيرفر",
+   "src": "جريدة المدى",
    "ar": {
-    "t": "أمين جامعة الدول العربية يزور بغداد",
-    "s": "وصل أمين عام جامعة الدول العربية إلى بغداد اليوم في أول زيارة رسمية له منذ توليه منصبه."
+    "t": "تحذير أمريكي من سياسات ترامب بالعراق",
+    "s": "فوريان بوليسي تحذر من أن مساعي ترامب لتطويق إيران قد تعرض استقرار العراق للخطر."
    },
    "en": {
-    "t": "Secretary-General of the Arab League Visits Baghdad",
-    "s": "The Secretary-General of the Arab League arrived in Baghdad today on his first official visit since taking office."
+    "t": "US Warning Over Trump's Policies in Iraq",
+    "s": "Foreign Policy warns that Trump's efforts to contain Iran could jeopardize Iraq's stability."
    },
    "ku": {
-    "t": "سکرتێری گشتی کۆمکاری عەرەبی سەردانی بەغدا دەکات",
-    "s": "سکرتێری گشتی کۆمکاری عەرەبی ئەمڕۆ گەیشتە بەغدا لە یەکەم سەردانی فەرمی خۆیدا لە کاتی دەستبەکاربوونییەوە."
+    "t": "هۆشداریی ئەمریکی لە سیاسەتەکانی ترامپ لە عێراقدا",
+    "s": "فۆرین پۆلسی هۆشداری دەدات کە هەوڵەکانی ترامپ بۆ گەمارۆدانی ئێران ڕەنگە سەقامگیری عێراق بخاتە مەترسییەوە."
    }
   },
   {
    "sc": "",
-   "src": "الإقتصاد نيوز",
+   "src": "آر تي عربي",
    "ar": {
-    "t": "اتفاق عراقي كويتي للجنة مشتركة",
-    "s": "العراق والكويت يتفقان على تشكيل لجنة مشتركة لمعالجة جميع الملفات العالقة بين البلدين."
+    "t": "استمرار حجب تطبيق تلغرام بالعراق",
+    "s": "الع العراق يعلن مواصلة حجب تطبيق \"تلغرام\" حتى إشعار آخر."
    },
    "en": {
-    "t": "Iraqi-Kuwaiti Agreement for a Joint Committee",
-    "s": "Iraq and Kuwait agree to form a joint committee to address all pending issues between the two countries."
+    "t": "Telegram Ban Continues in Iraq",
+    "s": "The Ministry of Communications announces the continued ban on the Telegram app until further notice."
    },
    "ku": {
-    "t": "رێککەوتنی عێراقی و کوەیتی بۆ لیژنەیەکی هاوبەش",
-    "s": "عێراق و کوەیت ڕێککەوتن لەسەر پێکهێنانی لیژنەیەکی هاوبەش بۆ چارەسەرکردنی هەموو دۆسێ هەڵپەسێردراوەکانی نێوان هەردوو وڵات."
+    "t": "بەردەوامبوونی قەدەغەکردنی ئەپی تێلیگرام لە عێراق",
+    "s": "عێراق ڕایگەیاند کە بەردەوام دەبێت لە قەدەغەکردنی ئەپی \"تێلیگرام\" تا کاتێکی نادیار."
    }
   },
   {
    "sc": "",
-   "src": "مجلة لها",
+   "src": "صحيفة عاجل",
    "ar": {
-    "t": "ماجد المهندس يستعيد صحته ببغداد",
-    "s": "الفنان ماجد المهندس يستعيد صحته ويظهر في بروفات خاصة تحضيراً لحفله المرتقب في العاصمة بغداد."
+    "t": "القوات المسلحة: حماية المنشآت مسؤولية وطنية",
+    "s": "القوات المسلحة العراقية تؤكد أن حماية المنشآت والممرات البحرية مسؤولية وطنية لا تقبل المساومة."
    },
    "en": {
-    "t": "Majid Al Mohandes Recovers in Baghdad",
-    "s": "Artist Majid Al Mohandes has recovered and appeared in private rehearsals preparing for his upcoming concert in the capital, Baghdad."
+    "t": "Armed Forces: Protecting Facilities is a National Responsibility",
+    "s": "The Iraqi Armed Forces affirm that protecting facilities and maritime corridors is a non-negotiable national responsibility."
    },
    "ku": {
-    "t": "ماجد ئەلموهەندیس تەندروستی خۆی دەهێنێتەوە دۆخی ئاسایی لە بەغدا",
-    "s": "هونەرمەند ماجد ئەلموهەندیس تەندروستی خۆی بەدەستدێنێتەوە و لە ڕاهێنانی تایبەتدا دەردەکەوێت بۆ ئامادەکاری بۆ ئاهەنگە چاوەڕوانکراوەکەی لە پایتەخت بەغدا."
+    "t": "هێزە چەکدارەکان: پاراستنی دامەزراوەکان بەرپرسیارێتییەکی نیشتمانییە",
+    "s": "هێزە چەکدارەکانی عێراق جەخت دەکەنەوە کە پاراستنی دامەزراوەکان و ڕێڕەوە دەریاییەکان بەرپرسیارێتییەکی نیشتمانییە و قبوڵی مامەڵەپێکردن ناکات."
    }
   },
   {
    "sc": "",
-   "src": "شفق نيوز",
+   "src": "الشرق الأوسط",
    "ar": {
-    "t": "فجوة تشريعية تهدد أطفال العراق",
-    "s": "تقرير يسلط الضوء على مخاطر وسائل التواصل الاجتماعي وما تسببه من فجوة تشريعية تهدد أطفال العراق."
+    "t": "استهداف ناقلتَي نفط قبالة البصرة",
+    "s": "العراق يعلن عن استهداف ناقلتَي نفط أجنبيتَين بطائرات مسيّرة قبالة سواحل البصرة."
    },
    "en": {
-    "t": "Legislative Gap Threatens Iraqi Children",
-    "s": "A report highlights the dangers of social media and the legislative gap it causes that threatens Iraqi children."
+    "t": "Two Oil Tankers Targeted Off Basra",
+    "s": "Iraq announces that two foreign oil tankers were targeted by drones off the coast of Basra."
    },
    "ku": {
-    "t": "قاچغێکی یاسایی هەڕەشە لە منداڵانی عێراق دەکات",
-    "s": "ڕاپۆرتێک تیشک دەخاتە سەر مەترسییەکانی تۆڕە کۆمەڵایەتییەکان و ئەو قاچغە یاساییەی کە دروستش دەکات و هەڕەشە لە منداڵانی عێراق دەکات."
+    "t": "کردنی ئامانج بە دوو کەشتی نەوت هەڵگر لە نزیک بەسرە",
+    "s": "عێراق ڕایگەیاند کە دوو کەشتی نەوت هەڵگری بیانی لەلایەن فڕۆکەی بێفڕۆکەوانەوە لە کەناراوەکانی بەسرە کراونەتە ئامانج."
    }
   },
   {
    "sc": "",
-   "src": "شبكة الساعة",
+   "src": "كردستان 24",
    "ar": {
-    "t": "فاجعة في الموصل بسبب رضيعة",
-    "s": "وفاة رضيعة نتيجة اختناقها بقطعة بلاستيكية داخل مدينة الموصل."
+    "t": "إغلاق شارع بأربيل ليوم العلم",
+    "s": "إغلاق جزء من شارع 150 متراً في مدينة أربيل بمناسبة الاحتفال بيوم علم كوردستان."
    },
    "en": {
-    "t": "Tragedy in Mosul Due to an Infant",
-    "s": "Death of an infant due to choking on a plastic piece inside the city of Mosul."
+    "t": "Road Closure in Erbil for Flag Day",
+    "s": "Closure of a section of the 150-meter road in Erbil to celebrate Kurdistan Flag Day."
    },
    "ku": {
-    "t": "کارەساتێک لە مووسڵ بەهۆی کۆۆرپەیەکی ساوایەوە",
-    "s": "گیانلەدەستدانی کۆرپەیەکی ساوا بەهۆی خنکانی بە پارچە پلاستیکێک لەناو شاری مووسڵ."
+    "t": "داخستنی شەقامێک لە هەولێر بە بۆنەی ڕۆژی ئاڵاوە",
+    "s": "داخستنی بەشێک لە شەقامی ١٥٠ مەتری لە شاری هەولێر بە بۆنەی ئاهەنگگێڕان بە ڕۆژی ئاڵای کوردستان."
    }
   }
  ]
