@@ -1,85 +1,85 @@
 {
- "date": "2026-12-17",
- "generated": "2026-12-17T11:13:30Z",
+ "date": "2026-12-18",
+ "generated": "2026-12-18T10:45:41Z",
  "items": [
   {
    "sc": "",
-   "src": "أخبارك نت / الأناضول / الشرق بلومبرغ",
+   "src": "شفق نيوز",
    "ar": {
-    "t": "إعفاء مدير شركة سومو النفطية وتكليفه",
-    "s": "العراق يعفي المدير العام لشركة تسويق النفط سومو من منصبه ويكلف عمار الحبوبي بمهامه."
+    "t": "العراق يستعيد 24 عائلة من الهول",
+    "s": "أول عملية استعادة لعوائل من مخيم الهول السوري بشمال سوريا بعد إغلاقه."
    },
    "en": {
-    "t": "SOMO Oil Company Director Relieved of Duties and Replacement Appointed",
-    "s": "Iraq relieves the General Director of the Oil Marketing Company (SOMO) from his position and assigns Ammar Al-Haboubi to his duties."
+    "t": "Iraq retrieves 24 families from Al-Hol",
+    "s": "The first operation to recover families from the Syrian Al-Hol camp in northern Syria after its closure."
    },
    "ku": {
-    "t": "لابردنی بەڕێوەبەری کۆمپانیای سۆمۆ و ڕاسپاردنی",
-    "s": "عێراق بەڕێوەبەری گشتیی کۆمپانیای بەرهەمهێنانی نەوت (سۆمۆ) لە پۆستەکەی دەردەکات و عەممار حەبووبی بۆ ئەرکەکەی ڕادەسپێرێت."
+    "t": "عێراق 24 خێزان لە هۆل دەگێڕێتەوە",
+    "s": "یەکەم پرۆسەی گەڕاندنەوەی خێزانەکان لە کەمپی هۆڵی سوری لە باکووری سوریا دوای داخستنی."
+   }
+  },
+  {
+   "sc": "",
+   "src": "rudawarabia.net",
+   "ar": {
+    "t": "فلاي أربيل تسيّر رحلاتها إلى لندن",
+    "s": "الشركة تطلق أولى رحلاتها الجوية المباشرة نحو العاصمة البريطانية لندن."
+   },
+   "en": {
+    "t": "Fly Erbil operates its flights to London",
+    "s": "The company launches its first direct flights to the British capital, London."
+   },
+   "ku": {
+    "t": "فڵای ئەربیل گەشتەکانی بۆ لەندەن دەستپێدەکات",
+    "s": "کۆمپانیاکە یەکەم گەشتی ئاسمانی ڕاستەوخۆی بەرەو پایتەختی بەریتانیا لەندەن دەستپێدەکات."
+   }
+  },
+  {
+   "sc": "",
+   "src": "Alsumaria",
+   "ar": {
+    "t": "توضيح أمني بشأن الطيران جنوب بغداد",
+    "s": "مصدر أمني يكشف حقيقة الأنباء عن تحليق الطيران المروحي في مناطق جنوبي بغداد."
+   },
+   "en": {
+    "t": "Security clarification regarding aviation south of Baghdad",
+    "s": "A security source reveals the truth about news regarding helicopter flights in areas south of Baghdad."
+   },
+   "ku": {
+    "t": "ڕوونکردنەوەیەکی ئەمنی سەبارەت بە فڕۆکەوانی لە باشووری بەغدا",
+    "s": "سەرچاوەیەکی ئەمنی ڕاستی هەواڵەکانی فڕینی هەلیکۆپتەر لە ناوچەکانی باشووری بەغدا ئاشکرا دەکات."
    }
   },
   {
    "sc": "",
    "src": "هذا اليوم",
    "ar": {
-    "t": "مستشار الأمن القومي يحكي عن السلاح",
-    "s": "مستشار الأمن القومي العراقي يؤكد أن أميركا عملت بشكل إيجابي لدعم حصر السلاح."
+    "t": "إخماد حريق بسفينة إيرانية بشط العرب",
+    "s": "فرق الدفاع المدني العراقي تتمكن من السيطرة على حريق اندلع في سفينة إيرانية."
    },
    "en": {
-    "t": "National Security Advisor Discusses Weapons Control",
-    "s": "The Iraqi National Security Advisor confirms that America has worked positively to support monopolizing weapons under state control."
+    "t": "Extinguishing a fire on an Iranian ship in Shatt al-Arab",
+    "s": "Iraqi Civil Defense teams manage to control a fire that broke out on an Iranian ship."
    },
    "ku": {
-    "t": "ڕاوێژکاری ئاسایشی نەتەوەیی باس لە چەک دەکات",
-    "s": "ڕاوێژکاری ئاسایشی نەتەوەیی عێراق جەخت دەکاتەوە کە ئەمەریکا بە شێوازێکی ئەرێنی کار بۆ پشتگیریکردنی کۆنتڕۆڵکردنی چەک کردووە."
+    "t": "کوژاندنەوەی ئاگرێک لە کەشتییەکی ئێرانی لە شەتولعەرەب",
+    "s": "تیمەکانی بەرگری شارستانی عێراق دەتوانن کۆنتڕۆڵی ئاگرێک بکەن کە لە کەشتییەکی ئێرانی کەوتبووەوە."
    }
   },
   {
    "sc": "",
-   "src": "هذا اليوم",
+   "src": "The Energy Year",
    "ar": {
-    "t": "مباحثات صريحة مع الجانب الإيراني",
-    "s": "مستشار الأمن القومي يقول إنه تحدث مع الإيرانيين بصراحة بشأن الوقوف مع الدولة."
+    "t": "اتفاقيات أولية لتطوير حقول نفطية",
+    "s": "العراق يوقع شروطاً أولية مع شركتي إكسون موبيل وشيفرون لتوسيع مجنون وغرب القرنة 2."
    },
    "en": {
-    "t": "Frank Discussions with the Iranian Side",
-    "s": "The National Security Advisor states that he spoke frankly with the Iranians regarding standing with the state."
+    "t": "Preliminary agreements to develop oil fields",
+    "s": "Iraq signs preliminary terms with ExxonMobil and Chevron to expand Majnoon and West Qurna 2."
    },
    "ku": {
-    "t": "گفتوگۆی راشکاوانە لەگەڵ لایەنی ئێرانیدا",
-    "s": "ڕاوێژکاری ئاسایشی نەتەوەیی دەڵێت کە بە راشکاوی لەگەڵ ئێرانییەکاندا قسەی کردووە لەسەر پشتگیریکردنی دەوڵەت."
-   }
-  },
-  {
-   "sc": "",
-   "src": "مركز الروابط",
-   "ar": {
-    "t": "تحديات موازنة العراق لعام 2027",
-    "s": "دراسة تناقش هشاشة الاقتصاد النفطي وتحديات العجز ومستقبل إقليم كردستان في موازنة العراق 2027."
-   },
-   "en": {
-    "t": "Challenges of Iraq's 2027 Budget",
-    "s": "A study discusses the fragility of the oil economy, deficit challenges, and the future of the Kurdistan Region in Iraq's 2027 budget."
-   },
-   "ku": {
-    "t": "تەحەددییەکانی بودجەی عێراق بۆ ساڵی ٢٠٢٧",
-    "s": "توێژینەوەیەک باس لە لاوازیی ئابووریی نەوت و تەحەددییەکانی کورتهێنان و داهاتووی هەرێمی کوردستان لە بودجەی عێراقدا بۆ ساڵی ٢٠٢٧ دەکات."
-   }
-  },
-  {
-   "sc": "",
-   "src": "الواجهة - المربد",
-   "ar": {
-    "t": "معرض للمنتجات الزراعية والصناعية",
-    "s": "افتتاح معرض مخصص للمنتجات الزراعية والصناعات في العراق."
-   },
-   "en": {
-    "t": "Exhibition for Agricultural and Industrial Products",
-    "s": "Opening of an exhibition dedicated to agricultural products and industries in Iraq."
-   },
-   "ku": {
-    "t": "پێشانگایەک بۆ بەرهەمە کشتوکاڵی و پیشەسازییەکان",
-    "s": "کردنەوەی پێشانگایەک کە تایبەتە بە بەرهەمە کشتوکاڵی و پیشەسازییەکان لە عێراق."
+    "t": "ڕێککەوتنی سەرەتایی بۆ پەرەپێدانی کێڵگە نەوتییەکان",
+    "s": "عێراق مەرجی سەرەتایی لەگەڵ هەردوو کۆمپانیای ئێکسۆن مۆبیل و شیفرۆن واژۆ دەکات بۆ فراوانکردنی مەجنون و قورنەی ڕۆژاوا 2."
    }
   }
  ]
