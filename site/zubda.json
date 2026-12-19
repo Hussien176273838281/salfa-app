@@ -1,85 +1,85 @@
 {
- "date": "2026-12-18",
- "generated": "2026-12-18T10:45:41Z",
+ "date": "2026-12-19",
+ "generated": "2026-12-19T10:16:28Z",
  "items": [
   {
    "sc": "",
-   "src": "شفق نيوز",
+   "src": "بوابة الشروق",
    "ar": {
-    "t": "العراق يستعيد 24 عائلة من الهول",
-    "s": "أول عملية استعادة لعوائل من مخيم الهول السوري بشمال سوريا بعد إغلاقه."
+    "t": "ضبط خرق نفطي خطير ببغداد",
+    "s": "تمكنت الجهات المختصة من ضبط خرق نفطي في أحد خطوط نقل الخام بالعاصمة بغداد."
    },
    "en": {
-    "t": "Iraq retrieves 24 families from Al-Hol",
-    "s": "The first operation to recover families from the Syrian Al-Hol camp in northern Syria after its closure."
+    "t": "Serious Oil Breach Busted in Baghdad",
+    "s": "The relevant authorities managed to bust an oil breach in one of the crude transport lines in the capital, Baghdad."
    },
    "ku": {
-    "t": "عێراق 24 خێزان لە هۆل دەگێڕێتەوە",
-    "s": "یەکەم پرۆسەی گەڕاندنەوەی خێزانەکان لە کەمپی هۆڵی سوری لە باکووری سوریا دوای داخستنی."
+    "t": "گرانە دەستبەسەرداگرتنی پێشێلکارییەکی نەوتی مەترسیدار لە بەغدا",
+    "s": "لایەنە پەیوەندیدارەکان توانییان پێشێلکارییەکی نەوتی لە یەکێک لە هێڵەکانی گواستنەوەی خاو لە پایتەخت بەغدا دەستبەسەردا بگرن."
    }
   },
   {
    "sc": "",
-   "src": "rudawarabia.net",
+   "src": "عراق اوبزيرفر",
    "ar": {
-    "t": "فلاي أربيل تسيّر رحلاتها إلى لندن",
-    "s": "الشركة تطلق أولى رحلاتها الجوية المباشرة نحو العاصمة البريطانية لندن."
+    "t": "غضب شعبي واسع من تصريحات أراكي",
+    "s": "استهجان وغضب في الشارع العراقي ضد تهديدات رجل الدين الإيراني محسن أراكي مع تأكيد رفض التدخل الخارجي."
    },
    "en": {
-    "t": "Fly Erbil operates its flights to London",
-    "s": "The company launches its first direct flights to the British capital, London."
+    "t": "Widespread Public Anger Over Araki's Statements",
+    "s": "Denunciation and anger in the Iraqi street against the threats of Iranian cleric Mohsen Araki, with a reaffirmed rejection of foreign interference."
    },
    "ku": {
-    "t": "فڵای ئەربیل گەشتەکانی بۆ لەندەن دەستپێدەکات",
-    "s": "کۆمپانیاکە یەکەم گەشتی ئاسمانی ڕاستەوخۆی بەرەو پایتەختی بەریتانیا لەندەن دەستپێدەکات."
+    "t": "تووڕەییەکی بەرفراوانی شەقام لە لێدوانەکانی ئەراکی",
+    "s": "سەرکۆنەکردن و تووڕەیی لە شەقامی عێراقیدا دژی هەڕەشەکانی پیاوی ئایینی ئێران محسن ئەراکی لەگەڵ جەختکردنەوە لەسەر ڕەتکردنەوەی دەوەردانی دەرکی."
    }
   },
   {
    "sc": "",
-   "src": "Alsumaria",
+   "src": "بوابة الشروق",
    "ar": {
-    "t": "توضيح أمني بشأن الطيران جنوب بغداد",
-    "s": "مصدر أمني يكشف حقيقة الأنباء عن تحليق الطيران المروحي في مناطق جنوبي بغداد."
+    "t": "رئيس الوزراء: لا مكان للفاسدين",
+    "s": "أكد رئيس وزراء العراق أنه لا يوجد أي مكان للفاسدين في البلاد ضمن التوجهات الحكومية الحالية."
    },
    "en": {
-    "t": "Security clarification regarding aviation south of Baghdad",
-    "s": "A security source reveals the truth about news regarding helicopter flights in areas south of Baghdad."
+    "t": "Prime Minister: No Room for the Corrupt",
+    "s": "The Prime Minister of Iraq affirmed that there is no place for the corrupt in the country as part of current government directives."
    },
    "ku": {
-    "t": "ڕوونکردنەوەیەکی ئەمنی سەبارەت بە فڕۆکەوانی لە باشووری بەغدا",
-    "s": "سەرچاوەیەکی ئەمنی ڕاستی هەواڵەکانی فڕینی هەلیکۆپتەر لە ناوچەکانی باشووری بەغدا ئاشکرا دەکات."
+    "t": "سەرۆک وەزیران: شوێنێک بۆ گەندەڵکاران نییە",
+    "s": "سەرۆک وەزیرانی عێراق جەختیکردەوە کە هیچ شوێنێک بۆ گەندەڵکاران لە وڵاتدا نییە لە ناو ئاڕاستە حکومییە ئێستاکاندا."
    }
   },
   {
    "sc": "",
-   "src": "هذا اليوم",
+   "src": "شبكة الساعة",
    "ar": {
-    "t": "إخماد حريق بسفينة إيرانية بشط العرب",
-    "s": "فرق الدفاع المدني العراقي تتمكن من السيطرة على حريق اندلع في سفينة إيرانية."
+    "t": "القبض على 47 مخالفاً للإقامة ببغداد",
+    "s": "ألقت القوات الأمنية القبض على 47 شخصاً من جنسيات مختلفة بسبب مخالفة شروط الإقامة في العاصمة بغداد."
    },
    "en": {
-    "t": "Extinguishing a fire on an Iranian ship in Shatt al-Arab",
-    "s": "Iraqi Civil Defense teams manage to control a fire that broke out on an Iranian ship."
+    "t": "47 Residency Violators Arrested in Baghdad",
+    "s": "Security forces arrested 47 people of various nationalities for violating residency conditions in the capital, Baghdad."
    },
    "ku": {
-    "t": "کوژاندنەوەی ئاگرێک لە کەشتییەکی ئێرانی لە شەتولعەرەب",
-    "s": "تیمەکانی بەرگری شارستانی عێراق دەتوانن کۆنتڕۆڵی ئاگرێک بکەن کە لە کەشتییەکی ئێرانی کەوتبووەوە."
+    "t": "دەستگیرکردنی 47 پێشێلکاری نیشتەجێبوون لە بەغدا",
+    "s": "هێزە ئەمنییەکان 47 کەسیان لە ڕەگەزی جیاواز دەستگیرکرد بەهۆی پێشێلکردنی مەرجەکانی نیشتەجێبوون لە پایتەخت بەغدا."
    }
   },
   {
    "sc": "",
-   "src": "The Energy Year",
+   "src": "الكويت بوست",
    "ar": {
-    "t": "اتفاقيات أولية لتطوير حقول نفطية",
-    "s": "العراق يوقع شروطاً أولية مع شركتي إكسون موبيل وشيفرون لتوسيع مجنون وغرب القرنة 2."
+    "t": "توجه عراقي لاستحداث وزارة للاقتصاد الرقمي",
+    "s": "يعتزم العراق استحداث وزارة للاقتصاد الرقمي ضمن خطة حكومية تهدف إلى تنويع مصادر الدخل الوطني."
    },
    "en": {
-    "t": "Preliminary agreements to develop oil fields",
-    "s": "Iraq signs preliminary terms with ExxonMobil and Chevron to expand Majnoon and West Qurna 2."
+    "t": "Iraqi Move to Establish a Ministry of Digital Economy",
+    "s": "Iraq intends to establish a Ministry of Digital Economy as part of a government plan aimed at diversifying national income sources."
    },
    "ku": {
-    "t": "ڕێککەوتنی سەرەتایی بۆ پەرەپێدانی کێڵگە نەوتییەکان",
-    "s": "عێراق مەرجی سەرەتایی لەگەڵ هەردوو کۆمپانیای ئێکسۆن مۆبیل و شیفرۆن واژۆ دەکات بۆ فراوانکردنی مەجنون و قورنەی ڕۆژاوا 2."
+    "t": "ئاڕاستەیەکی عێراقی بۆ دروستکردنی وەزارەتێکی ئابووری دیجیتاڵی",
+    "s": "عێراق بەتەمایە وەزارەتێکی ئابووری دیجیتاڵی دروستبکات لەناو پلانێکی حکومیدا کە ئامانجی هەمەجۆرکردنی سەرچاوەکانی داهاتی نیشتمانییە."
    }
   }
  ]
