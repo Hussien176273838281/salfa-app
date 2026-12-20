@@ -1,85 +1,69 @@
 {
- "date": "2026-12-19",
- "generated": "2026-12-19T10:16:28Z",
+ "date": "2026-12-20",
+ "generated": "2026-12-20T10:22:35Z",
  "items": [
   {
    "sc": "",
-   "src": "بوابة الشروق",
+   "src": "موازين نيوز",
    "ar": {
-    "t": "ضبط خرق نفطي خطير ببغداد",
-    "s": "تمكنت الجهات المختصة من ضبط خرق نفطي في أحد خطوط نقل الخام بالعاصمة بغداد."
+    "t": "توجيهات أمنية لتأمين الزيارة الرجبية ببغداد",
+    "s": "أصدر قائد عمليات بغداد ستة توجيهات أمنية بهدف تأمين الزيارة الرجبية."
    },
    "en": {
-    "t": "Serious Oil Breach Busted in Baghdad",
-    "s": "The relevant authorities managed to bust an oil breach in one of the crude transport lines in the capital, Baghdad."
+    "t": "Security Directives to Secure Rajabiyyah Pilgrimage in Baghdad",
+    "s": "The Baghdad Operations Commander issued six security directives aimed at securing the Rajabiyyah pilgrimage."
    },
    "ku": {
-    "t": "گرانە دەستبەسەرداگرتنی پێشێلکارییەکی نەوتی مەترسیدار لە بەغدا",
-    "s": "لایەنە پەیوەندیدارەکان توانییان پێشێلکارییەکی نەوتی لە یەکێک لە هێڵەکانی گواستنەوەی خاو لە پایتەخت بەغدا دەستبەسەردا بگرن."
+    "t": "ڕێنمایی ئەمنی بۆ پاراستنی سەردانی رەجەبی لە بەغدا",
+    "s": "فەرماندەی ئۆپەراسیۆنەکانی بەغدا شەش ڕێنمایی ئەمنی بۆ ئامانجی پاراستنی سەردانی رەجەبی دەرکرد."
    }
   },
   {
    "sc": "",
-   "src": "عراق اوبزيرفر",
+   "src": "شفق نيوز",
    "ar": {
-    "t": "غضب شعبي واسع من تصريحات أراكي",
-    "s": "استهجان وغضب في الشارع العراقي ضد تهديدات رجل الدين الإيراني محسن أراكي مع تأكيد رفض التدخل الخارجي."
+    "t": "غلق الجسر العتيق في الموصل",
+    "s": "تم غلق الجسر العتيق بمدينة الموصل تمهيداً لهدمه وإعادة بنائه من جديد."
    },
    "en": {
-    "t": "Widespread Public Anger Over Araki's Statements",
-    "s": "Denunciation and anger in the Iraqi street against the threats of Iranian cleric Mohsen Araki, with a reaffirmed rejection of foreign interference."
+    "t": "Closure of the Old Bridge in Mosul",
+    "s": "The Old Bridge in Mosul has been closed in preparation for its demolition and reconstruction."
    },
    "ku": {
-    "t": "تووڕەییەکی بەرفراوانی شەقام لە لێدوانەکانی ئەراکی",
-    "s": "سەرکۆنەکردن و تووڕەیی لە شەقامی عێراقیدا دژی هەڕەشەکانی پیاوی ئایینی ئێران محسن ئەراکی لەگەڵ جەختکردنەوە لەسەر ڕەتکردنەوەی دەوەردانی دەرکی."
+    "t": "داخستنی پردی کۆن لە مووسڵ",
+    "s": "پردی کۆن لە شاری مووسڵ داخرا بۆ ئەوەی ڕووخێنرێت و دووبارە دروست بکرێتەوە."
    }
   },
   {
    "sc": "",
-   "src": "بوابة الشروق",
+   "src": "العربية",
    "ar": {
-    "t": "رئيس الوزراء: لا مكان للفاسدين",
-    "s": "أكد رئيس وزراء العراق أنه لا يوجد أي مكان للفاسدين في البلاد ضمن التوجهات الحكومية الحالية."
+    "t": "اقتراب رفع الحظر الأوروبي عن الطيران العراقي",
+    "s": "الع العراق يقترب بشكل كبير من إنجاز كافة المتطلبات اللازمة لرفع الحظر الأوروبي عن قطاع الطيران."
    },
    "en": {
-    "t": "Prime Minister: No Room for the Corrupt",
-    "s": "The Prime Minister of Iraq affirmed that there is no place for the corrupt in the country as part of current government directives."
+    "t": "Proximity of Lifting the European Ban on Iraqi Aviation",
+    "s": "Iraq is getting very close to fulfilling all necessary requirements to lift the European ban on its aviation sector."
    },
    "ku": {
-    "t": "سەرۆک وەزیران: شوێنێک بۆ گەندەڵکاران نییە",
-    "s": "سەرۆک وەزیرانی عێراق جەختیکردەوە کە هیچ شوێنێک بۆ گەندەڵکاران لە وڵاتدا نییە لە ناو ئاڕاستە حکومییە ئێستاکاندا."
+    "t": "نزیکبوونەوەی هەڵگرتنی قەدەغەی ئەوروپی لەسەر فڕۆکەوانی عێراقی",
+    "s": "عێراق بە شێوەیەکی گەورە نزیک دەبێتەوە لە جێبەجێکردنی سەرجەم مەرجە پێویستەکان بۆ هەڵگرتنی قەدەغەی ئەوروپی لەسەر کەرتى فڕۆکەوانی."
    }
   },
   {
    "sc": "",
-   "src": "شبكة الساعة",
+   "src": "كوردستان 24",
    "ar": {
-    "t": "القبض على 47 مخالفاً للإقامة ببغداد",
-    "s": "ألقت القوات الأمنية القبض على 47 شخصاً من جنسيات مختلفة بسبب مخالفة شروط الإقامة في العاصمة بغداد."
+    "t": "تفاهمات جديدة بين أربيل وبغداد",
+    "s": "أفاد مصدر بوجود تفاهمات مشتركة بين أربيل وبغداد تتعلق بملفات النفط والمنافذ والأسيكودا."
    },
    "en": {
-    "t": "47 Residency Violators Arrested in Baghdad",
-    "s": "Security forces arrested 47 people of various nationalities for violating residency conditions in the capital, Baghdad."
+    "t": "New Understandings Between Erbil and Baghdad",
+    "s": "A source reported joint understandings between Erbil and Baghdad regarding oil, border crossings, and ASYCUDA files."
    },
    "ku": {
-    "t": "دەستگیرکردنی 47 پێشێلکاری نیشتەجێبوون لە بەغدا",
-    "s": "هێزە ئەمنییەکان 47 کەسیان لە ڕەگەزی جیاواز دەستگیرکرد بەهۆی پێشێلکردنی مەرجەکانی نیشتەجێبوون لە پایتەخت بەغدا."
-   }
-  },
-  {
-   "sc": "",
-   "src": "الكويت بوست",
-   "ar": {
-    "t": "توجه عراقي لاستحداث وزارة للاقتصاد الرقمي",
-    "s": "يعتزم العراق استحداث وزارة للاقتصاد الرقمي ضمن خطة حكومية تهدف إلى تنويع مصادر الدخل الوطني."
-   },
-   "en": {
-    "t": "Iraqi Move to Establish a Ministry of Digital Economy",
-    "s": "Iraq intends to establish a Ministry of Digital Economy as part of a government plan aimed at diversifying national income sources."
-   },
-   "ku": {
-    "t": "ئاڕاستەیەکی عێراقی بۆ دروستکردنی وەزارەتێکی ئابووری دیجیتاڵی",
-    "s": "عێراق بەتەمایە وەزارەتێکی ئابووری دیجیتاڵی دروستبکات لەناو پلانێکی حکومیدا کە ئامانجی هەمەجۆرکردنی سەرچاوەکانی داهاتی نیشتمانییە."
+    "t": "تێگەیشتنی نوێ لە نێوان هەولێر و بەغدا",
+    "s": "سەرچاوەیەک باسی لە بوونی تێگەیشتنی هاوبەش کرد لە نێوان هەولێر و بەغدا سەبارەت بە دۆسیەکانی نەوت و دەروازە سنورییەکان و ئەسیکۆدا."
    }
   }
  ]
