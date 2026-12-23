@@ -1,69 +1,85 @@
 {
- "date": "2026-12-20",
- "generated": "2026-12-20T10:22:35Z",
+ "date": "2026-12-23",
+ "generated": "2026-12-23T11:46:58Z",
  "items": [
-  {
-   "sc": "",
-   "src": "موازين نيوز",
-   "ar": {
-    "t": "توجيهات أمنية لتأمين الزيارة الرجبية ببغداد",
-    "s": "أصدر قائد عمليات بغداد ستة توجيهات أمنية بهدف تأمين الزيارة الرجبية."
-   },
-   "en": {
-    "t": "Security Directives to Secure Rajabiyyah Pilgrimage in Baghdad",
-    "s": "The Baghdad Operations Commander issued six security directives aimed at securing the Rajabiyyah pilgrimage."
-   },
-   "ku": {
-    "t": "ڕێنمایی ئەمنی بۆ پاراستنی سەردانی رەجەبی لە بەغدا",
-    "s": "فەرماندەی ئۆپەراسیۆنەکانی بەغدا شەش ڕێنمایی ئەمنی بۆ ئامانجی پاراستنی سەردانی رەجەبی دەرکرد."
-   }
-  },
   {
    "sc": "",
    "src": "شفق نيوز",
    "ar": {
-    "t": "غلق الجسر العتيق في الموصل",
-    "s": "تم غلق الجسر العتيق بمدينة الموصل تمهيداً لهدمه وإعادة بنائه من جديد."
+    "t": "حادث مروري مأساوي بطريق بغداد-كركوك",
+    "s": "أسفر حادث سير على طريق بغداد-كركوك عن مصرع مدني وإصابة خمسة آخرين بجروح."
    },
    "en": {
-    "t": "Closure of the Old Bridge in Mosul",
-    "s": "The Old Bridge in Mosul has been closed in preparation for its demolition and reconstruction."
+    "t": "Tragic Traffic Accident on Baghdad-Kirkuk Road",
+    "s": "A traffic accident on the Baghdad-Kirkuk road resulted in the death of one civilian and injuries to five others."
    },
    "ku": {
-    "t": "داخستنی پردی کۆن لە مووسڵ",
-    "s": "پردی کۆن لە شاری مووسڵ داخرا بۆ ئەوەی ڕووخێنرێت و دووبارە دروست بکرێتەوە."
+    "t": "رووداوێکی هاتووچۆی دڵتەزێن لە ڕێگەی بەغدا-کەرکووک",
+    "s": "ڕووداوێکی هاتووچۆ لە ڕێگەی بەغدا-کەرکووک بووە هۆی گیانلەدەستدانی هاووڵاتییەک و برینداربوونی پێنج کەسی تر."
    }
   },
   {
    "sc": "",
-   "src": "العربية",
+   "src": "كردستان 24",
    "ar": {
-    "t": "اقتراب رفع الحظر الأوروبي عن الطيران العراقي",
-    "s": "الع العراق يقترب بشكل كبير من إنجاز كافة المتطلبات اللازمة لرفع الحظر الأوروبي عن قطاع الطيران."
+    "t": "فؤاد حسين: العراق بعيد عن الصراعات",
+    "s": "أكد وزير الخارجية فؤاد حسين أن العراق بعيد كل البعد عن الصراعات الإقليمية الدائرة."
    },
    "en": {
-    "t": "Proximity of Lifting the European Ban on Iraqi Aviation",
-    "s": "Iraq is getting very close to fulfilling all necessary requirements to lift the European ban on its aviation sector."
+    "t": "Fuad Hussein: Iraq is Far from Conflicts",
+    "s": "Foreign Minister Fuad Hussein affirmed that Iraq is far removed from ongoing regional conflicts."
    },
    "ku": {
-    "t": "نزیکبوونەوەی هەڵگرتنی قەدەغەی ئەوروپی لەسەر فڕۆکەوانی عێراقی",
-    "s": "عێراق بە شێوەیەکی گەورە نزیک دەبێتەوە لە جێبەجێکردنی سەرجەم مەرجە پێویستەکان بۆ هەڵگرتنی قەدەغەی ئەوروپی لەسەر کەرتى فڕۆکەوانی."
+    "t": "فوئاد حوسێن: عێراق دوورە لە ململانێکان",
+    "s": "وەزیری دەرەوە فوئاد حوسێن جەختికردەوە کە عێراق بە تەواوی دوورە لە ململانێ هەرێمییەکان."
    }
   },
   {
    "sc": "",
-   "src": "كوردستان 24",
+   "src": "MnAmerica",
    "ar": {
-    "t": "تفاهمات جديدة بين أربيل وبغداد",
-    "s": "أفاد مصدر بوجود تفاهمات مشتركة بين أربيل وبغداد تتعلق بملفات النفط والمنافذ والأسيكودا."
+    "t": "اتهامات إيرانية لواشنطن بالعراق",
+    "s": "اتهمت طهران واشنطن بقتل ثلاثة إيرانيين داخل الأراضي العراقية، بالتزامن مع إعلان الحوثيين استهداف منشآت طاقة."
    },
    "en": {
-    "t": "New Understandings Between Erbil and Baghdad",
-    "s": "A source reported joint understandings between Erbil and Baghdad regarding oil, border crossings, and ASYCUDA files."
+    "t": "Iranian Accusations Against Washington in Iraq",
+    "s": "Tehran accused Washington of killing three Iranians inside Iraqi territory, coinciding with the Houthis' announcement targeting energy facilities."
    },
    "ku": {
-    "t": "تێگەیشتنی نوێ لە نێوان هەولێر و بەغدا",
-    "s": "سەرچاوەیەک باسی لە بوونی تێگەیشتنی هاوبەش کرد لە نێوان هەولێر و بەغدا سەبارەت بە دۆسیەکانی نەوت و دەروازە سنورییەکان و ئەسیکۆدا."
+    "t": "تۆمەتبارکردنی واشنتۆن لەلایەن ئێرانەوە لە عێراق",
+    "s": "تاران واشنتۆنی تۆمەتبار کرد بە کوشتنی سێ ئێرانی لە ناو خاکی عێراقدا، هاوکات لەگەڵ ڕاگەیاندنی حووسییەکان بۆ ئامانجگرتنی دامەزراوەکانی وزە."
+   }
+  },
+  {
+   "sc": "",
+   "src": "الأناضول",
+   "ar": {
+    "t": "دعوة حقوقية لإنهاء حصار تعز",
+    "s": "طالبت منظمات حقوقية بتحرك دولي عاجل لإنهاء حصار تعز، محذرة من خطر موت مئات الآلاف."
+   },
+   "en": {
+    "t": "Human Rights Call to End Taizz Siege",
+    "s": "Human Rights organizations demanded urgent international action to end the siege of Taizz, warning of the risk to hundreds of thousands."
+   },
+   "ku": {
+    "t": "بانگەوازێکی مافی مرۆڤ بۆ کۆتاییهێنان بە گەمارۆی تعز",
+    "s": "ڕێکخراوەکانی مافی مرۆڤ داوای هەنگاوێکی بەپەلەی نێودەوڵەتییان کرد بۆ کۆتاییهێنان بە گەمارۆی تعز، و هۆشدارییان دا لە مەترسی گیانلەدەستدانی سەدان هەزار کەس."
+   }
+  },
+  {
+   "sc": "",
+   "src": "alsaudi.news",
+   "ar": {
+    "t": "بغداد وفرض السيادة وسط الظروف",
+    "s": "تقرير يسلط الضوء على كيفية تعامل بغداد مع الظروف المحيطة لفرض سيادتها والارتداد شرقاً."
+   },
+   "en": {
+    "t": "Baghdad and Enforcing Sovereignty Amid Circumstances",
+    "s": "A report highlights how Baghdad deals with surrounding circumstances to enforce its sovereignty and pivot eastward."
+   },
+   "ku": {
+    "t": "بەغدا و سەپاندنی سەروەری لە ناو دۆخەکاندا",
+    "s": "ڕاپۆرتێک تیشک دەخاتە سەر چۆنیەتی مامەڵەکردنی بەغدا لەگەڵ دۆخە دەوروبەرییەکان بۆ سەپاندنی سەروەری خۆی و گەڕانەوە بۆ ڕۆژهەڵات."
    }
   }
  ]
