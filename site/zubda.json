@@ -1,85 +1,85 @@
 {
- "date": "2026-12-23",
- "generated": "2026-12-23T11:46:58Z",
+ "date": "2026-12-25",
+ "generated": "2026-12-25T11:45:36Z",
  "items": [
   {
    "sc": "",
    "src": "شفق نيوز",
    "ar": {
-    "t": "حادث مروري مأساوي بطريق بغداد-كركوك",
-    "s": "أسفر حادث سير على طريق بغداد-كركوك عن مصرع مدني وإصابة خمسة آخرين بجروح."
+    "t": "العراق لم يخسر نفطاً باستهداف الناقلات",
+    "s": "أكدت لجنة بدر النيابية أن العراق لم يخسر أي برميل نفط جراء استهداف الناقلات وطالبت بتحرك عاجل."
    },
    "en": {
-    "t": "Tragic Traffic Accident on Baghdad-Kirkuk Road",
-    "s": "A traffic accident on the Baghdad-Kirkuk road resulted in the death of one civilian and injuries to five others."
+    "t": "Iraq Lost No Oil in Tanker Attacks",
+    "s": "The Badr Parliamentary Committee confirmed that Iraq did not lose a single barrel of oil due to the targeting of tankers and demanded urgent action."
    },
    "ku": {
-    "t": "رووداوێکی هاتووچۆی دڵتەزێن لە ڕێگەی بەغدا-کەرکووک",
-    "s": "ڕووداوێکی هاتووچۆ لە ڕێگەی بەغدا-کەرکووک بووە هۆی گیانلەدەستدانی هاووڵاتییەک و برینداربوونی پێنج کەسی تر."
+    "t": "عێراق هیچ نەوتێکی لەدەست نەدا بەهۆی هێرشکردنە سەر تانکەرەکان",
+    "s": "ژنکەی پەرلەمانی بدر جەختی کردەوە کە عێراق هیچ بەرمیلە نەوتێکی لەدەست نەداوە بەهۆی هێرشکردنە سەر تانکەرەکان و داوای هەنگاوی بەپەلەی کرد."
    }
   },
   {
    "sc": "",
-   "src": "كردستان 24",
+   "src": "TRT عربي",
    "ar": {
-    "t": "فؤاد حسين: العراق بعيد عن الصراعات",
-    "s": "أكد وزير الخارجية فؤاد حسين أن العراق بعيد كل البعد عن الصراعات الإقليمية الدائرة."
+    "t": "السعي لحصر السلاح بيد الدولة قريباً",
+    "s": "أشار الزيدي إلى خطة لحصر السلاح بيد الدولة خلال ستة أشهر وفك ارتباط الفصائل بالحشد الشعبي."
    },
    "en": {
-    "t": "Fuad Hussein: Iraq is Far from Conflicts",
-    "s": "Foreign Minister Fuad Hussein affirmed that Iraq is far removed from ongoing regional conflicts."
+    "t": "Efforts to Restrict Weapons to the State Soon",
+    "s": "Al-Zaidi pointed to a plan to restrict weapons to the state within six months and disengage the factions from the Popular Mobilization Forces."
    },
    "ku": {
-    "t": "فوئاد حوسێن: عێراق دوورە لە ململانێکان",
-    "s": "وەزیری دەرەوە فوئاد حوسێن جەختికردەوە کە عێراق بە تەواوی دوورە لە ململانێ هەرێمییەکان."
+    "t": "هەوڵدان بۆ کۆنترۆڵکردنی چەک لە دەستی دەوڵەتدا لە داهاتوویەکی نزیکدا",
+    "s": "زەیدی ئاماژەی بە پلانێک کرد بۆ کۆنترۆڵکردنی چەک لە دەستی دەوڵەتدا لە ماوەی شەش مانگدا و جیاکردنەوەی پەیوەندی گرووپەکان لە حەشدی شەعبی."
    }
   },
   {
    "sc": "",
-   "src": "MnAmerica",
+   "src": "الشرق",
    "ar": {
-    "t": "اتهامات إيرانية لواشنطن بالعراق",
-    "s": "اتهمت طهران واشنطن بقتل ثلاثة إيرانيين داخل الأراضي العراقية، بالتزامن مع إعلان الحوثيين استهداف منشآت طاقة."
+    "t": "اتفاق عراقي تركي لتمويل المشاريع المائية",
+    "s": "وقع العراق وتركيا آلية جديدة لتمويل مشاريع التعاون المائي المشتركة بين البلدين."
    },
    "en": {
-    "t": "Iranian Accusations Against Washington in Iraq",
-    "s": "Tehran accused Washington of killing three Iranians inside Iraqi territory, coinciding with the Houthis' announcement targeting energy facilities."
+    "t": "Iraqi-Turkish Agreement to Finance Water Projects",
+    "s": "Iraq and Turkey signed a new mechanism to finance joint water cooperation projects between the two countries."
    },
    "ku": {
-    "t": "تۆمەتبارکردنی واشنتۆن لەلایەن ئێرانەوە لە عێراق",
-    "s": "تاران واشنتۆنی تۆمەتبار کرد بە کوشتنی سێ ئێرانی لە ناو خاکی عێراقدا، هاوکات لەگەڵ ڕاگەیاندنی حووسییەکان بۆ ئامانجگرتنی دامەزراوەکانی وزە."
+    "t": "ڕێککەوتنی عێراقی و تورکی بۆ دابینکردنی دارایی بۆ پرۆژەکانی ئاو",
+    "s": "عێراق و تورکیا میکانیزمێکی نوێیان واژۆ کرد بۆ دابینکردنی دارایی بۆ پرۆژەکانی هاوکاری ئاوی هاوبەش لە نێوان هەردوو وڵاتدا."
    }
   },
   {
    "sc": "",
-   "src": "الأناضول",
+   "src": "الوكالة الوطنية العراقية للأنباء",
    "ar": {
-    "t": "دعوة حقوقية لإنهاء حصار تعز",
-    "s": "طالبت منظمات حقوقية بتحرك دولي عاجل لإنهاء حصار تعز، محذرة من خطر موت مئات الآلاف."
+    "t": "اعتقال رئيس مجلس بغداد بالرشوة",
+    "s": "تم تنفيذ عملية اعتقال بحق رئيس مجلس بغداد بعد ضبطه متلبساً بجريمة الرشوة مع صور وفيديو."
    },
    "en": {
-    "t": "Human Rights Call to End Taizz Siege",
-    "s": "Human Rights organizations demanded urgent international action to end the siege of Taizz, warning of the risk to hundreds of thousands."
+    "t": "Baghdad Provincial Council President Arrested for Bribery",
+    "s": "An arrest operation was carried out against the President of the Baghdad Provincial Council after he was caught red-handed in a bribery crime with photos and video."
    },
    "ku": {
-    "t": "بانگەوازێکی مافی مرۆڤ بۆ کۆتاییهێنان بە گەمارۆی تعز",
-    "s": "ڕێکخراوەکانی مافی مرۆڤ داوای هەنگاوێکی بەپەلەی نێودەوڵەتییان کرد بۆ کۆتاییهێنان بە گەمارۆی تعز، و هۆشدارییان دا لە مەترسی گیانلەدەستدانی سەدان هەزار کەس."
+    "t": "دەستگیرکردنی سەرۆکی ئەنجومەنی بەغدا بە تۆمەتی بەرشوێن",
+    "s": "پرۆسەیەکی دەستگیرکردن دژی سەرۆکی ئەنجومەنی بەغدا ئەنجامدرا دوای ئەوەی لە کاتی کردەوەی بەرشوێن لەسەر دەست گیرا لەگەڵ وێنە و ڤیدیۆ."
    }
   },
   {
    "sc": "",
-   "src": "alsaudi.news",
+   "src": "جريدة المدى",
    "ar": {
-    "t": "بغداد وفرض السيادة وسط الظروف",
-    "s": "تقرير يسلط الضوء على كيفية تعامل بغداد مع الظروف المحيطة لفرض سيادتها والارتداد شرقاً."
+    "t": "ضبط أسلحة وعجلات وتوضيح من النزاهة",
+    "s": "أوضحت هيئة النزاهة تفاصيل عملية ضبط أسلحة وعجلات ضمن جهودها الرقابية."
    },
    "en": {
-    "t": "Baghdad and Enforcing Sovereignty Amid Circumstances",
-    "s": "A report highlights how Baghdad deals with surrounding circumstances to enforce its sovereignty and pivot eastward."
+    "t": "Seizure of Weapons and Vehicles and Clarification from Integrity",
+    "s": "The Integrity Commission clarified the details of an operation to seize weapons and vehicles as part of its oversight efforts."
    },
    "ku": {
-    "t": "بەغدا و سەپاندنی سەروەری لە ناو دۆخەکاندا",
-    "s": "ڕاپۆرتێک تیشک دەخاتە سەر چۆنیەتی مامەڵەکردنی بەغدا لەگەڵ دۆخە دەوروبەرییەکان بۆ سەپاندنی سەروەری خۆی و گەڕانەوە بۆ ڕۆژهەڵات."
+    "t": "دەستگیرکردنی چەک و ئۆتۆمبیل و ڕوونكردنەوەی دەستەی دەستپاکی",
+    "s": "دەستەی دەستپاکی وردەکاری پرۆسەی دەستگیرکردنی چەک و ئۆتۆمبیلی لە چوارچێوەی هەوڵە چاودێرییەکانی ڕوونکردەوە."
    }
   }
  ]
