@@ -1,85 +1,85 @@
 {
- "date": "2026-12-25",
- "generated": "2026-12-25T11:45:36Z",
+ "date": "2026-12-27",
+ "generated": "2026-12-27T11:24:29Z",
  "items": [
   {
    "sc": "",
-   "src": "شفق نيوز",
+   "src": "خبر هذا اليوم",
    "ar": {
-    "t": "العراق لم يخسر نفطاً باستهداف الناقلات",
-    "s": "أكدت لجنة بدر النيابية أن العراق لم يخسر أي برميل نفط جراء استهداف الناقلات وطالبت بتحرك عاجل."
+    "t": "أمر عاجل لكتائب حزب الله ورفع التأهب",
+    "s": "أصدرت كتائب حزب الله أمراً عاجلاً لمقاتليها، بالتزامن مع رفع العراق حالة التأهب إلى أقصى درجة."
    },
    "en": {
-    "t": "Iraq Lost No Oil in Tanker Attacks",
-    "s": "The Badr Parliamentary Committee confirmed that Iraq did not lose a single barrel of oil due to the targeting of tankers and demanded urgent action."
+    "t": "Urgent Order for Hezbollah Brigades and Heightened Alert",
+    "s": "Hezbollah Brigades issued an urgent order to its fighters, coinciding with Iraq raising its alert level to the maximum."
    },
    "ku": {
-    "t": "عێراق هیچ نەوتێکی لەدەست نەدا بەهۆی هێرشکردنە سەر تانکەرەکان",
-    "s": "ژنکەی پەرلەمانی بدر جەختی کردەوە کە عێراق هیچ بەرمیلە نەوتێکی لەدەست نەداوە بەهۆی هێرشکردنە سەر تانکەرەکان و داوای هەنگاوی بەپەلەی کرد."
+    "t": "فەرمانێکی بەپەلە بۆ کەتیبەکانی حزب الله و بەرزکردنەوەی ئامادەباشی",
+    "s": "کەتیبەکانی حزب الله فەرمانێکی بەپەلەیان بۆ چەکدارەکانیان دەرکرد، هاوکات لەگەڵ بەرزکردنەوەی ئاستی ئامادەباشی لە عێراق بۆ بەرزترین پلە."
    }
   },
   {
    "sc": "",
-   "src": "TRT عربي",
+   "src": "وكالة الانباء العراقية (واع)",
    "ar": {
-    "t": "السعي لحصر السلاح بيد الدولة قريباً",
-    "s": "أشار الزيدي إلى خطة لحصر السلاح بيد الدولة خلال ستة أشهر وفك ارتباط الفصائل بالحشد الشعبي."
+    "t": "خطة لنادي الموصل بدوري النجوم",
+    "s": "أعلن نادي الموصل عن وجود خطة لتجديد صفوف فريق الكرة وتصحيح مساره في منافسات دوري النجوم."
    },
    "en": {
-    "t": "Efforts to Restrict Weapons to the State Soon",
-    "s": "Al-Zaidi pointed to a plan to restrict weapons to the state within six months and disengage the factions from the Popular Mobilization Forces."
+    "t": "Al-Mowassal Club Plan in the Stars League",
+    "s": "Al-Mowassal Club announced a plan to renew the football team's ranks and correct its course in the Stars League competitions."
    },
    "ku": {
-    "t": "هەوڵدان بۆ کۆنترۆڵکردنی چەک لە دەستی دەوڵەتدا لە داهاتوویەکی نزیکدا",
-    "s": "زەیدی ئاماژەی بە پلانێک کرد بۆ کۆنترۆڵکردنی چەک لە دەستی دەوڵەتدا لە ماوەی شەش مانگدا و جیاکردنەوەی پەیوەندی گرووپەکان لە حەشدی شەعبی."
+    "t": "پلەیەک بۆ یانەی مووسڵ لە خولی ئەستێرەکاندا",
+    "s": "یانەی مووسڵ بوونی پلەیەک بۆ نوێکردنەوەی ڕیزەکانی تیپی تۆپی پێ و ڕاستکردنەوەی ئاراستەکەی لە کێبڕکێکانی خولی ئەستێرەکاندا ڕاگەیاند."
    }
   },
   {
    "sc": "",
-   "src": "الشرق",
+   "src": "وكالة الانباء العراقية (واع)",
    "ar": {
-    "t": "اتفاق عراقي تركي لتمويل المشاريع المائية",
-    "s": "وقع العراق وتركيا آلية جديدة لتمويل مشاريع التعاون المائي المشتركة بين البلدين."
+    "t": "تحذيرات من تداعيات المناخ على قلعة أربيل",
+    "s": "حذر باحثون من المخاطر والتداعيات المحتملة لتغير المناخ على قلعة أربيل الأثرية."
    },
    "en": {
-    "t": "Iraqi-Turkish Agreement to Finance Water Projects",
-    "s": "Iraq and Turkey signed a new mechanism to finance joint water cooperation projects between the two countries."
+    "t": "Warnings of Climate Ramifications on Erbil Citadel",
+    "s": "Researchers warned of the potential risks and ramifications of climate change on the historical Erbil Citadel."
    },
    "ku": {
-    "t": "ڕێککەوتنی عێراقی و تورکی بۆ دابینکردنی دارایی بۆ پرۆژەکانی ئاو",
-    "s": "عێراق و تورکیا میکانیزمێکی نوێیان واژۆ کرد بۆ دابینکردنی دارایی بۆ پرۆژەکانی هاوکاری ئاوی هاوبەش لە نێوان هەردوو وڵاتدا."
+    "t": "هۆشداری لە لێکەوتەکانی کەشوهەوا لەسەر قەڵای هەولێر",
+    "s": "توێژەران هۆشدارییان ددا لە مەترسی و لێکەوتە چاوەڕوانکراوەکانی گۆڕانی کەشوهەوا لەسەر قەڵای هەولێری شوێنەواری."
    }
   },
   {
    "sc": "",
-   "src": "الوكالة الوطنية العراقية للأنباء",
+   "src": "المعلومة",
    "ar": {
-    "t": "اعتقال رئيس مجلس بغداد بالرشوة",
-    "s": "تم تنفيذ عملية اعتقال بحق رئيس مجلس بغداد بعد ضبطه متلبساً بجريمة الرشوة مع صور وفيديو."
+    "t": "اتهامات لتوم باراك بإثارة الفوضى",
+    "s": "ذكر البشتاوي أن توم باراك يثير الفوضى في العراق، مشيراً إلى أن تحركاته تستهدف كتائب حزب الله."
    },
    "en": {
-    "t": "Baghdad Provincial Council President Arrested for Bribery",
-    "s": "An arrest operation was carried out against the President of the Baghdad Provincial Council after he was caught red-handed in a bribery crime with photos and video."
+    "t": "Accusations Against Tom Barrack of Stirring Chaos",
+    "s": "Al-Bishtawi stated that Tom Barrack is stirring chaos in Iraq, pointing out that his movements target the Hezbollah Brigades."
    },
    "ku": {
-    "t": "دەستگیرکردنی سەرۆکی ئەنجومەنی بەغدا بە تۆمەتی بەرشوێن",
-    "s": "پرۆسەیەکی دەستگیرکردن دژی سەرۆکی ئەنجومەنی بەغدا ئەنجامدرا دوای ئەوەی لە کاتی کردەوەی بەرشوێن لەسەر دەست گیرا لەگەڵ وێنە و ڤیدیۆ."
+    "t": "تۆمەتبارکردنی تۆم باراک بە دروستکردنی ئااژاوە",
+    "s": "بەشتاوی باسی لەوە کرد کە تۆم باراک ئاڵۆزی لە عێراق دروست دەکات، و ئاماژەی بەوەدا کە جووڵەکانی ئامانجیان کەتیبەکانی حزب اللهیە."
    }
   },
   {
    "sc": "",
-   "src": "جريدة المدى",
+   "src": "سكاي نيوز عربية",
    "ar": {
-    "t": "ضبط أسلحة وعجلات وتوضيح من النزاهة",
-    "s": "أوضحت هيئة النزاهة تفاصيل عملية ضبط أسلحة وعجلات ضمن جهودها الرقابية."
+    "t": "جراحة عاجلة لمدرب الهلال السعودي",
+    "s": "خضع مدرب فريق الهلال السعودي لعملية جراحية عاجلة."
    },
    "en": {
-    "t": "Seizure of Weapons and Vehicles and Clarification from Integrity",
-    "s": "The Integrity Commission clarified the details of an operation to seize weapons and vehicles as part of its oversight efforts."
+    "t": "Urgent Surgery for Al-Hilal Saudi Coach",
+    "s": "The coach of the Saudi Al-Hilal team underwent urgent surgery."
    },
    "ku": {
-    "t": "دەستگیرکردنی چەک و ئۆتۆمبیل و ڕوونكردنەوەی دەستەی دەستپاکی",
-    "s": "دەستەی دەستپاکی وردەکاری پرۆسەی دەستگیرکردنی چەک و ئۆتۆمبیلی لە چوارچێوەی هەوڵە چاودێرییەکانی ڕوونکردەوە."
+    "t": "نەشتەرگەرییەکی بەپەلە بۆ ڕاهێنەری یانەی الهلال سەعوودی",
+    "s": "ڕاهێنەری تیپی الهلال سەعوودی نەشتەرگەرییەکی بەپەلەی بۆ ئەنجام درا."
    }
   }
  ]
