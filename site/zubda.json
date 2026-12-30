@@ -1,85 +1,85 @@
 {
- "date": "2026-12-27",
- "generated": "2026-12-27T11:24:29Z",
+ "date": "2026-12-30",
+ "generated": "2026-12-30T12:12:33Z",
  "items": [
   {
    "sc": "",
-   "src": "خبر هذا اليوم",
+   "src": "فرانس 24",
    "ar": {
-    "t": "أمر عاجل لكتائب حزب الله ورفع التأهب",
-    "s": "أصدرت كتائب حزب الله أمراً عاجلاً لمقاتليها، بالتزامن مع رفع العراق حالة التأهب إلى أقصى درجة."
+    "t": "كتائب حزب الله تجدد التزامها باتفاق السلاح",
+    "s": "أعلنت كتائب حزب الله العراقية التزامها بالاتفاق مع الحكومة بشأن تنظيم السلاح، وسط تفاصيل ترتبط بوضع الفصائل."
    },
    "en": {
-    "t": "Urgent Order for Hezbollah Brigades and Heightened Alert",
-    "s": "Hezbollah Brigades issued an urgent order to its fighters, coinciding with Iraq raising its alert level to the maximum."
+    "t": "Kata'ib Hezbollah Renews Commitment to Weapons Agreement",
+    "s": "The Iraqi Kata'ib Hezbollah announced its commitment to the agreement with the government regarding weapons regulation, amidst details related to the factions' status."
    },
    "ku": {
-    "t": "فەرمانێکی بەپەلە بۆ کەتیبەکانی حزب الله و بەرزکردنەوەی ئامادەباشی",
-    "s": "کەتیبەکانی حزب الله فەرمانێکی بەپەلەیان بۆ چەکدارەکانیان دەرکرد، هاوکات لەگەڵ بەرزکردنەوەی ئاستی ئامادەباشی لە عێراق بۆ بەرزترین پلە."
+    "t": "كتائب حزب الله پابەندبوونی خۆی بە ڕێککەوتنی چەک نوێ کردەوە",
+    "s": "کتائب حزب الله‌ی عێراقی پابەندبوونی خۆی بە ڕێککەوتنەکە لەگەڵ حکومەت لەسەر ڕێکخستنی چەک راگەیاند، لەناو وردەکارییەکان کە پەیوەستن بە دۆخی گرووپەکانەوە."
    }
   },
   {
    "sc": "",
-   "src": "وكالة الانباء العراقية (واع)",
+   "src": "i24NEWS",
    "ar": {
-    "t": "خطة لنادي الموصل بدوري النجوم",
-    "s": "أعلن نادي الموصل عن وجود خطة لتجديد صفوف فريق الكرة وتصحيح مساره في منافسات دوري النجوم."
+    "t": "انضمام كتائب حزب الله للقوات الرسمية بحزيران",
+    "s": "أشارت تقارير إلى أن كتائب حزب الله ستنضم للقوات الرسمية بحزيران المقبل، دون أن يصل الأمر إلى نزع السلاح."
    },
    "en": {
-    "t": "Al-Mowassal Club Plan in the Stars League",
-    "s": "Al-Mowassal Club announced a plan to renew the football team's ranks and correct its course in the Stars League competitions."
+    "t": "Kata'ib Hezbollah to Join Official Forces in June",
+    "s": "Reports indicated that Kata'ib Hezbollah will join the official forces next June, without reaching the point of disarmament."
    },
    "ku": {
-    "t": "پلەیەک بۆ یانەی مووسڵ لە خولی ئەستێرەکاندا",
-    "s": "یانەی مووسڵ بوونی پلەیەک بۆ نوێکردنەوەی ڕیزەکانی تیپی تۆپی پێ و ڕاستکردنەوەی ئاراستەکەی لە کێبڕکێکانی خولی ئەستێرەکاندا ڕاگەیاند."
+    "t": "پەیوەستبوونی کتائب حزب الله بە هێزە فەرمییەکان لە مانگی حوزەیراندا",
+    "s": "ڕاپۆرتەکان ئاماژەیان بەوە کرد کە کتائب حزب الله لە حوزەیرانی داهاتوودا دەچنە ناو هێزە فەرمییەکانەوە، بێ ئەوەی بگاتە ئاستی چەکداماڵین."
    }
   },
   {
    "sc": "",
-   "src": "وكالة الانباء العراقية (واع)",
+   "src": "Iran International",
    "ar": {
-    "t": "تحذيرات من تداعيات المناخ على قلعة أربيل",
-    "s": "حذر باحثون من المخاطر والتداعيات المحتملة لتغير المناخ على قلعة أربيل الأثرية."
+    "t": "تحركات عراقية لدمج كتائب حزب الله",
+    "s": "يتحرك العراق لدمج كتائب حزب الله المدعومة من إيران ضمن القوات الرسمية للدولة."
    },
    "en": {
-    "t": "Warnings of Climate Ramifications on Erbil Citadel",
-    "s": "Researchers warned of the potential risks and ramifications of climate change on the historical Erbil Citadel."
+    "t": "Iraqi Moves to Integrate Kata'ib Hezbollah",
+    "s": "Iraq is moving to integrate the Iran-backed Kata'ib Hezbollah into the state's official forces."
    },
    "ku": {
-    "t": "هۆشداری لە لێکەوتەکانی کەشوهەوا لەسەر قەڵای هەولێر",
-    "s": "توێژەران هۆشدارییان ددا لە مەترسی و لێکەوتە چاوەڕوانکراوەکانی گۆڕانی کەشوهەوا لەسەر قەڵای هەولێری شوێنەواری."
+    "t": "جووڵەی عێراقی بۆ تێکەڵکردنی کتائب حزب الله",
+    "s": "عێراق جووڵە دەکات بۆ تێکەڵکردنی کتائب حزب الله‌ی نزیک لە ئێران لە ناو هێزە فەرمییەکانی دەوڵەتدا."
    }
   },
   {
    "sc": "",
-   "src": "المعلومة",
+   "src": "NewsCord",
    "ar": {
-    "t": "اتهامات لتوم باراك بإثارة الفوضى",
-    "s": "ذكر البشتاوي أن توم باراك يثير الفوضى في العراق، مشيراً إلى أن تحركاته تستهدف كتائب حزب الله."
+    "t": "عراقجي يتحدث عن سوء تفاهم مع العراق",
+    "s": "صرح عراقجي بوجود سوء تفاهم مع الجانب الع العراق بشأن ملف كتائب حزب الله."
    },
    "en": {
-    "t": "Accusations Against Tom Barrack of Stirring Chaos",
-    "s": "Al-Bishtawi stated that Tom Barrack is stirring chaos in Iraq, pointing out that his movements target the Hezbollah Brigades."
+    "t": "Araghchi Speaks of Misunderstanding with Iraq",
+    "s": "Araghchi stated that there was a misunderstanding with the Iraqi side regarding the Kata'ib Hezbollah file."
    },
    "ku": {
-    "t": "تۆمەتبارکردنی تۆم باراک بە دروستکردنی ئااژاوە",
-    "s": "بەشتاوی باسی لەوە کرد کە تۆم باراک ئاڵۆزی لە عێراق دروست دەکات، و ئاماژەی بەوەدا کە جووڵەکانی ئامانجیان کەتیبەکانی حزب اللهیە."
+    "t": "عێراقچی باس لە تێنەگەیشتنێک دەکات لەگەڵ عێراقدا",
+    "s": "عێراقچی لێدوانیدا دەرباره‌ی بوونی تێنەگەیشتنێک لەگەڵ لایەنی عێراقی سەبارەت بە دۆسیەی کتائب حزب الله."
    }
   },
   {
    "sc": "",
-   "src": "سكاي نيوز عربية",
+   "src": "وكالة الأنباء السعودية",
    "ar": {
-    "t": "جراحة عاجلة لمدرب الهلال السعودي",
-    "s": "خضع مدرب فريق الهلال السعودي لعملية جراحية عاجلة."
+    "t": "أمين مجلس التعاون يستقبل سفير العراق",
+    "s": "استقبل أمين عام مجلس التعاون الخليجي سفير جمهورية العراق لدى المملكة لبحث العلاقات الثنائية."
    },
    "en": {
-    "t": "Urgent Surgery for Al-Hilal Saudi Coach",
-    "s": "The coach of the Saudi Al-Hilal team underwent urgent surgery."
+    "t": "GCC Secretary-General Receives Iraqi Ambassador",
+    "s": "The Secretary-General of the Gulf Cooperation Council received the Ambassador of the Republic of Iraq to the Kingdom to discuss bilateral relations."
    },
    "ku": {
-    "t": "نەشتەرگەرییەکی بەپەلە بۆ ڕاهێنەری یانەی الهلال سەعوودی",
-    "s": "ڕاهێنەری تیپی الهلال سەعوودی نەشتەرگەرییەکی بەپەلەی بۆ ئەنجام درا."
+    "t": "سکرتێری ئەنجومەنی هاوکاری پێشوازی لە بایۆزی عێراق دەکات",
+    "s": "سکرتێری گشتی ئەنجومەنی هاوکاری کەنداو پێشوازی لە باڵیۆزی كۆماری عێراق لە پاشایەتی کرد بۆ تاووتوێکردنی پەیوەندییە دوقۆڵییەکان."
    }
   }
  ]
