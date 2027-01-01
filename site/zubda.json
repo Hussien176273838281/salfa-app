@@ -1,85 +1,85 @@
 {
- "date": "2026-12-30",
- "generated": "2026-12-30T12:12:33Z",
+ "date": "2027-01-01",
+ "generated": "2027-01-01T13:08:02Z",
  "items": [
   {
    "sc": "",
-   "src": "فرانس 24",
+   "src": "الوكالة الوطنية العراقية للأنباء| نينا",
    "ar": {
-    "t": "كتائب حزب الله تجدد التزامها باتفاق السلاح",
-    "s": "أعلنت كتائب حزب الله العراقية التزامها بالاتفاق مع الحكومة بشأن تنظيم السلاح، وسط تفاصيل ترتبط بوضع الفصائل."
+    "t": "افتتاح مقار مسيطرة لتأمين الزيارة الرجبية",
+    "s": "أعلنت عمليات بغداد افتتاحات 20 مقراً مسيطراً لتأمين زيارة الإمام الكاظم عليه السلام."
    },
    "en": {
-    "t": "Kata'ib Hezbollah Renews Commitment to Weapons Agreement",
-    "s": "The Iraqi Kata'ib Hezbollah announced its commitment to the agreement with the government regarding weapons regulation, amidst details related to the factions' status."
+    "t": "Command Headquarters Opened to Secure Rajab Pilgrimage",
+    "s": "Baghdad Operations Command announced the opening of 20 command headquarters to secure the pilgrimage of Imam Al-Kadhim (PBUH)."
    },
    "ku": {
-    "t": "كتائب حزب الله پابەندبوونی خۆی بە ڕێککەوتنی چەک نوێ کردەوە",
-    "s": "کتائب حزب الله‌ی عێراقی پابەندبوونی خۆی بە ڕێککەوتنەکە لەگەڵ حکومەت لەسەر ڕێکخستنی چەک راگەیاند، لەناو وردەکارییەکان کە پەیوەستن بە دۆخی گرووپەکانەوە."
+    "t": "کردنەوەی بارەگای کۆنتڕۆڵ بۆ دابینکردنی سەردانی رەجەبی",
+    "s": "فەرماندەیی عملیاتی بەغدا کردنەوەی ٢٠ بارەگای کۆنتڕۆڵی ڕاگەیاند بۆ دابینکردنی سەردانی ئیمام کازمی (سڵاوی لێ بێت)."
    }
   },
   {
    "sc": "",
-   "src": "i24NEWS",
+   "src": "وكالة الانباء العراقية (واع)",
    "ar": {
-    "t": "انضمام كتائب حزب الله للقوات الرسمية بحزيران",
-    "s": "أشارت تقارير إلى أن كتائب حزب الله ستنضم للقوات الرسمية بحزيران المقبل، دون أن يصل الأمر إلى نزع السلاح."
+    "t": "خطة أمانة بغداد للزيارة الرجبية",
+    "s": "أمانة بغداد تعلن خطتها الخدمية للزيارة بمشاركة مئات الآليات و1500 عامل."
    },
    "en": {
-    "t": "Kata'ib Hezbollah to Join Official Forces in June",
-    "s": "Reports indicated that Kata'ib Hezbollah will join the official forces next June, without reaching the point of disarmament."
+    "t": "Baghdad Municipality Plan for Rajab Pilgrimage",
+    "s": "Baghdad Municipality announced its service plan for the pilgrimage with the participation of hundreds of vehicles and 1,500 workers."
    },
    "ku": {
-    "t": "پەیوەستبوونی کتائب حزب الله بە هێزە فەرمییەکان لە مانگی حوزەیراندا",
-    "s": "ڕاپۆرتەکان ئاماژەیان بەوە کرد کە کتائب حزب الله لە حوزەیرانی داهاتوودا دەچنە ناو هێزە فەرمییەکانەوە، بێ ئەوەی بگاتە ئاستی چەکداماڵین."
+    "t": "پلانی شارەوانی بەغدا بۆ سەردانی رەجەبی",
+    "s": "شارەوانی بەغدا پلانی خزمەتگوزاری خۆی بۆ سەردانەکە ڕاگەیاند بە بەشداری سەدان ئۆتۆمبێل و ١٥٠٠ کرێکار."
    }
   },
   {
    "sc": "",
-   "src": "Iran International",
+   "src": "The New Region",
    "ar": {
-    "t": "تحركات عراقية لدمج كتائب حزب الله",
-    "s": "يتحرك العراق لدمج كتائب حزب الله المدعومة من إيران ضمن القوات الرسمية للدولة."
+    "t": "مشاركة البشمركة باستعراض عيد الجيش",
+    "s": "قوات البشمركة تشارك في استعراض عيد الجيش العراقي لأول مرة."
    },
    "en": {
-    "t": "Iraqi Moves to Integrate Kata'ib Hezbollah",
-    "s": "Iraq is moving to integrate the Iran-backed Kata'ib Hezbollah into the state's official forces."
+    "t": "Peshmerga Participation in Army Day Parade",
+    "s": "Peshmerga forces participate in the Iraqi Army Day parade for the first time."
    },
    "ku": {
-    "t": "جووڵەی عێراقی بۆ تێکەڵکردنی کتائب حزب الله",
-    "s": "عێراق جووڵە دەکات بۆ تێکەڵکردنی کتائب حزب الله‌ی نزیک لە ئێران لە ناو هێزە فەرمییەکانی دەوڵەتدا."
+    "t": "بەشداری پێشمەرگە لە نمایشی جەژنی سوپادا",
+    "s": "هێزەکانی پێشمەرگە بۆ یەکەمجار بەشداری لە نمایشی جەژنی سوپای عێراقدا دەکەن."
    }
   },
   {
    "sc": "",
-   "src": "NewsCord",
+   "src": "شفق نيوز",
    "ar": {
-    "t": "عراقجي يتحدث عن سوء تفاهم مع العراق",
-    "s": "صرح عراقجي بوجود سوء تفاهم مع الجانب الع العراق بشأن ملف كتائب حزب الله."
+    "t": "رصاصة طائشة تنهي حياة رضيع",
+    "s": "فقد طفل رضيع حياته بسبب رصاص طائش خلال احتفالات رأس السنة في البصرة."
    },
    "en": {
-    "t": "Araghchi Speaks of Misunderstanding with Iraq",
-    "s": "Araghchi stated that there was a misunderstanding with the Iraqi side regarding the Kata'ib Hezbollah file."
+    "t": "Stray Bullet Ends Infant's Life",
+    "s": "An infant lost their life due to a stray bullet during New Year celebrations in Basra."
    },
    "ku": {
-    "t": "عێراقچی باس لە تێنەگەیشتنێک دەکات لەگەڵ عێراقدا",
-    "s": "عێراقچی لێدوانیدا دەرباره‌ی بوونی تێنەگەیشتنێک لەگەڵ لایەنی عێراقی سەبارەت بە دۆسیەی کتائب حزب الله."
+    "t": "فیشەکێکی بێلانە ژیانی کۆرپەلەیەک کۆتایی پێدەهێنێت",
+    "s": "منداڵێکی کۆرپە ژیانی لەدەستدا بەهۆی فیشەکێکی بێلانە لە کاتی ئاهەنگەکانی سەری ساڵ لە بەسرە."
    }
   },
   {
    "sc": "",
-   "src": "وكالة الأنباء السعودية",
+   "src": "Azzaman",
    "ar": {
-    "t": "أمين مجلس التعاون يستقبل سفير العراق",
-    "s": "استقبل أمين عام مجلس التعاون الخليجي سفير جمهورية العراق لدى المملكة لبحث العلاقات الثنائية."
+    "t": "مهرجان الخط والفنون في أربيل",
+    "s": "مدينة أربيل تحتضن مهرجاناً خاصاً للخط والفنون والزخرفة."
    },
    "en": {
-    "t": "GCC Secretary-General Receives Iraqi Ambassador",
-    "s": "The Secretary-General of the Gulf Cooperation Council received the Ambassador of the Republic of Iraq to the Kingdom to discuss bilateral relations."
+    "t": "Calligraphy and Arts Festival in Erbil",
+    "s": "The city of Erbil hosts a special festival for calligraphy, arts, and decoration."
    },
    "ku": {
-    "t": "سکرتێری ئەنجومەنی هاوکاری پێشوازی لە بایۆزی عێراق دەکات",
-    "s": "سکرتێری گشتی ئەنجومەنی هاوکاری کەنداو پێشوازی لە باڵیۆزی كۆماری عێراق لە پاشایەتی کرد بۆ تاووتوێکردنی پەیوەندییە دوقۆڵییەکان."
+    "t": "فێستیڤاڵی خۆشنووسی و هونەرەکان لە هەولێر",
+    "s": "شاری هەولێر میوانداری فێستیڤاڵێکی تایبەت بە خۆشنووسی و هونەر و نەخشسازی دەکات."
    }
   }
  ]
