@@ -1,85 +1,69 @@
 {
- "date": "2027-01-01",
- "generated": "2027-01-01T13:08:02Z",
+ "date": "2027-01-02",
+ "generated": "2027-01-02T11:43:22Z",
  "items": [
   {
    "sc": "",
-   "src": "الوكالة الوطنية العراقية للأنباء| نينا",
+   "src": "إرم نيوز",
    "ar": {
-    "t": "افتتاح مقار مسيطرة لتأمين الزيارة الرجبية",
-    "s": "أعلنت عمليات بغداد افتتاحات 20 مقراً مسيطراً لتأمين زيارة الإمام الكاظم عليه السلام."
+    "t": "ضحايا الضربات الأخيرة في العراق",
+    "s": "أعلن العراق عن مقتل 28 شخصاً وإصابة 120 آخرين نتيجة الهجمات والضربات التي استهدفت البلاد."
    },
    "en": {
-    "t": "Command Headquarters Opened to Secure Rajab Pilgrimage",
-    "s": "Baghdad Operations Command announced the opening of 20 command headquarters to secure the pilgrimage of Imam Al-Kadhim (PBUH)."
+    "t": "Casualties of the Recent Strikes in Iraq",
+    "s": "Iraq announced the death of 28 people and the injury of 120 others as a result of the attacks and strikes that targeted the country."
    },
    "ku": {
-    "t": "کردنەوەی بارەگای کۆنتڕۆڵ بۆ دابینکردنی سەردانی رەجەبی",
-    "s": "فەرماندەیی عملیاتی بەغدا کردنەوەی ٢٠ بارەگای کۆنتڕۆڵی ڕاگەیاند بۆ دابینکردنی سەردانی ئیمام کازمی (سڵاوی لێ بێت)."
+    "t": "قوربانیی هێرشەکانی ئەم دواییەی عێراق",
+    "s": "عێراق ڕایگەیاند کە ٢٨ کەس کوژراون و ١٢٠ کەسیش بریندار بوون بەهۆی ئەو هێرش و پەلامارانەی کە وڵاتەکەیان کردە ئامانج."
    }
   },
   {
    "sc": "",
-   "src": "وكالة الانباء العراقية (واع)",
+   "src": "مصر البلد الاخبارية",
    "ar": {
-    "t": "خطة أمانة بغداد للزيارة الرجبية",
-    "s": "أمانة بغداد تعلن خطتها الخدمية للزيارة بمشاركة مئات الآليات و1500 عامل."
+    "t": "تعليق تحميل النفط قرب البصرة",
+    "s": "تم تعليق عمليات تحميل النفط في منصة قرب ميناء البصرة بالعراق بعد انفجار مسيرتين."
    },
    "en": {
-    "t": "Baghdad Municipality Plan for Rajab Pilgrimage",
-    "s": "Baghdad Municipality announced its service plan for the pilgrimage with the participation of hundreds of vehicles and 1,500 workers."
+    "t": "Suspension of Oil Loading Near Basra",
+    "s": "Oil loading operations at a platform near Iraq's Basra port were suspended following an explosion by two drones."
    },
    "ku": {
-    "t": "پلانی شارەوانی بەغدا بۆ سەردانی رەجەبی",
-    "s": "شارەوانی بەغدا پلانی خزمەتگوزاری خۆی بۆ سەردانەکە ڕاگەیاند بە بەشداری سەدان ئۆتۆمبێل و ١٥٠٠ کرێکار."
+    "t": "ڕاگرتنی بارکردنی نەوت لە نزیک بەسرە",
+    "s": "پرۆسەی بارکردنی نەوت لە سکۆبێکی نزیک بەندەری بەسرە لە عێراق ڕگیرا دوای تەقینەوەی دوو درۆن."
    }
   },
   {
    "sc": "",
-   "src": "The New Region",
+   "src": "عراق اوبزيرفر",
    "ar": {
-    "t": "مشاركة البشمركة باستعراض عيد الجيش",
-    "s": "قوات البشمركة تشارك في استعراض عيد الجيش العراقي لأول مرة."
+    "t": "أنباء عن اغتيالات في إيران",
+    "s": "تناقل الإعلام العبري أنباء عاجلة حول اغتيال المرشد الإيراني مجتبى خامنئي وقائد الحرس الثوري أحمد وحيدي."
    },
    "en": {
-    "t": "Peshmerga Participation in Army Day Parade",
-    "s": "Peshmerga forces participate in the Iraqi Army Day parade for the first time."
+    "t": "Reports of Assassinations in Iran",
+    "s": "Hebrew media circulated breaking news regarding the assassination of Iranian Supreme Leader Mojtaba Khamenei and Revolutionary Guard commander Ahmad Vahidi."
    },
    "ku": {
-    "t": "بەشداری پێشمەرگە لە نمایشی جەژنی سوپادا",
-    "s": "هێزەکانی پێشمەرگە بۆ یەکەمجار بەشداری لە نمایشی جەژنی سوپای عێراقدا دەکەن."
+    "t": "هەواڵ دەربارەی تیرۆرکردن لە ئێران",
+    "s": "میدیا عیبرییەکان هەواڵی بەلەلایەنی خێرایان گواستەوە دەربارەی تیرۆرکردنی ڕێبەری ئێران مجتبی خامنەیی و فەرماندەی سوپای پاسداران ئەحمەد وەحیدی."
    }
   },
   {
    "sc": "",
-   "src": "شفق نيوز",
+   "src": "بوابة الحركات الاسلامية",
    "ar": {
-    "t": "رصاصة طائشة تنهي حياة رضيع",
-    "s": "فقد طفل رضيع حياته بسبب رصاص طائش خلال احتفالات رأس السنة في البصرة."
+    "t": "ضربة استخباراتية عراقية عابرة للحدود",
+    "s": "أفادت أنباء بوقوع ضربة استخباراتية عابرة للحدود نجح العراق من خلالها في استرداد ثلاثة."
    },
    "en": {
-    "t": "Stray Bullet Ends Infant's Life",
-    "s": "An infant lost their life due to a stray bullet during New Year celebrations in Basra."
+    "t": "Cross-Border Iraqi Intelligence Strike",
+    "s": "Reports indicated a cross-border intelligence strike through which Iraq successfully recovered three."
    },
    "ku": {
-    "t": "فیشەکێکی بێلانە ژیانی کۆرپەلەیەک کۆتایی پێدەهێنێت",
-    "s": "منداڵێکی کۆرپە ژیانی لەدەستدا بەهۆی فیشەکێکی بێلانە لە کاتی ئاهەنگەکانی سەری ساڵ لە بەسرە."
-   }
-  },
-  {
-   "sc": "",
-   "src": "Azzaman",
-   "ar": {
-    "t": "مهرجان الخط والفنون في أربيل",
-    "s": "مدينة أربيل تحتضن مهرجاناً خاصاً للخط والفنون والزخرفة."
-   },
-   "en": {
-    "t": "Calligraphy and Arts Festival in Erbil",
-    "s": "The city of Erbil hosts a special festival for calligraphy, arts, and decoration."
-   },
-   "ku": {
-    "t": "فێستیڤاڵی خۆشنووسی و هونەرەکان لە هەولێر",
-    "s": "شاری هەولێر میوانداری فێستیڤاڵێکی تایبەت بە خۆشنووسی و هونەر و نەخشسازی دەکات."
+    "t": "لێدانێکی هەواڵگری عێراقی سنوربەزێن",
+    "s": "هەواڵەکان باس لە ڕوودانی لێدانێکی هەواڵگری سنوربەزێن دەکەن کە تێیدا عێراق سەرکەوتوو بوو لە گەڕاندنەوەی سێ کەس."
    }
   }
  ]
